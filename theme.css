@@ -96,14 +96,29 @@ button:focus-visible, input:focus-visible {
 .range-popover-header > div:last-child, .range-popover-footer > div { display: flex; gap: 5px; }
 .range-popover-header button, .range-popover-footer button { min-width: 30px; height: 30px; padding: 0 9px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); color: var(--stone-700); font-size: 12px; }
 .range-popover-header button:hover, .range-popover-footer button:hover { background: var(--stone-100); }
+.calendar-jump, .calendar-nav { display: flex; align-items: center; gap: 5px; }
+.calendar-jump select { height: 30px; padding: 0 7px; border: 1px solid var(--stone-200); border-radius: 9px; background: var(--white); color: var(--stone-900); font-size: 11px; font-weight: 600; }
+.calendar-hint { margin: 9px 0 0; color: var(--stone-500); font-size: 11px; }
 .calendar-months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
 .calendar-month h3 { margin: 0 0 11px; font-size: 12px; font-weight: 650; text-align: center; }
 .calendar-weekdays, .calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
 .calendar-weekdays span { padding-bottom: 5px; color: var(--stone-500); font-size: 10px; text-align: center; }
-.calendar-day, .calendar-blank { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border: 0; border-radius: 9px; background: transparent; color: var(--stone-900); font-size: 11px; }
-.calendar-day:hover { background: var(--stone-100); }
-.calendar-day.in-range { border-radius: 4px; background: var(--stone-200); }
-.calendar-day.range-edge { background: var(--stone-900); color: var(--white); font-weight: 650; }
+.calendar-day, .calendar-blank { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 100%; aspect-ratio: 1; border: 0; border-radius: 9px; background: transparent; color: var(--stone-900); font-size: 11px; }
+.calendar-day small { font-size: 9px; line-height: 10px; font-weight: 650; }
+.calendar-day.heat-unknown { color: var(--stone-500); }
+.calendar-day.heat-0, .calendar-heat-legend .heat-0 { border: 1px solid var(--stone-300); background: var(--white); }
+.calendar-day.heat-1, .calendar-heat-legend .heat-1 { background: var(--stone-100); }
+.calendar-day.heat-2, .calendar-heat-legend .heat-2 { background: var(--stone-300); }
+.calendar-day.heat-3, .calendar-heat-legend .heat-3 { background: var(--stone-500); color: var(--white); }
+.calendar-day.heat-4, .calendar-heat-legend .heat-4 { background: var(--stone-900); color: var(--white); }
+.calendar-day:hover { filter: brightness(.91); }
+.calendar-day.in-range { border-radius: 4px; box-shadow: inset 0 0 0 1px var(--stone-300); }
+.calendar-day.range-edge { outline: 2px solid var(--stone-900); outline-offset: 1px; font-weight: 700; }
+.calendar-day.range-edge.heat-4 { outline-color: var(--stone-500); }
+.calendar-heat-legend { display: flex; flex-wrap: wrap; gap: 7px 11px; margin-top: 15px; color: var(--stone-500); font-size: 10px; }
+.calendar-heat-legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.calendar-heat-legend i { display: inline-block; width: 13px; height: 13px; border-radius: 4px; }
+.calendar-heat-legend .heat-unknown { border: 1px dashed var(--stone-300); }
 .range-popover-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--stone-200); }
 .range-popover-footer > span { color: var(--stone-500); font-size: 11px; }
 .range-popover-footer .calendar-apply { border-color: var(--stone-900); background: var(--stone-900); color: var(--white); }

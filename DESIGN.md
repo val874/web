@@ -4,13 +4,13 @@
 
 The selected range has `start` and `end` dates. Cards, List, and Board use the end date as their outage snapshot. Each snapshot has one of three states: `known` with incident records, `known` with zero incidents, or `unavailable` when the prototype has no data. A day can carry an aggregate count without real incident records. Storm reads the full range.
 
-The supplied charts report **outages open on a day**, not incidents that started that day. All 20 dates from the charts are available in the prototype. The busiest examples are 196 open on 2018-10-11 and 197 on 2018-10-12. The hourly chart peaks at 128 on 2018-10-11. Historical row details are absent from the charts, so rows generated for those dates are illustrative density examples; opening one explains the limitation.
+The supplied charts report **outages open on a day**, not incidents that started that day. The hourly CSV reports simultaneous outages within each hour, not daily incident totals or outage causes. The prototype maps representative densities to November 1–9, 2026, with November 9 as its baseline date. Example days include 0 (Nov 1), 2 (Nov 2), 18 (Nov 3), 46 (Nov 4), 76 (Nov 5), 122 (Nov 6), 196 (Nov 7), and 197 (Nov 8); the baseline has 8 active outages (Nov 9). The 196 and 197 examples correspond to 128 and 121 hourly simultaneous peaks in the source data. These are synthetic November scenarios, not observations on those dates. Generated incident rows illustrate density only; opening one explains the limitation.
 
 ## Layout rules
 
 - 0 incidents: a clear empty state, with the date still visible.
 - 1–12 incidents: Cards by default; List, Board, and Storm remain available.
-- 13+ incidents: List by default. Its table header holds incident search, status filter, and Impact and Estimate sorting, with 25 rows per page. Estimate sorting is disabled for chart dates because they provide no incident estimates. Cards show 12 per page. Board caps visible cards per column and preserves the full counts in its header badges.
+- 13+ incidents: List by default. Its table header holds incident search, status filter, and Impact and Estimate sorting, with 25 rows per page. Estimate sorting is disabled for generated scenario rows because they provide no incident estimates. Cards show 12 per page. Board caps visible cards per column and preserves the full counts in its header badges.
 - Board hides Checks when its count is zero. Cards open their outage detail without status-move controls.
 - The compact top strip carries the Outage history title and day summary. The sidebar brand/collapse row aligns to its height. Mobile shows the title in the fixed app bar and the summary below it.
 - The date controls and Cards/List/Board/Storm switch share a row when the content area has room, wrapping if the sidebar or window narrows it. On mobile, the date range fills the first row and the view switch fills the next.
@@ -18,9 +18,9 @@ The supplied charts report **outages open on a day**, not incidents that started
 
 ## Time navigation
 
-A single range control opens a two-month calendar on wide screens and a one-month calendar on narrow screens. The first day selected is the start; the second completes the range. Previous/next shift both dates by one day. Unknown end dates say that outage data is unavailable; they never imply zero outages. The first date selection uses the density-based default view; after someone chooses a view, it persists while browsing dates.
+A single range control opens a two-month calendar on wide screens and a one-month calendar on narrow screens. The first day selected is the start; the second completes the range. Previous/next shift both dates by one day. Month and year selectors make dates accessible without stepping through every month. Known dates show the count inside each cell and use progressively darker stone fills for 1–12, 13–49, 50–99, and 100+ outages; a zero cell is outlined, while unavailable dates are unfilled. The legend states those bins. Unknown end dates say that outage data is unavailable; they never imply zero outages. The first date selection uses the density-based default view; after someone chooses a view, it persists while browsing dates.
 
-Storm is an illustrative path and feeder risk schematic with three playback stages. Its historical outage counts come from the supplied charts. A production version needs geocoded feeder assets, weather observations or forecasts, timestamped storm tracks, and a risk model before it can show measured or predicted feeder exposure.
+Storm is an illustrative path and feeder risk schematic with three playback stages. Its example outage counts are adapted from the supplied charts and hourly CSV. A production version needs geocoded feeder assets, weather observations or forecasts, timestamped storm tracks, and a risk model before it can show measured or predicted feeder exposure.
 
 ## Estimate and messaging scope
 

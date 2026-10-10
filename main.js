@@ -13,37 +13,30 @@ const incidents = [
   { id: 'insulator', title: 'Damaged insulator', status: 'Repair reported complete; checks underway', mobileStatus: 'Repair complete · checks underway', workflow: 'checks', meters: 32, etr: '09:25', etrType: 'confirmed', phases: [['Travel ✓', 27, true], ['Repair ✓', 54, true], ['Checks', 19]], current: 81 },
 ];
 
-const currentDate = '2026-10-09';
-const historicalCounts = {
-  '2018-10-11': 196, '2018-10-12': 197, '2018-10-13': 76, '2018-12-09': 122,
-  '2018-08-20': 46, '2018-08-19': 38, '2018-09-20': 33, '2018-09-14': 112,
-  '2018-03-02': 75, '2018-09-19': 22, '2018-01-17': 52, '2018-06-08': 18,
-  '2018-09-10': 26, '2018-09-21': 24, '2018-09-16': 31, '2018-09-01': 14,
-  '2018-12-28': 17, '2018-01-23': 14, '2018-05-10': 18, '2018-08-02': 19,
+const currentDate = '2026-11-09';
+// Nearby dates are prototype scenarios. Their densities are adapted from the supplied charts and hourly CSV.
+const scenarioCounts = {
+  '2026-11-01': 0, '2026-11-02': 2, '2026-11-03': 18,
+  '2026-11-04': 46, '2026-11-05': 76, '2026-11-06': 122,
+  '2026-11-07': 196, '2026-11-08': 197,
 };
 const hourlyPeaks = {
-  '2018-10-11': 128, '2018-10-12': 121, '2018-10-13': 44, '2018-12-09': 42,
-  '2018-08-20': 26, '2018-08-19': 26, '2018-09-20': 19, '2018-09-14': 17,
-  '2018-03-02': 17, '2018-09-19': 14, '2018-01-17': 12, '2018-06-08': 12,
-  '2018-09-10': 9, '2018-09-21': 9, '2018-09-16': 9, '2018-09-01': 9,
-  '2018-12-28': 8, '2018-01-23': 8, '2018-05-10': 7, '2018-08-02': 7,
+  '2026-11-03': 12, '2026-11-04': 26, '2026-11-05': 44,
+  '2026-11-06': 42, '2026-11-07': 128, '2026-11-08': 121,
 };
-const historicalCache = new Map();
+const scenarioCache = new Map();
 const dayInfo = (date) => date === currentDate ? { kind: 'current', count: incidents.length }
-  : date === '2026-10-08' ? { kind: 'sample', count: 2 }
-  : date === '2026-10-07' ? { kind: 'sample', count: 0 }
-  : Object.hasOwn(historicalCounts, date) ? { kind: 'historical', count: historicalCounts[date] }
+  : Object.hasOwn(scenarioCounts, date) ? { kind: 'scenario', count: scenarioCounts[date] }
   : { kind: 'unavailable', count: null };
 function dayIncidents() {
   const { kind, count } = dayInfo(state.day);
   if (kind === 'current') return incidents;
-  if (kind === 'sample') return count ? incidents.slice(0, count).map((item, index) => ({ ...item, id: `sample-${index}`, demo: true })) : [];
-  if (kind !== 'historical') return [];
-  if (!historicalCache.has(state.day)) historicalCache.set(state.day, Array.from({ length: count }, (_, index) => {
+  if (kind !== 'scenario') return [];
+  if (!scenarioCache.has(state.day)) scenarioCache.set(state.day, Array.from({ length: count }, (_, index) => {
     const template = incidents[index % incidents.length];
-    return { ...template, id: `historical-${state.day}-${index}`, title: `Outage ${String(index + 1).padStart(3, '0')} · ${template.title}`, meters: (index * 37 % 870) + 8, etr: '—', etrType: 'unavailable', demo: true };
+    return { ...template, id: `scenario-${state.day}-${index}`, title: `Outage ${String(index + 1).padStart(3, '0')} · ${template.title}`, meters: (index * 37 % 870) + 8, etr: '—', etrType: 'unavailable', demo: true };
   }));
-  return historicalCache.get(state.day);
+  return scenarioCache.get(state.day);
 }
 const shiftDate = (date, amount) => { const value = new Date(`${date}T12:00:00Z`); value.setUTCDate(value.getUTCDate() + amount); return value.toISOString().slice(0, 10); };
 
@@ -125,13 +118,21 @@ function calendarMonth(month, second = false) {
     const date = `${month}-${String(i + 1).padStart(2, '0')}`;
     const edge = date === start || date === end;
     const between = end && date > start && date < end;
-    return `<button type="button" class="calendar-day ${edge ? 'range-edge' : ''} ${between ? 'in-range' : ''}" data-calendar-date="${date}" aria-label="${formatDate(date)}" aria-pressed="${edge ? 'true' : 'false'}">${i + 1}</button>`;
+    const info = dayInfo(date);
+    const heat = info.count === null ? 'unknown' : info.count === 0 ? '0' : info.count <= 12 ? '1' : info.count <= 49 ? '2' : info.count <= 99 ? '3' : '4';
+    const countLabel = info.count === null ? 'no data' : info.count === 0 ? 'no outages' : `${info.count} ${info.kind === 'current' ? 'active outages' : 'outages open'}`;
+    const peakLabel = hourlyPeaks[date] ? `; example hourly peak ${hourlyPeaks[date]}` : '';
+    return `<button type="button" class="calendar-day heat-${heat} ${edge ? 'range-edge' : ''} ${between ? 'in-range' : ''}" data-calendar-date="${date}" aria-label="${formatDate(date)}: ${countLabel}${peakLabel}" title="${formatDate(date)} · ${countLabel}${peakLabel}" aria-pressed="${edge ? 'true' : 'false'}"><span>${i + 1}</span>${info.count !== null ? `<small>${info.count}</small>` : ''}</button>`;
   }).join('');
   return `<div class="calendar-month ${second ? 'second-month' : ''}"><h3>${title}</h3><div class="calendar-weekdays">${['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((day) => `<span>${day}</span>`).join('')}</div><div class="calendar-days">${days}</div></div>`;
 }
 function rangeCalendar() {
   if (!state.calendarOpen) return '';
-  return `<div class="range-popover" role="dialog" aria-label="Select date range"><div class="range-popover-header"><div><strong>Select dates</strong><small>${state.calendarStart ? `${formatDate(state.calendarStart)} · select an end date` : 'Choose a start and end date'}</small></div><div><button type="button" data-calendar-month="-1" aria-label="Previous month">←</button><button type="button" data-calendar-month="1" aria-label="Next month">→</button></div></div><div class="calendar-months">${calendarMonth(state.calendarMonth)}${calendarMonth(shiftMonth(state.calendarMonth, 1), true)}</div><div class="range-popover-footer"><span>${state.calendarStart ? 'Select the end date, or use one day.' : formatRange()}</span><div><button type="button" data-action="calendar-cancel">Cancel</button>${state.calendarStart ? '<button type="button" class="calendar-apply" data-action="calendar-single">Use one day</button>' : ''}</div></div></div>`;
+  const visibleYear = Number(state.calendarMonth.slice(0, 4));
+  const visibleMonth = Number(state.calendarMonth.slice(5));
+  const monthOptions = Array.from({ length: 12 }, (_, index) => `<option value="${String(index + 1).padStart(2, '0')}" ${index + 1 === visibleMonth ? 'selected' : ''}>${new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2020, index, 1)))}</option>`).join('');
+  const yearOptions = Array.from({ length: 3 }, (_, index) => Number(currentDate.slice(0, 4)) - 1 + index).map((year) => `<option value="${year}" ${year === visibleYear ? 'selected' : ''}>${year}</option>`).join('');
+  return `<div class="range-popover" role="dialog" aria-label="Select date range"><div class="range-popover-header"><div class="calendar-jump"><select id="calendar-month-select" aria-label="Calendar month">${monthOptions}</select><select id="calendar-year-select" aria-label="Calendar year">${yearOptions}</select></div><div class="calendar-nav"><button type="button" data-calendar-month="-1" aria-label="Previous month">←</button><button type="button" data-calendar-month="1" aria-label="Next month">→</button></div></div><p class="calendar-hint">${state.calendarStart ? `${formatDate(state.calendarStart)} · select an end date` : 'Choose a start and end date'}</p><div class="calendar-months">${calendarMonth(state.calendarMonth)}${calendarMonth(shiftMonth(state.calendarMonth, 1), true)}</div><div class="calendar-heat-legend" aria-label="Outages open on a day">${[['unknown', 'No data'], ['0', '0'], ['1', '1–12'], ['2', '13–49'], ['3', '50–99'], ['4', '100+']].map(([level, label]) => `<span><i class="heat-${level}"></i>${label}</span>`).join('')}</div><div class="range-popover-footer"><span>${state.calendarStart ? 'Select the end date, or use one day.' : formatRange()}</span><div><button type="button" data-action="calendar-cancel">Cancel</button>${state.calendarStart ? '<button type="button" class="calendar-apply" data-action="calendar-single">Use one day</button>' : ''}</div></div></div>`;
 }
 
 function sidebar() {
@@ -191,7 +192,7 @@ function header(forceHistory = false, withBack = false) {
   if (state.view === 'weather' && !forceHistory) return `<header class="page-header"><h1>Storm visibility</h1><p class="impact-summary">Illustrative path · ${formatRange()}</p></header>`;
   const day = dayInfo(state.day);
   const meters = incidents.reduce((total, item) => total + item.meters, 0).toLocaleString();
-  const summary = day.kind === 'current' ? `${day.count} active · ${meters} meters affected` : day.kind === 'historical' ? `${day.count} open · Peak ${hourlyPeaks[state.day]}` : day.kind === 'sample' ? `${day.count} outage${day.count === 1 ? '' : 's'}` : 'No data for this date';
+  const summary = day.kind === 'current' ? `${day.count} active · ${meters} meters affected` : day.kind === 'scenario' ? `${day.count} outage${day.count === 1 ? '' : 's'}${hourlyPeaks[state.day] ? ` · Hourly peak ${hourlyPeaks[state.day]}` : ''}` : 'No data for this date';
   return `<header class="page-header">${withBack ? '<button type="button" class="header-back" data-page="home" aria-label="Back to outage history">←</button>' : ''}<h1>Outage history</h1><p class="impact-summary">${formatRangeLabel()} · ${state.rangeStart !== state.day ? 'At range end · ' : ''}${summary}</p></header>`;
 }
 
@@ -268,14 +269,14 @@ function storm() {
   ];
   const rangeLabel = formatRange();
   const period = state.rangeStart > currentDate ? 'Forward scenario' : 'Historical replay';
-  const chartDates = Object.keys(historicalCounts).filter((date) => date >= state.rangeStart && date <= state.day).sort().slice(0, 7);
+  const chartDates = Object.keys(scenarioCounts).filter((date) => date >= state.rangeStart && date <= state.day).sort().slice(0, 7);
   return `<section class="storm-view" aria-label="Storm path and feeder risk">
     <div class="storm-heading"><div><span class="storm-eyebrow">${period} · illustrative</span><h2>Storm path and feeder risk</h2><p>Explore how a weather band could move across the territory during ${rangeLabel}.</p></div><span class="storm-step">${phase.label}</span></div>
     <div class="storm-layout"><div class="storm-map"><div class="storm-map-title"><strong>Territory overview</strong><small>Schematic positions</small></div><svg viewBox="0 0 640 330" role="img" aria-label="Illustrative storm moving west to east across three feeders"><defs><linearGradient id="storm-band"><stop stop-color="#a8a29e" stop-opacity="0"/><stop offset=".5" stop-color="#78716c" stop-opacity=".28"/><stop offset="1" stop-color="#a8a29e" stop-opacity="0"/></linearGradient></defs><rect x="18" y="18" width="604" height="294" rx="20" fill="#fafaf9" stroke="#e7e5e4"/><path d="M80 250 C180 220 180 112 285 104 S460 145 555 68" fill="none" stroke="#d6d3d1" stroke-width="24" stroke-linecap="round"/><path d="M70 246 C178 215 184 108 286 102 S462 146 566 70" fill="none" stroke="#78716c" stroke-width="2" stroke-dasharray="7 7"/><ellipse cx="${phase.band}" cy="165" rx="112" ry="178" fill="url(#storm-band)"/><path d="M60 170 H580" stroke="#a8a29e" stroke-width="2" stroke-dasharray="5 8"/><path d="M568 163 l12 7 -12 7" fill="none" stroke="#78716c" stroke-width="2"/>${feeders.map((feeder, index) => `<g><circle cx="${feeder.x}" cy="${feeder.y}" r="19" fill="#fff" stroke="${phase.risks[index] === 'High' ? '#44403c' : '#a8a29e'}" stroke-width="3"/><circle cx="${feeder.x}" cy="${feeder.y}" r="5" fill="#44403c"/><text x="${feeder.x}" y="${feeder.y - 28}" text-anchor="middle" font-size="14" font-family="Inter, sans-serif" fill="#44403c">${feeder.name}</text></g>`).join('')}<text x="36" y="295" font-size="13" font-family="Inter, sans-serif" fill="#78716c">West</text><text x="565" y="295" font-size="13" font-family="Inter, sans-serif" fill="#78716c">East</text></svg><div class="storm-legend"><span><i class="storm-key-band"></i> Weather band</span><span><i class="storm-key-line"></i> Path</span><span><i class="storm-key-dot"></i> Feeder</span></div></div>
     <div class="storm-risk"><h3>Feeders at risk</h3><p>${phase.detail}</p>${feeders.map((feeder, index) => `<div class="feeder-risk"><div><strong>${feeder.name}</strong><small>${feeder.area}</small></div><span class="risk-level risk-${phase.risks[index].toLowerCase()}">${phase.risks[index]}</span></div>`).join('')}</div></div>
     <div class="storm-timeline"><div><strong>Weather movement</strong><span>${phase.label} · stage ${state.stormStep + 1} of 3</span></div><input id="storm-progress" type="range" min="0" max="2" step="1" value="${state.stormStep}" aria-label="Storm movement stage"/><div class="storm-stage-labels"><span>Approaching</span><span>Crossing</span><span>Clearing</span></div></div>
-    ${chartDates.length ? `<div class="storm-chart"><strong>Outages open on selected chart dates</strong><div>${chartDates.map((date) => `<span><b>${date}</b><em>${historicalCounts[date]}</em></span>`).join('')}</div></div>` : ''}
-    <p class="storm-disclaimer">Illustrative storm path and feeder risk. No measured weather, forecast, or feeder geography is connected. Historical outage counts come from the supplied charts.</p>
+    ${chartDates.length ? `<div class="storm-chart"><strong>Outages in selected example dates</strong><div>${chartDates.map((date) => `<span><b>${date}</b><em>${scenarioCounts[date]}</em></span>`).join('')}</div></div>` : ''}
+    <p class="storm-disclaimer">Illustrative storm path, feeder risk, and outage counts. No measured weather, forecast, or feeder geography is connected. Example densities are adapted from the supplied charts and hourly CSV.</p>
   </section>`;
 }
 
@@ -431,7 +432,7 @@ document.addEventListener('click', (event) => {
     case 'panel': state.panel = true; render(); break;
     case 'panel-close': state.panel = false; render(); break;
     case 'voice': toast('Voice input is not connected in this prototype.'); break;
-    case 'demo-record': toast('This is an illustrative row; the supplied charts do not include incident details.'); break;
+    case 'demo-record': toast('This is an illustrative outage; the supplied data does not include incident details.'); break;
     case 'sample': toast('Additional sample incidents are not included in this prototype.'); break;
   }
 });
@@ -462,6 +463,12 @@ document.addEventListener('submit', (event) => {
 });
 document.addEventListener('change', (event) => {
   if (event.target.id === 'status-filter') { state.statusFilter = event.target.value; state.pageIndex = 0; render(); return; }
+  if (event.target.id === 'calendar-month-select' || event.target.id === 'calendar-year-select') {
+    const month = event.target.id === 'calendar-month-select' ? event.target.value : state.calendarMonth.slice(5);
+    const year = event.target.id === 'calendar-year-select' ? event.target.value : state.calendarMonth.slice(0, 4);
+    state.calendarMonth = `${year}-${month}`;
+    render();
+  }
 });
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && state.calendarOpen) { state.calendarOpen = false; state.calendarStart = null; render(); document.querySelector('.range-trigger')?.focus(); }
