@@ -2,15 +2,32 @@ const A = (name) => `./assets/${name}.svg`;
 const icon = (name, cls = '') => `<img class="icon ${cls}" src="${A(name)}" alt="" />`;
 
 const incidents = [
-  { id: 'tree', title: 'Tree on line', status: 'Awaiting replacement part from Truck 357', mobileStatus: 'Awaiting replacement part', meters: 850, etr: '10:40', priority: true, phases: [['Travel ✓', 19, true], ['Parts', 33], ['Repair', 38], ['Checks', 10]], current: 19 },
-  { id: 'wire', title: 'Wire across driveway', status: 'Traveling to secure hazard; repair time unresolved', mobileStatus: 'Crew traveling to secure hazard', meters: 12, etr: 'Unknown', priority: true, phases: [['Travel', 15], ['Remaining time unresolved', 85, false, true]], current: 0 },
-  { id: 'unknown', title: 'Cause not yet known', status: 'Searching for fault; estimate withheld', mobileStatus: 'Searching for fault', meters: 420, etr: 'Unknown', phases: [['Travel ✓', 15, true], ['Remaining time unresolved', 85, false, true]], current: 15 },
-  { id: 'pole', title: 'Broken pole', status: 'Traveling · pole repair baseline 2–3h', mobileStatus: 'Crew traveling', meters: 260, etr: '11:55–12:55', phases: [['Travel', 14], ['Repair', 78], ['Checks', 8]], current: 0 },
-  { id: 'lightning', title: 'Lightning damage', status: 'Queued until 10:40; not yet traveling', mobileStatus: 'Crew queued until 10:40', meters: 118, etr: '11:30–11:40', phases: [['Queue', 59], ['Travel', 14], ['Repair', 18], ['Checks', 9]], current: 0 },
-  { id: 'conductor', title: 'Conductor damage', status: 'Splicing line · 45–55m repair remaining', mobileStatus: 'Line repair underway', meters: 96, etr: '10:20', phases: [['Travel ✓', 20, true], ['Repair', 68], ['Checks', 12]], current: 20 },
-  { id: 'squirrel', title: 'Squirrel contact', status: 'Traveling · repair baseline 20–35m', mobileStatus: 'Crew traveling', meters: 64, etr: '10:00–10:15', phases: [['Travel', 28], ['Repair', 53], ['Checks', 19]], current: 0 },
-  { id: 'insulator', title: 'Damaged insulator', status: 'Repair reported complete; checks underway', mobileStatus: 'Repair complete · checks underway', meters: 32, etr: '09:25', phases: [['Travel ✓', 27, true], ['Repair ✓', 54, true], ['Checks', 19]], current: 81 },
+  { id: 'tree', title: 'Tree on line', status: 'Awaiting replacement part from Truck 357', mobileStatus: 'Awaiting replacement part', workflow: 'parts', meters: 850, etr: '10:40', priority: true, phases: [['Travel ✓', 19, true], ['Parts', 33], ['Repair', 38], ['Checks', 10]], current: 19 },
+  { id: 'wire', title: 'Wire across driveway', status: 'Traveling to secure hazard; repair time unresolved', mobileStatus: 'Crew traveling to secure hazard', workflow: 'traveling', meters: 12, etr: 'Unknown', priority: true, phases: [['Travel', 15], ['Remaining time unresolved', 85, false, true]], current: 0 },
+  { id: 'unknown', title: 'Cause not yet known', status: 'Searching for fault; estimate withheld', mobileStatus: 'Searching for fault', workflow: 'investigating', meters: 420, etr: 'Unknown', phases: [['Travel ✓', 15, true], ['Remaining time unresolved', 85, false, true]], current: 15 },
+  { id: 'pole', title: 'Broken pole', status: 'Traveling · pole repair baseline 2–3h', mobileStatus: 'Crew traveling', workflow: 'traveling', meters: 260, etr: '11:55–12:55', phases: [['Travel', 14], ['Repair', 78], ['Checks', 8]], current: 0 },
+  { id: 'lightning', title: 'Lightning damage', status: 'Queued until 10:40; not yet traveling', mobileStatus: 'Crew queued until 10:40', workflow: 'queued', meters: 118, etr: '11:30–11:40', phases: [['Queue', 59], ['Travel', 14], ['Repair', 18], ['Checks', 9]], current: 0 },
+  { id: 'conductor', title: 'Conductor damage', status: 'Splicing line · 45–55m repair remaining', mobileStatus: 'Line repair underway', workflow: 'repairing', meters: 96, etr: '10:20', phases: [['Travel ✓', 20, true], ['Repair', 68], ['Checks', 12]], current: 20 },
+  { id: 'squirrel', title: 'Squirrel contact', status: 'Traveling · repair baseline 20–35m', mobileStatus: 'Crew traveling', workflow: 'traveling', meters: 64, etr: '10:00–10:15', phases: [['Travel', 28], ['Repair', 53], ['Checks', 19]], current: 0 },
+  { id: 'insulator', title: 'Damaged insulator', status: 'Repair reported complete; checks underway', mobileStatus: 'Repair complete · checks underway', workflow: 'checks', meters: 32, etr: '09:25', phases: [['Travel ✓', 27, true], ['Repair ✓', 54, true], ['Checks', 19]], current: 81 },
 ];
+
+const workflowColumns = [
+  { id: 'queued', label: 'Queued', description: 'Waiting for dispatch' },
+  { id: 'traveling', label: 'Traveling', description: 'Crew en route' },
+  { id: 'investigating', label: 'Investigating', description: 'Locating the cause' },
+  { id: 'parts', label: 'Waiting on parts', description: 'Repair blocked' },
+  { id: 'repairing', label: 'Repairing', description: 'Work underway' },
+  { id: 'checks', label: 'Checks', description: 'Confirming restoration' },
+];
+const workflowIds = new Set(workflowColumns.map((column) => column.id));
+const savedWorkflow = (() => {
+  try {
+    const value = JSON.parse(localStorage.getItem('wake-electric-workflow') || '{}');
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+  }
+  catch { return {}; }
+})();
 
 const messages = [
   { time: '8:50', source: 'Field crew · Original', body: '“Tree leaning on the line.”', note: 'Crew arrival report · 8:50', quote: true },
@@ -20,7 +37,7 @@ const messages = [
   { time: '9:13', source: 'Field operations · Summary', body: 'Repair scope expanded. Part located on Truck 357; ETR revised to 10:40.', note: 'Based on original field report · 9:10 ↑' },
 ];
 
-const state = { page: 'outages', view: 'cards', selected: 'tree', sidebar: true, panel: false, tab: 'internal', drafts: [], expanded: new Set(), toast: '' };
+const state = { page: 'outages', view: 'cards', selected: 'tree', sidebar: true, panel: false, tab: 'internal', drafts: [], expanded: new Set(), workflow: savedWorkflow, toast: '' };
 const recent = [
   ['Heritage outage', 'zap', 'tree'], ['Why did the ETR change?', 'search', 'tree'],
   ['Tree-related outage history', 'search', 'tree'], ['Crew availability', 'zap', 'tree'],
@@ -28,6 +45,16 @@ const recent = [
 ];
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const selected = () => incidents.find((item) => item.id === state.selected) || incidents[0];
+const workflowFor = (item) => workflowIds.has(state.workflow[item.id]) ? state.workflow[item.id] : item.workflow;
+const workflowLabel = (id) => workflowColumns.find((column) => column.id === id)?.label || id;
+const statusFor = (item, mobile = false) => workflowFor(item) === item.workflow ? (mobile ? item.mobileStatus : item.status) : `Moved to ${workflowLabel(workflowFor(item))}`;
+function setWorkflow(id, workflow) {
+  const item = incidents.find((incident) => incident.id === id);
+  if (!item || !workflowIds.has(workflow)) return;
+  if (workflow === item.workflow) delete state.workflow[id]; else state.workflow[id] = workflow;
+  try { localStorage.setItem('wake-electric-workflow', JSON.stringify(state.workflow)); } catch {}
+  render();
+}
 
 function sidebar() {
   const collapsed = !state.sidebar;
@@ -50,7 +77,7 @@ function journey(item, compact = false) {
 
 function card(item, index) {
   return `<button class="incident-card ${item.priority ? 'priority' : ''} ${index === 0 ? 'featured' : ''}" data-incident="${item.id}" aria-label="Open ${item.title} incident">
-    <div class="card-top"><h2>${item.title}</h2><p class="desktop-status">${item.status}</p><p class="mobile-status">${item.mobileStatus}</p></div>
+    <div class="card-top"><h2>${item.title}</h2><p class="desktop-status">${statusFor(item)}</p><p class="mobile-status">${statusFor(item, true)}</p></div>
     <div class="card-bottom"><div class="card-facts"><strong>${item.meters} meters</strong><span>ETR ${item.etr}</span></div>${journey(item)}</div>
   </button>`;
 }
@@ -60,16 +87,27 @@ function composer() {
   return `<form class="composer" id="composer"><div class="composer-box"><input id="message-input" name="message" type="text" autocomplete="off" aria-label="Message" placeholder="${placeholder}" /><button type="button" class="voice-button" data-action="voice">${icon('mic')}<span>Use voice</span></button><button type="submit" class="send-button">Send ↑</button></div><small>Accio is Ai and can make mistakes</small></form>`;
 }
 
-function header() { return `<header class="page-header"><div><h1>Active outages</h1><strong class="impact-summary"><span class="desktop-summary">9 active · 1,870 impacted meters</span><span class="mobile-summary">8 active · 1,852 meters impacted</span></strong></div><div class="view-switch" role="group" aria-label="View"><button data-view="cards" class="${state.view === 'cards' ? 'on' : ''}">Cards</button><button data-view="list" class="${state.view === 'list' ? 'on' : ''}">List</button></div></header>`; }
-
-function list() {
-  const active = incidents.filter((i) => i.id !== 'lightning' && i.id !== 'insulator');
-  const queued = incidents.filter((i) => i.id === 'lightning' || i.id === 'insulator');
-  const row = (item) => `<button class="table-row" data-incident="${item.id}"><div><strong>${item.title}</strong><small>${item.status}</small></div><strong>${item.meters} meters</strong><span>ETR ${item.etr}</span>${journey(item, true)}</button>`;
-  return `<div class="incident-table"><div class="table-columns"><span>Fault / status</span><span>Impact</span><span>ETR</span><span>Work state</span></div><div class="table-section"><strong>Active incidents <b>6</b></strong><span>Crews on site or blocked after diagnosis</span></div>${active.map(row).join('')}<div class="table-section"><strong>Queued incidents <b>3</b></strong><span>Not yet traveling or assigned</span></div>${queued.map(row).join('')}<button class="table-row sample-row" data-action="sample"><div><strong>Stress-test queue sample</strong><small>12 additional queued incidents · 1,852 total meters</small></div><strong>1,852 meters</strong><span>ETR varies</span><span class="sample-actions">Queue · 12 more<br />Search · Filter · Continue</span></button></div>`;
+function header() {
+  const meters = incidents.reduce((total, item) => total + item.meters, 0).toLocaleString();
+  return `<header class="page-header"><div><h1>Active outages</h1><strong class="impact-summary">${incidents.length} active · ${meters} impacted meters</strong></div><div class="view-switch" role="group" aria-label="View"><button data-view="cards" class="${state.view === 'cards' ? 'on' : ''}" aria-pressed="${state.view === 'cards'}">Cards</button><button data-view="list" class="${state.view === 'list' ? 'on' : ''}" aria-pressed="${state.view === 'list'}">List</button><button data-view="kanban" class="${state.view === 'kanban' ? 'on' : ''}" aria-pressed="${state.view === 'kanban'}">Kanban</button></div></header>`;
 }
 
-function outages() { return `<main class="main-content">${header()}<div class="main-scroll">${state.view === 'cards' ? `<div class="incident-grid">${incidents.map(card).join('')}</div>` : list()}</div>${composer()}</main>`; }
+function list() {
+  const active = incidents.filter((i) => workflowFor(i) !== 'queued');
+  const queued = incidents.filter((i) => workflowFor(i) === 'queued');
+  const row = (item) => `<button class="table-row" data-incident="${item.id}"><div><strong>${item.title}</strong><small>${statusFor(item)}</small></div><strong>${item.meters} meters</strong><span>ETR ${item.etr}</span>${journey(item, true)}</button>`;
+  return `<div class="incident-table"><div class="table-columns"><span>Fault / status</span><span>Impact</span><span>ETR</span><span>Work state</span></div><div class="table-section"><strong>Active incidents <b>${active.length}</b></strong><span>Crews on site or blocked after diagnosis</span></div>${active.map(row).join('')}<div class="table-section"><strong>Queued incidents <b>${queued.length}</b></strong><span>Not yet traveling or assigned</span></div>${queued.map(row).join('')}</div>`;
+}
+
+function kanban() {
+  return `<div class="board-intro"><span>Drag cards between statuses, or use each card’s Move to menu.</span><span>Sample workflow · saved in this browser</span></div><div class="kanban-board" aria-label="Outages by status">${workflowColumns.map((column) => {
+    const items = incidents.filter((item) => workflowFor(item) === column.id);
+    const meters = items.reduce((total, item) => total + item.meters, 0);
+    return `<section class="kanban-column" data-workflow="${column.id}" aria-label="${column.label}, ${items.length} incidents"><div class="kanban-column-header"><div><h2>${column.label}</h2><p>${column.description}</p></div><span class="column-count">${items.length}</span></div><div class="column-impact">${meters.toLocaleString()} meters affected</div><div class="kanban-stack">${items.length ? items.map((item) => `<article class="kanban-card ${item.priority ? 'priority' : ''}" draggable="true" data-drag-id="${item.id}"><button class="kanban-open" data-incident="${item.id}" aria-label="Open ${item.title} incident"><h3>${item.title}</h3><p>${statusFor(item)}</p><div class="kanban-facts"><strong>${item.meters} meters</strong><span>ETR ${item.etr}</span></div></button><label class="move-label"><span>Move to</span><select data-status-for="${item.id}" aria-label="Move ${item.title} to status">${workflowColumns.map((option) => `<option value="${option.id}" ${option.id === column.id ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label></article>`).join('') : '<p class="column-empty">Drop an incident here</p>'}</div></section>`;
+  }).join('')}</div>`;
+}
+
+function outages() { return `<main class="main-content">${header()}<div class="main-scroll ${state.view === 'kanban' ? 'board-scroll' : ''}">${state.view === 'cards' ? `<div class="incident-grid">${incidents.map(card).join('')}</div>` : state.view === 'list' ? list() : kanban()}</div>${composer()}</main>`; }
 
 function home() { return `<main class="main-content empty-main"><div class="empty-message"><h1>Power’s all up</h1><p>No active outages reported. New incidents will appear here when reported.</p><small>${icon('feed-dot')} Last received 09:14:52 · 8 seconds ago</small></div>${composer()}</main>`; }
 
@@ -89,7 +127,7 @@ function contextSections(inPanel = false) {
 
 function detail() {
   const item = selected();
-  return `<main class="main-content detail-main"><div class="detail-content"><div class="detail-nav"><button data-page="outages">← All outages</button><button data-action="next">Next incident ↓</button></div><h1>${item.title}</h1><p class="crew-line">Crew · Chase Kearney · Nate Reichel · Luke Retzloff</p><button class="detail-summary" data-action="panel"><div><span>${item.meters} meters</span><span>ETR ${item.id === 'tree' ? '9:55 → 10:40' : item.etr}</span></div><strong>${item.title} · ${item.status.toLowerCase()}</strong></button>${messagesMarkup()}${contextSections()}</div>${composer()}</main>`;
+  return `<main class="main-content detail-main"><div class="detail-content"><div class="detail-nav"><button data-page="outages">← All outages</button><button data-action="next">Next incident ↓</button></div><h1>${item.title}</h1><p class="crew-line">Crew · Chase Kearney · Nate Reichel · Luke Retzloff</p><button class="detail-summary" data-action="panel"><div><span>${item.meters} meters</span><span>ETR ${item.id === 'tree' ? '9:55 → 10:40' : item.etr}</span></div><strong>${item.title} · ${statusFor(item).toLowerCase()}</strong></button>${messagesMarkup()}${contextSections()}</div>${composer()}</main>`;
 }
 
 function panel() {
@@ -100,7 +138,10 @@ function panel() {
 function placeholder(page) { const names = { files: 'Files', settings: 'Settings', account: 'Account' }; return `<main class="main-content placeholder-main"><h1>${names[page]}</h1><p>This destination is a placeholder in the prototype.</p>${composer()}</main>`; }
 
 function render() {
+  const scrollLeft = document.querySelector('.main-scroll')?.scrollLeft || 0;
   document.querySelector('#app').innerHTML = `<div class="app-shell">${sidebar()}${state.page === 'outages' ? outages() : state.page === 'home' ? home() : state.page === 'detail' ? detail() : placeholder(state.page)}</div>${state.panel ? panel() : ''}${state.toast ? `<div class="toast" role="status">${escapeHtml(state.toast)}</div>` : ''}`;
+  const scroller = document.querySelector('.main-scroll');
+  if (state.view === 'kanban' && scroller) scroller.scrollLeft = scrollLeft;
 }
 
 function toast(message) { state.toast = message; render(); window.setTimeout(() => { state.toast = ''; render(); }, 2600); }
@@ -126,6 +167,39 @@ document.addEventListener('submit', (event) => {
   event.preventDefault(); const input = event.target.elements.message; const body = input.value.trim(); if (!body) return;
   state.drafts.push({ time: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), source: 'You · Draft', body });
   state.page = 'detail'; state.tab = 'internal'; render();
+});
+document.addEventListener('change', (event) => {
+  const id = event.target.dataset.statusFor;
+  if (id) setWorkflow(id, event.target.value);
+});
+document.addEventListener('dragstart', (event) => {
+  const card = event.target.closest('.kanban-card');
+  if (!card) return;
+  event.dataTransfer.effectAllowed = 'move';
+  event.dataTransfer.setData('text/plain', card.dataset.dragId);
+  card.classList.add('dragging');
+});
+document.addEventListener('dragend', () => {
+  document.querySelectorAll('.kanban-card.dragging, .kanban-column.drop-target').forEach((element) => element.classList.remove('dragging', 'drop-target'));
+});
+document.addEventListener('dragover', (event) => {
+  const column = event.target.closest('.kanban-column');
+  if (!column) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'move';
+  document.querySelectorAll('.kanban-column.drop-target').forEach((element) => { if (element !== column) element.classList.remove('drop-target'); });
+  column.classList.add('drop-target');
+});
+document.addEventListener('dragleave', (event) => {
+  const column = event.target.closest('.kanban-column');
+  if (column && !column.contains(event.relatedTarget)) column.classList.remove('drop-target');
+});
+document.addEventListener('drop', (event) => {
+  const column = event.target.closest('.kanban-column');
+  if (!column) return;
+  event.preventDefault();
+  const id = event.dataTransfer.getData('text/plain');
+  setWorkflow(id, column.dataset.workflow);
 });
 render();
 window.addEventListener('resize', () => {
