@@ -163,14 +163,17 @@ button:focus-visible, input:focus-visible {
   display: flex;
   align-items: stretch;
   gap: 14px;
-  width: max-content;
+  width: 100%;
+  min-width: 810px;
   min-height: min(660px, calc(100vh - 270px));
-  padding: 0 40px 2px 0;
+  padding: 0 0 2px;
 }
 .kanban-column {
   display: flex;
   flex-direction: column;
-  width: 260px;
+  flex: 1;
+  width: 0;
+  min-width: 0;
   min-height: 440px;
   padding: 14px;
   border: 1px solid var(--stone-200);
@@ -181,7 +184,6 @@ button:focus-visible, input:focus-visible {
 .kanban-column.drop-target { border-color: var(--stone-700); background: var(--stone-200); }
 .kanban-column-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .kanban-column h2 { margin: 0; font-size: 15px; line-height: 21px; font-weight: 650; letter-spacing: -.02em; }
-.kanban-column-header p { margin: 3px 0 0; color: var(--stone-500); font-size: 11px; line-height: 16px; }
 .column-count {
   display: grid;
   place-items: center;
@@ -240,8 +242,8 @@ button:focus-visible, input:focus-visible {
   .table-row .journey { display: none; }
   .board-intro { display: block; margin-bottom: 12px; }
   .board-intro span:last-child { display: block; margin-top: 3px; }
-  .kanban-board { min-height: calc(100dvh - 315px); padding-right: 16px; }
-  .kanban-column { width: min(270px, calc(100vw - 60px)); }
+  .kanban-board { width: max-content; min-width: 0; min-height: calc(100dvh - 315px); padding-right: 16px; }
+  .kanban-column { flex: none; width: min(270px, calc(100vw - 60px)); }
   .incident-grid { gap: 12px; }
   .incident-card, .incident-card.featured { height: 142px; min-height: 142px; padding: 18px; border-radius: 14px; }
   .incident-card h2, .incident-card.featured h2 { font-size: 21px; line-height: 26px; }

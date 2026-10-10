@@ -14,7 +14,7 @@ Open <http://localhost:8080>. The app can also be opened directly as `index.html
 
 - Select an incident card or row to open its conversation.
 - Switch between Cards, List, and Kanban from the toolbar.
-- In Kanban, drag an incident between status columns or use its **Move to** menu. Changes are saved in this browser only.
+- In Kanban, drag an incident between **Queued**, **In progress**, and **Checks**, or use its **Move to** menu. Waiting for parts is Queued; Checks stays active until restoration is confirmed. Changes are saved in this browser only.
 - Use the sidebar to open the empty Home state, return to outages, start a chat, or select a recent conversation.
 - Expand context sections and switch between internal and member messages.
 - The composer adds a local draft message to the conversation. It does not send anything externally.
