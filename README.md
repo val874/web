@@ -1,0 +1,21 @@
+# Wake Electric prototype
+
+A responsive, dependency-free prototype of the [Accio Figma section](https://www.figma.com/design/8hjPsx1HuSDRC8nRv0ELmH/Accio-components?node-id=102-4439). Incident information is sample data; no live outage feed or message delivery is connected.
+
+## Run locally
+
+```sh
+python3 -m http.server 8080
+```
+
+Open <http://localhost:8080>. The app can also be opened directly as `index.html`.
+
+## Prototype interactions
+
+- Select an incident card or row to open its conversation.
+- Switch between Cards and List from the toolbar.
+- Use the sidebar to open the empty Home state, return to outages, start a chat, or select a recent conversation.
+- Expand context sections and switch between internal and member messages.
+- The composer adds a local draft message to the conversation. It does not send anything externally.
+
+The interface is responsive down to the mobile layout in the design. SVG icons are local exports from Figma.
