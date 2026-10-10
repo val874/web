@@ -187,7 +187,9 @@ button:focus-visible, input:focus-visible {
 .table-row strong { font-weight: 600; letter-spacing: -.03em; }
 .table-row small { color: var(--stone-500); }
 
-.detail-main { padding-top: 38px; }
+.detail-main { padding-top: 0; }
+.detail-content { flex: 1; min-height: 0; padding-top: 22px; }
+.detail-main .page-header h1, .outage-chat-main .page-header h1 { font-size: 16px; line-height: 22px; letter-spacing: -.025em; }
 .detail-nav button { padding: 8px 11px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); font-weight: 550; }
 .detail-nav button:hover { background: var(--stone-100); }
 .detail-main h1 { font-size: 34px; font-weight: 650; letter-spacing: -.045em; }
@@ -210,6 +212,37 @@ button:focus-visible, input:focus-visible {
 .workspace-message { margin: 22px auto 0; padding: 14px 16px; max-width: 500px; border: 1px solid var(--stone-200); border-radius: 14px; background: var(--white); text-align: left; }
 .workspace-message strong { font-size: 12px; }
 .workspace-message p { margin: 6px 0 0; }
+
+.outage-chat-main { padding-top: 0; }
+.outage-chat-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 22px; flex: 1; min-height: 0; padding: 6px 0 105px; }
+.outage-chat-thread { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.outage-chat-thread .detail-nav { margin: 0 0 20px; }
+.outage-chat-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 4px 12px 0; }
+.outage-chat-empty { max-width: 600px; margin: 13vh auto 0; text-align: center; }
+.outage-chat-empty h2 { margin: 0 0 9px; font-size: 24px; letter-spacing: -.035em; }
+.outage-chat-empty p { margin: 0; color: var(--stone-500); font-size: 13px; line-height: 1.55; }
+.outage-chat-message { width: min(600px, 100%); margin: 0 0 14px auto; padding: 16px; border: 1px solid var(--stone-200); border-radius: 16px; background: var(--white); }
+.outage-chat-message small { color: var(--stone-500); font-size: 11px; }
+.outage-chat-message p { margin: 9px 0 13px; font-size: 14px; line-height: 1.45; }
+.outage-chat-message button { padding: 7px 10px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--stone-50); color: var(--stone-700); font-size: 11px; }
+.outage-chat-message button:hover:not(:disabled) { background: var(--stone-200); }
+.outage-chat-message button:disabled { opacity: .55; cursor: default; }
+.outage-context { position: sticky; top: 6px; align-self: start; min-width: 0; padding: 15px; border: 1px solid var(--stone-200); border-radius: 16px; background: var(--white); box-shadow: 0 2px 12px #1c191708; }
+.context-card-top { display: flex; justify-content: space-between; gap: 8px; color: var(--stone-500); font-size: 10px; font-weight: 600; letter-spacing: .025em; }
+.context-switch { display: flex; gap: 5px; margin-top: 13px; overflow: auto; }
+.context-switch button { overflow: hidden; flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--stone-50); color: var(--stone-500); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.context-switch button.active { border-color: var(--stone-900); background: var(--stone-900); color: var(--white); }
+.context-card-main { padding: 17px 0 15px; }
+.context-card-main h2 { margin: 0 0 7px; font-size: 18px; line-height: 1.2; letter-spacing: -.03em; }
+.context-card-main > p { min-height: 34px; margin: 0; color: var(--stone-500); font-size: 11px; line-height: 1.5; }
+.context-metrics { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.context-metrics strong { font-size: 21px; letter-spacing: -.04em; }
+.context-metrics small { color: var(--stone-500); font-size: 10px; font-weight: 500; letter-spacing: 0; }
+.context-metrics > span { color: var(--stone-700); font-size: 11px; }
+.context-card-bottom { display: flex; align-items: center; gap: 5px; padding-top: 11px; border-top: 1px solid var(--stone-200); }
+.context-card-bottom button { min-width: 29px; height: 29px; padding: 0 8px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); color: var(--stone-700); font-size: 11px; }
+.context-card-bottom button:last-child { flex: 1; }
+.context-card-bottom button:hover { background: var(--stone-100); }
 
 .panel-scrim { background: #1c19176b; backdrop-filter: blur(2px); }
 .conversation-panel { border-radius: 20px 0 0 20px; background: var(--stone-50); overflow: hidden; }
@@ -326,6 +359,7 @@ button:focus-visible, input:focus-visible {
 @media (max-width: 1100px) {
   .main-content { padding-left: 28px; padding-right: 28px; }
   .page-header { margin-left: -28px; margin-right: -28px; padding-left: 28px; padding-right: 28px; }
+  .outage-chat-layout { grid-template-columns: minmax(0, 1fr) 245px; gap: 16px; }
   .date-bar { align-items: stretch; flex-direction: column; gap: 10px; }
   .view-switch { align-self: flex-start; }
   .outage-list-head, .outage-row { grid-template-columns: minmax(0, 1fr) 108px 96px 96px; gap: 8px; }
@@ -400,10 +434,21 @@ button:focus-visible, input:focus-visible {
   .voice-button { padding: 5px; }
   .voice-button span { display: none; }
   .send-button { height: 36px; }
-  .detail-main { padding: 76px 0 0; }
-  .detail-content { width: calc(100% - 32px); }
+  .detail-main, .outage-chat-main { padding: 48px 16px 0; }
+  .detail-content { width: 100%; padding-top: 15px; }
   .detail-main h1 { font-size: 29px; }
   .detail-main .composer { bottom: 0; }
+  .outage-chat-layout { display: flex; flex-direction: column; gap: 14px; padding: 5px 0 105px; overflow-y: auto; }
+  .outage-context { position: static; order: -1; align-self: stretch; width: 100%; padding: 12px; }
+  .context-card-main { padding: 11px 0; }
+  .context-card-main h2 { font-size: 16px; }
+  .context-card-main > p { min-height: 0; }
+  .context-metrics { flex-direction: row; justify-content: space-between; align-items: baseline; margin-top: 10px; }
+  .context-metrics strong { font-size: 18px; }
+  .context-card-bottom { padding-top: 9px; }
+  .outage-chat-thread { min-height: 220px; }
+  .outage-chat-scroll { overflow: visible; }
+  .outage-chat-empty { margin: 28px auto 0; }
   .context-sections { display: flex; flex-wrap: wrap; gap: 8px; }
   .context-row { width: auto; border: 1px solid var(--stone-200); padding: 8px 10px; }
 }
