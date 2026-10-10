@@ -27,7 +27,7 @@ Each ETR has a `predicted`, `confirmed`, or `unavailable` status in the prototyp
 
 ## Account and roles
 
-The sidebar Account entry provides demo sign in/out and one role selection page. The demo session and selected role are stored in browser local storage, without email, passwords, or server authentication. The permissions table is a proposed onboarding model, not enforced authorization. Dispatch can post internal messages and approve member notifications; Field operations can report observations and post internal messages; Customer support can draft member updates from approved information; Operations leadership can create reports. Field observations are initially assigned only to Field operations and can be revised when the team settles the policy.
+Demo sign in and role selection are separate full-screen onboarding steps outside the workspace shell. The sidebar Account entry, available after onboarding, shows the current role and provides Change role and Sign out. Sign out clears the demo role and returns to Sign in. The completed demo session and selected role are stored in browser local storage, without email, passwords, or server authentication. The permissions table on onboarding is a proposed model, not enforced authorization. Dispatch can post internal messages and approve member notifications; Field operations can report observations and post internal messages; Customer support can draft member updates from approved information; Operations leadership can create reports. Field observations are initially assigned only to Field operations and can be revised when the team settles the policy.
 
 ## Production path
 
