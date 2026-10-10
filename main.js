@@ -37,7 +37,7 @@ const messages = [
   { time: '9:13', source: 'Field operations · Summary', body: 'Repair scope expanded. Part located on Truck 357; ETR revised to 10:40.', note: 'Based on original field report · 9:10 ↑' },
 ];
 
-const state = { page: 'home', view: 'cards', selected: 'tree', sidebar: true, panel: false, tab: 'internal', drafts: [], expanded: new Set(), workflow: savedWorkflow, toast: '' };
+const state = { page: 'home', view: 'cards', selected: 'tree', sidebar: true, mobileNav: false, panel: false, tab: 'internal', drafts: [], expanded: new Set(), workflow: savedWorkflow, toast: '' };
 const recent = [
   ['Heritage outage', 'tree'], ['Why did the ETR change?', 'tree'],
   ['Tree-related outage history', 'tree'], ['Crew availability', 'tree'],
@@ -57,14 +57,15 @@ function setWorkflow(id, workflow) {
 }
 
 function sidebar() {
-  const collapsed = !state.sidebar;
-  return `<aside class="sidebar ${collapsed ? 'collapsed' : ''}">
-    <div class="brand-row">${collapsed ? '' : '<strong>Wake Electric</strong>'}<button class="icon-button collapse-button" data-action="sidebar" aria-label="${collapsed ? 'Expand' : 'Collapse'} sidebar">${icon(collapsed ? 'panel-left-open' : 'panel-left-close')}</button></div>
+  const mobile = window.matchMedia('(max-width:700px)').matches;
+  const collapsed = !state.sidebar && !mobile;
+  return `<aside class="sidebar ${collapsed ? 'collapsed' : ''} ${state.mobileNav ? 'mobile-open' : ''}" id="app-sidebar">
+    <div class="brand-row">${collapsed ? '' : '<strong>Wake Electric</strong>'}<button class="icon-button collapse-button" data-action="${mobile ? 'mobile-nav' : 'sidebar'}" aria-label="${mobile ? 'Close navigation' : `${collapsed ? 'Expand' : 'Collapse'} sidebar`}">${icon(mobile ? 'ph-x' : collapsed ? 'panel-left-open' : 'panel-left-close')}</button></div>
     <nav class="nav-primary" aria-label="Main navigation">
-      <button class="nav-item ${state.page === 'home' ? 'active' : ''}" data-page="home" title="Home">${icon('house')}<span>Home</span></button>
-      <button class="nav-item ${state.page === 'files' ? 'active' : ''}" data-page="files" title="Files">${icon('folder')}<span>Files</span></button>
-      <button class="nav-item new-chat ${state.page === 'new-chat' ? 'active' : ''}" data-action="new-chat" title="New chat">${icon('plus')}<span>New chat</span></button>
-      <div class="chat-section"><h2>Chats</h2><div class="recent">${recent.map(([label, id]) => `<button class="nav-item chat-link" data-incident="${id}" title="${escapeHtml(label)}"><span>${escapeHtml(label)}</span></button>`).join('')}</div></div>
+      <button class="nav-item ${state.page === 'home' ? 'active' : ''}" data-page="home" title="Home">${icon('ph-house')}<span>Home</span></button>
+      <button class="nav-item ${state.page === 'files' ? 'active' : ''}" data-page="files" title="Files">${icon('ph-folder')}<span>Files</span></button>
+      <button class="nav-item new-chat ${state.page === 'new-chat' ? 'active' : ''}" data-action="new-chat" title="New chat">${icon('ph-note-pencil')}<span>New chat</span></button>
+      <div class="chat-section"><h2>Recent</h2><div class="recent">${recent.map(([label, id]) => `<button class="nav-item chat-link" data-incident="${id}" title="${escapeHtml(label)}"><span>${escapeHtml(label)}</span></button>`).join('')}</div></div>
     </nav>
     <nav class="nav-bottom" aria-label="Account navigation"><div class="nav-divider"></div><button class="nav-item" data-page="settings" title="Settings">${icon('settings')}<span>Settings</span></button><button class="nav-item" data-page="account" title="Account">${icon('account')}<span>Account</span></button></nav>
   </aside>`;
@@ -138,7 +139,7 @@ function placeholder(page) { const names = { files: 'Files', settings: 'Settings
 
 function render() {
   const scrollLeft = document.querySelector('.main-scroll')?.scrollLeft || 0;
-  document.querySelector('#app').innerHTML = `<div class="app-shell">${sidebar()}${state.page === 'home' ? outages() : state.page === 'new-chat' ? newChat() : state.page === 'detail' ? detail() : placeholder(state.page)}</div>${state.panel ? panel() : ''}${state.toast ? `<div class="toast" role="status">${escapeHtml(state.toast)}</div>` : ''}`;
+  document.querySelector('#app').innerHTML = `<div class="app-shell"><div class="mobile-appbar"><button class="mobile-menu-button" data-action="mobile-nav" aria-label="Open navigation" aria-expanded="${state.mobileNav}" aria-controls="app-sidebar">${icon('ph-list')}</button><strong>Wake Electric</strong></div>${state.mobileNav ? '<button class="mobile-nav-scrim" data-action="mobile-nav" aria-label="Close navigation"></button>' : ''}${sidebar()}${state.page === 'home' ? outages() : state.page === 'new-chat' ? newChat() : state.page === 'detail' ? detail() : placeholder(state.page)}</div>${state.panel ? panel() : ''}${state.toast ? `<div class="toast" role="status">${escapeHtml(state.toast)}</div>` : ''}`;
   const scroller = document.querySelector('.main-scroll');
   if (state.view === 'kanban' && scroller) scroller.scrollLeft = scrollLeft;
 }
@@ -146,14 +147,15 @@ function render() {
 function toast(message) { state.toast = message; render(); window.setTimeout(() => { state.toast = ''; render(); }, 2600); }
 document.addEventListener('click', (event) => {
   const target = event.target.closest('button, .panel-scrim'); if (!target) return;
-  if (target.dataset.page) { state.page = target.dataset.page; state.sidebar = true; state.panel = false; render(); return; }
-  if (target.dataset.incident) { state.selected = target.dataset.incident; state.page = 'detail'; state.sidebar = false; state.panel = false; render(); return; }
+  if (target.dataset.page) { state.page = target.dataset.page; state.sidebar = true; state.mobileNav = false; state.panel = false; render(); return; }
+  if (target.dataset.incident) { state.selected = target.dataset.incident; state.page = 'detail'; state.sidebar = false; state.mobileNav = false; state.panel = false; render(); return; }
   if (target.dataset.view) { state.view = target.dataset.view; render(); return; }
   if (target.dataset.tab) { state.tab = target.dataset.tab; render(); return; }
   if (target.dataset.expand) { state.expanded.has(target.dataset.expand) ? state.expanded.delete(target.dataset.expand) : state.expanded.add(target.dataset.expand); render(); return; }
   switch (target.dataset.action) {
     case 'sidebar': state.sidebar = !state.sidebar; render(); break;
-    case 'new-chat': state.page = 'new-chat'; render(); document.querySelector('#message-input')?.focus(); break;
+    case 'mobile-nav': state.mobileNav = !state.mobileNav; render(); break;
+    case 'new-chat': state.page = 'new-chat'; state.mobileNav = false; render(); document.querySelector('#message-input')?.focus(); break;
     case 'panel': state.panel = true; render(); break;
     case 'panel-close': state.panel = false; render(); break;
     case 'next': state.selected = incidents[(incidents.findIndex((i) => i.id === state.selected) + 1) % incidents.length].id; render(); break;
@@ -202,6 +204,7 @@ document.addEventListener('drop', (event) => {
 });
 render();
 window.addEventListener('resize', () => {
+  if (!window.matchMedia('(max-width:700px)').matches && state.mobileNav) { state.mobileNav = false; render(); }
   const input = document.querySelector('#message-input');
   if (input && state.page === 'home') input.placeholder = window.matchMedia('(max-width:700px)').matches ? 'Message outage team…' : 'Ask..';
 });

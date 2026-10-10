@@ -15,8 +15,8 @@ Open <http://localhost:8080>. The app can also be opened directly as `index.html
 - Select an incident card or row to open its conversation.
 - Switch between Cards, List, and Kanban from the toolbar.
 - In Kanban, drag an incident between **Queued**, **In progress**, and **Checks**, or use its **Move to** menu. Waiting for parts is Queued; Checks stays active until restoration is confirmed. Changes are saved in this browser only.
-- Home opens the outage dashboard. The sidebar shows recent chats as a simple text list; New chat opens a blank prompt.
+- Home opens the outage dashboard. Recent chats appear as a simple text list; New chat opens a blank prompt. On mobile, the menu button opens the navigation drawer.
 - Expand context sections and switch between internal and member messages.
 - The composer adds a local draft message to the conversation. It does not send anything externally.
 
-The interface uses a rounded stone theme with bundled Inter typography. It remains responsive down to the mobile layout in the design. SVG icons are local exports from Figma.
+The interface uses a rounded stone theme with bundled Inter typography. It remains responsive down to mobile widths. Home, Files, New chat, and mobile menu icons come from [Phosphor Icons](https://github.com/phosphor-icons/core) (MIT); the remaining SVG icons are local Figma exports.

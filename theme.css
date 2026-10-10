@@ -31,15 +31,18 @@ button:focus-visible, input:focus-visible {
 .brand-row strong { font-size: 17px; letter-spacing: -.025em; }
 .icon-button { border-radius: 999px; }
 .icon-button:hover { background: var(--stone-200); }
+.mobile-appbar { display: none; }
+.nav-primary { gap: 2px; padding-top: 16px; min-height: 0; overflow-y: auto; }
+.nav-primary .nav-item { height: 40px; }
 .nav-item { border-radius: 10px; font-weight: 450; }
 .nav-item:hover { background: var(--stone-100); }
 .nav-item.active { background: var(--stone-200); font-weight: 600; }
-.nav-primary .new-chat { margin-top: 8px; }
-.new-chat > .icon { width: 18px; height: 18px; margin-left: 1px; margin-right: 1px; }
-.chat-section { min-width: 0; margin-top: 13px; }
-.chat-section h2 { margin: 0 14px 8px; color: var(--stone-500); font-size: 11px; line-height: 18px; font-weight: 600; letter-spacing: .02em; }
-.chat-section .recent { gap: 2px; }
-.chat-section .chat-link { height: 38px; padding-left: 14px; color: var(--stone-700); font-size: 13px; }
+.nav-primary .new-chat { margin-top: 6px; }
+.new-chat > .icon { width: 20px; height: 20px; }
+.chat-section { min-width: 0; margin-top: 10px; }
+.chat-section h2 { margin: 0 14px 4px; color: var(--stone-500); font-size: 11px; line-height: 18px; font-weight: 600; letter-spacing: .02em; }
+.chat-section .recent { gap: 0; }
+.chat-section .chat-link { height: 34px; padding-left: 14px; color: var(--stone-700); font-size: 13px; }
 .chat-link span { overflow: hidden; text-overflow: ellipsis; }
 .collapsed .chat-section { display: none; }
 .nav-divider { border-color: var(--stone-200); }
@@ -232,8 +235,19 @@ button:focus-visible, input:focus-visible {
 }
 
 @media (max-width: 700px) {
-  .main-content { padding: 22px 16px 0; }
-  .page-header { flex-direction: column; gap: 14px; min-height: 142px; }
+  .mobile-appbar { position: fixed; inset: 0 0 auto; z-index: 9; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--stone-200); background: var(--stone-50); }
+  .mobile-appbar strong { font-size: 15px; font-weight: 650; letter-spacing: -.025em; }
+  .mobile-menu-button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: transparent; }
+  .mobile-menu-button:hover { background: var(--stone-200); }
+  .mobile-menu-button .icon { width: 21px; height: 21px; }
+  .mobile-nav-scrim { position: fixed; inset: 0; z-index: 29; border: 0; background: #1c191766; }
+  .sidebar, .sidebar.collapsed { position: fixed; top: 0; bottom: 0; left: 0; z-index: 30; display: flex; width: min(290px, calc(100vw - 48px)); min-width: 0; height: 100dvh; transform: translateX(-120%); transition: transform .18s ease; }
+  .sidebar.mobile-open { transform: translateX(0); box-shadow: 8px 0 28px #1c191714; }
+  .sidebar .brand-row { padding-left: 18px; }
+  .nav-primary .nav-item { height: 44px; }
+  .chat-section .chat-link { height: 40px; }
+  .main-content { padding: 76px 16px 0; }
+  .page-header { flex-direction: column; gap: 12px; min-height: 126px; }
   .page-header h1 { font-size: 29px; line-height: 36px; }
   .impact-summary { margin-top: 4px; font-size: 13px; }
   .view-switch { display: flex; align-self: flex-start; }
@@ -262,7 +276,7 @@ button:focus-visible, input:focus-visible {
   .voice-button { padding: 5px; }
   .voice-button span { display: none; }
   .send-button { height: 36px; }
-  .detail-main { padding: 22px 0 0; }
+  .detail-main { padding: 76px 0 0; }
   .detail-content { width: calc(100% - 32px); }
   .detail-main h1 { font-size: 29px; }
   .detail-main .composer { bottom: 0; }
