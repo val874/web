@@ -25,6 +25,10 @@ Storm is an illustrative path and feeder risk schematic with three playback stag
 
 Each ETR has a `predicted`, `confirmed`, or `unavailable` status in the prototype. The statuses are demonstration metadata, because the supplied source does not verify ETR confidence. Opening an outage keeps the desktop sidebar independent. The top bar centers the outage name and shows Outage details; Chat appears only after a message exists for that outage. Entering a chat collapses the left navigation until the user opens it, and the chat appears in Recent. The compact chat summary card holds the outage status, affected meters, and ETR. Its See details action switches tabs without an overlay. The detail page's internal conversation is separate from the private outage chat; both are keyed by outage ID, while the general dashboard chat is separate. Sharing a chat message to the internal conversation requires an explicit action.
 
+## Account and roles
+
+The sidebar Account entry provides demo sign in/out and one role selection page. The demo session and selected role are stored in browser local storage, without email, passwords, or server authentication. The permissions table is a proposed onboarding model, not enforced authorization. Dispatch can post internal messages and approve member notifications; Field operations can report observations and post internal messages; Customer support can draft member updates from approved information; Operations leadership can create reports. Field observations are initially assigned only to Field operations and can be revised when the team settles the policy.
+
 ## Production path
 
 Replace the in-memory day adapter with an API returning range metadata, paged incident records, and ETR source/confidence. Keep range, query, status, sort, and page in the request. Add weather and feeder geometry feeds for the Storm view. Hour-level playback needs timestamped incident and weather events and should be added only when those records exist.

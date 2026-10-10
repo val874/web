@@ -61,7 +61,22 @@ const messages = [
   { time: '9:13', source: 'Field operations · Summary', body: 'Repair scope expanded. Part located on Truck 357; ETR revised to 10:40.', note: 'Based on original field report · 9:10 ↑' },
 ];
 
-const state = { page: 'home', rangeStart: currentDate, day: currentDate, view: 'cards', viewOverride: false, calendarOpen: false, calendarMonth: currentDate.slice(0, 7), calendarStart: null, stormStep: 0, pageIndex: 0, query: '', statusFilter: 'all', sort: 'impact', selected: 'tree', sidebar: true, mobileNav: false, panel: false, tab: 'internal', outageDrafts: {}, outageChats: {}, chatDrafts: [], expanded: new Set(), toast: '' };
+function readDemoAccount() {
+  try { return JSON.parse(window.localStorage.getItem('outage-intelligence-demo-account') || '{}'); }
+  catch { return {}; }
+}
+const savedAccount = readDemoAccount();
+const state = { page: 'home', rangeStart: currentDate, day: currentDate, view: 'cards', viewOverride: false, calendarOpen: false, calendarMonth: currentDate.slice(0, 7), calendarStart: null, stormStep: 0, pageIndex: 0, query: '', statusFilter: 'all', sort: 'impact', selected: 'tree', sidebar: true, mobileNav: false, panel: false, tab: 'internal', signedIn: savedAccount.signedIn === true, role: savedAccount.role || null, outageDrafts: {}, outageChats: {}, chatDrafts: [], expanded: new Set(), toast: '' };
+function saveDemoAccount() {
+  try { window.localStorage.setItem('outage-intelligence-demo-account', JSON.stringify({ signedIn: state.signedIn, role: state.role })); }
+  catch { /* The prototype still works when local storage is unavailable. */ }
+}
+const roles = [
+  { id: 'dispatch', name: 'Dispatch', summary: 'Coordinate restoration and control outbound updates.', capabilities: ['Post internal messages', 'Approve member notifications', 'View outage history'] },
+  { id: 'field', name: 'Field operations', summary: 'Report what crews observe and how repairs are progressing.', capabilities: ['Report field observations', 'Post internal messages', 'View outage history'] },
+  { id: 'support', name: 'Customer support', summary: 'Answer member questions using approved outage information.', capabilities: ['Draft member updates', 'View approved notifications', 'View outage history'] },
+  { id: 'leadership', name: 'Operations leadership', summary: 'Review the system picture and prepare operational reports.', capabilities: ['Create reports', 'View outage history', 'View approved notifications'] },
+];
 const recent = [
   ['Heritage outage', 'tree'], ['Why did the ETR change?', 'tree'],
   ['Tree-related outage history', 'tree'], ['Crew availability', 'tree'],
@@ -135,6 +150,7 @@ function sidebar() {
       <button class="nav-item new-chat ${state.page === 'new-chat' ? 'active' : ''}" data-action="new-chat" title="New chat">${icon('ph-note-pencil')}<span>New chat</span></button>
       <div class="chat-section"><h2>Recent</h2><div class="recent">${outageRecents}${recent.map(([label, id]) => `<button class="nav-item chat-link" data-incident="${id}" title="${escapeHtml(label)}"><span>${escapeHtml(label)}</span></button>`).join('')}</div></div>
     </nav>
+    <div class="nav-bottom"><button class="nav-item ${state.page === 'account' ? 'active' : ''}" data-page="account" title="Account" aria-label="Account">${icon('account')}<span>Account${state.signedIn && state.role ? ` · ${roles.find((role) => role.id === state.role)?.name || ''}` : ''}</span></button></div>
   </aside>`;
 }
 
@@ -328,11 +344,16 @@ function panel() {
   return `<div class="panel-scrim" data-action="panel-close"></div><aside class="conversation-panel" aria-label="${escapeHtml(item.title)} conversation"><header><span>${escapeHtml(item.title)} · Conversation</span><button data-action="panel-close">Close ×</button></header><div class="panel-scroll"><div class="pinned"><small>Current understanding</small><h2>${item.title}</h2><strong>${statusFor(item)}</strong><div><strong>${item.meters} meters</strong><span>${etrText(item)}</span></div>${item.id === 'tree' ? '<small>Previous predicted ETR 9:55 · part need reported at 9:10</small><p>Delivery, repair completion, switching and service restoration not confirmed.</p>' : ''}</div>${messagesMarkup(true)}${contextSections(true)}</div><form id="panel-composer" class="panel-composer"><input name="message" placeholder="Post to ${escapeHtml(item.title)} internal conversation…" aria-label="Post to internal conversation" /><button type="submit">Post internally ↑</button><small>Explicitly adds a draft to the internal conversation</small></form></aside>`;
 }
 
-function placeholder(page) { const names = { files: 'Files', settings: 'Settings', account: 'Account' }; return `<main class="main-content placeholder-main"><h1>${names[page]}</h1><p>This destination is a placeholder in the prototype.</p>${composer()}</main>`; }
+function accountPage() {
+  const activeRole = roles.find((role) => role.id === state.role);
+  const capabilityNames = ['View outage history', 'Post internal messages', 'Report field observations', 'Draft member updates', 'Approve member notifications', 'View approved notifications', 'Create reports'];
+  return `<main class="main-content account-main"><header class="account-header"><div><span class="account-eyebrow">WORKSPACE</span><h1>Account and role</h1><p>Choose how you work with outage information.</p></div><span class="account-state">${state.signedIn ? 'Signed in · Demo workspace' : 'Signed out'}</span></header><div class="account-scroll"><section class="account-profile" aria-label="Account details"><div class="profile-avatar">${icon('account')}</div><div class="profile-copy"><h2>${state.signedIn ? 'Demo workspace user' : 'Sign in to get started'}</h2><p>${state.signedIn ? `Role: ${activeRole?.name || 'Choose a role below'}` : 'No email or password is needed for this prototype.'}</p></div><button type="button" class="account-session-button" data-action="${state.signedIn ? 'demo-signout' : 'demo-signin'}">${state.signedIn ? 'Sign out' : 'Sign in'}</button></section><section class="role-section" aria-labelledby="role-heading"><div class="role-intro"><div><h2 id="role-heading">Select your role</h2><p>Preview the tools and responsibilities for each team.</p></div>${activeRole && state.signedIn ? `<span class="selected-role">Current role · ${activeRole.name}</span>` : ''}</div><div class="role-grid">${roles.map((role) => `<button type="button" class="role-card ${state.signedIn && state.role === role.id ? 'selected' : ''}" data-role="${role.id}" aria-pressed="${state.signedIn && state.role === role.id}" ${state.signedIn ? '' : 'disabled'}><span class="role-card-top"><strong>${role.name}</strong><span class="role-check" aria-hidden="true">${state.signedIn && state.role === role.id ? '✓' : ''}</span></span><span class="role-summary">${role.summary}</span><span class="role-highlights">${role.capabilities.slice(0, 2).join(' · ')}</span></button>`).join('')}</div>${state.signedIn ? '' : '<p class="role-hint">Sign in to select a role.</p>'}</section><section class="permissions-section" aria-labelledby="permissions-heading"><div class="permissions-intro"><h2 id="permissions-heading">Role permissions</h2><p>A starting point for onboarding and access design.</p></div><div class="permissions-table" role="table" aria-label="Role permissions"><div class="permissions-row permissions-head" role="row"><span role="columnheader">Capability</span>${roles.map((role) => `<span role="columnheader">${role.name}</span>`).join('')}</div>${capabilityNames.map((capability) => `<div class="permissions-row" role="row"><span role="cell">${capability}</span>${roles.map((role) => `<span role="cell" aria-label="${role.name}: ${role.capabilities.includes(capability) ? 'Included' : 'Not included'}">${role.capabilities.includes(capability) ? '✓' : '—'}</span>`).join('')}</div>`).join('')}</div><p class="permission-note">Proposed prototype policy: Field operations records field observations; Dispatch approves member notifications. Roles preview access here; real authentication and enforcement are not connected.</p></section></div></main>`;
+}
+function placeholder(page) { const names = { files: 'Files', settings: 'Settings' }; return `<main class="main-content placeholder-main"><h1>${names[page]}</h1><p>This destination is a placeholder in the prototype.</p>${composer()}</main>`; }
 
 function render() {
   const scrollLeft = document.querySelector('.main-scroll')?.scrollLeft || 0;
-  document.querySelector('#app').innerHTML = `<div class="app-shell"><div class="mobile-appbar">${state.page === 'outage-chat' || state.page === 'detail' ? '<button class="mobile-menu-button" data-page="home" aria-label="Back to outage history">←</button>' : `<button class="mobile-menu-button" data-action="mobile-nav" aria-label="Open navigation" aria-expanded="${state.mobileNav}" aria-controls="app-sidebar">${icon('ph-list')}</button>`}<strong>${state.page === 'home' ? (state.view === 'weather' ? 'Storm visibility' : 'Outage history') : state.page === 'detail' || state.page === 'outage-chat' ? escapeHtml(selected().title) : productName}</strong></div>${state.mobileNav ? '<button class="mobile-nav-scrim" data-action="mobile-nav" aria-label="Close navigation"></button>' : ''}${sidebar()}${state.page === 'home' ? outages() : state.page === 'new-chat' ? newChat() : state.page === 'detail' ? detail() : state.page === 'outage-chat' ? outageChat() : placeholder(state.page)}</div>${state.panel ? panel() : ''}${state.toast ? `<div class="toast" role="status">${escapeHtml(state.toast)}</div>` : ''}`;
+  document.querySelector('#app').innerHTML = `<div class="app-shell"><div class="mobile-appbar">${state.page === 'outage-chat' || state.page === 'detail' ? '<button class="mobile-menu-button" data-page="home" aria-label="Back to outage history">←</button>' : `<button class="mobile-menu-button" data-action="mobile-nav" aria-label="Open navigation" aria-expanded="${state.mobileNav}" aria-controls="app-sidebar">${icon('ph-list')}</button>`}<strong>${state.page === 'home' ? (state.view === 'weather' ? 'Storm visibility' : 'Outage history') : state.page === 'detail' || state.page === 'outage-chat' ? escapeHtml(selected().title) : state.page === 'account' ? 'Account' : productName}</strong></div>${state.mobileNav ? '<button class="mobile-nav-scrim" data-action="mobile-nav" aria-label="Close navigation"></button>' : ''}${sidebar()}${state.page === 'home' ? outages() : state.page === 'new-chat' ? newChat() : state.page === 'detail' ? detail() : state.page === 'outage-chat' ? outageChat() : state.page === 'account' ? accountPage() : placeholder(state.page)}</div>${state.panel ? panel() : ''}${state.toast ? `<div class="toast" role="status">${escapeHtml(state.toast)}</div>` : ''}`;
   const scroller = document.querySelector('.main-scroll');
   if (state.view === 'kanban' && scroller) scroller.scrollLeft = scrollLeft;
   if (state.page === 'outage-chat') {
@@ -365,6 +386,7 @@ document.addEventListener('click', (event) => {
   if (target.dataset.pageStep) { state.pageIndex = Math.max(0, state.pageIndex + Number(target.dataset.pageStep)); render(); return; }
   if (target.dataset.page) { state.page = target.dataset.page; if (state.page === 'outage-chat') state.sidebar = false; state.mobileNav = false; state.panel = false; render(); return; }
   if (target.dataset.chatIncident) { selectOutage(target.dataset.chatIncident); state.page = 'outage-chat'; state.sidebar = false; state.mobileNav = false; state.panel = false; render(); return; }
+  if (target.dataset.role) { if (state.signedIn && roles.some((role) => role.id === target.dataset.role)) { state.role = target.dataset.role; saveDemoAccount(); render(); } return; }
   if (target.dataset.incident) { selectOutage(target.dataset.incident); state.page = 'detail'; state.mobileNav = false; state.panel = false; render(); return; }
   if (target.dataset.shareChat !== undefined) {
     const draft = state.outageChats[state.selected]?.[Number(target.dataset.shareChat)];
@@ -385,6 +407,8 @@ document.addEventListener('click', (event) => {
     case 'sidebar': state.sidebar = !state.sidebar; render(); break;
     case 'mobile-nav': state.mobileNav = !state.mobileNav; render(); break;
     case 'new-chat': state.page = 'new-chat'; state.mobileNav = false; render(); document.querySelector('#message-input')?.focus(); break;
+    case 'demo-signin': state.signedIn = true; saveDemoAccount(); render(); break;
+    case 'demo-signout': state.signedIn = false; saveDemoAccount(); render(); break;
     case 'panel': state.panel = true; render(); break;
     case 'panel-close': state.panel = false; render(); break;
     case 'voice': toast('Voice input is not connected in this prototype.'); break;
