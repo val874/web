@@ -13,6 +13,7 @@ The supplied charts report **outages open on a day**, not incidents that started
 - 13+ incidents: List by default. Its table header holds incident search, status filter, and Impact and Estimate sorting, with 25 rows per page. Estimate sorting is disabled for chart dates because they provide no incident estimates. Cards show 12 per page. Board caps visible cards per column and preserves the full counts in its header badges.
 - Board hides Checks when its count is zero. Cards open their outage detail without status-move controls.
 - The compact top strip carries the Outage history title and day summary. The sidebar brand/collapse row aligns to its height. Mobile shows the title in the fixed app bar and the summary below it.
+- The date controls and Cards/List/Board/Storm switch share a row when the content area has room, wrapping if the sidebar or window narrows it. On mobile, the date range fills the first row and the view switch fills the next.
 - Mobile: List rows collapse into two-line summaries; navigation remains available through the drawer.
 
 ## Time navigation

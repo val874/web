@@ -79,8 +79,8 @@ button:focus-visible, input:focus-visible {
 .view-switch button.on { background: var(--stone-900); color: var(--white); }
 .view-switch button:not(.on):hover { background: var(--stone-100); color: var(--stone-900); }
 
-.date-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1200px; margin-bottom: 14px; }
-.date-controls { display: flex; align-items: center; gap: 6px; }
+.date-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 14px; max-width: 1200px; margin-bottom: 14px; }
+.date-controls { display: flex; flex: 0 1 320px; align-items: center; gap: 6px; min-width: 270px; }
 .range-picker-wrap { position: relative; min-width: 0; }
 .date-controls > button, .result-pager button { min-height: 34px; padding: 0 11px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); color: var(--stone-700); font-size: 12px; font-weight: 550; }
 .date-controls > button:hover, .result-pager button:not(:disabled):hover { background: var(--stone-100); }
@@ -446,8 +446,8 @@ button:focus-visible, input:focus-visible {
   .page-header { margin-left: -28px; margin-right: -28px; padding-left: 28px; padding-right: 28px; }
   .outage-chat-layout { grid-template-columns: minmax(0, 1fr) 245px; gap: 16px; }
   .outage-chat-main .composer { left: calc((100% - 245px - 16px) / 2); width: calc(100% - 245px - 72px); }
-  .date-bar { align-items: stretch; flex-direction: column; gap: 10px; }
-  .view-switch { align-self: flex-start; }
+  .date-bar { align-items: center; }
+  .view-switch { align-self: center; }
   .outage-list-head, .outage-row { grid-template-columns: minmax(0, 1fr) 108px 96px 96px; gap: 8px; }
 }
 
@@ -483,7 +483,7 @@ button:focus-visible, input:focus-visible {
   .outage-page-tabs button { padding: 0 10px; }
   .impact-summary { margin: 0; text-align: left; }
   .date-bar { flex-direction: column; align-items: stretch; gap: 9px; margin-bottom: 12px; }
-  .date-controls { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 8px; }
+  .date-controls { display: grid; flex: none; grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 8px; min-width: 0; width: 100%; }
   .date-controls > button { width: 36px; min-height: 36px; padding: 0; }
   .range-trigger { width: 100%; }
   .range-popover { left: 50%; width: min(344px, calc(100vw - 24px)); transform: translateX(-50%); padding: 14px; }
