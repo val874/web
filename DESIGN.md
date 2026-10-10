@@ -10,7 +10,7 @@ The supplied charts report **outages open on a day**, not incidents that started
 
 - 0 incidents: a clear empty state, with the date still visible.
 - 1–12 incidents: Cards by default; List and Board remain available.
-- 13+ incidents: List by default. Its table header holds incident search, status filter, and sort controls, with 25 rows per page. Cards show 12 per page. Board caps visible cards per column and preserves the full counts.
+- 13+ incidents: List by default. Its table header holds incident search, status filter, and Impact and Estimate sorting, with 25 rows per page. Estimate sorting is disabled for chart dates because they provide no incident estimates. Cards show 12 per page. Board caps visible cards per column and preserves the full counts in its header badges.
 - Mobile: List rows collapse into two-line summaries; navigation remains available through the drawer.
 
 ## Time navigation
