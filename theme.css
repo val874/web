@@ -64,26 +64,28 @@ button:focus-visible, input:focus-visible {
 .view-switch button.on { background: var(--stone-900); color: var(--white); }
 .view-switch button:not(.on):hover { background: var(--stone-100); color: var(--stone-900); }
 
-.date-bar { max-width: 1200px; padding: 0 0 4px; }
+.date-bar { max-width: 1200px; margin-bottom: 16px; }
 .date-controls { display: flex; align-items: center; gap: 6px; }
 .date-controls > button, .result-pager button { min-height: 34px; padding: 0 11px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); color: var(--stone-700); font-size: 12px; font-weight: 550; }
 .date-controls > button:hover, .result-pager button:not(:disabled):hover { background: var(--stone-100); }
 .date-picker { display: flex; align-items: center; height: 36px; padding: 0 10px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); }
 .date-picker input { width: 124px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--stone-900); font-size: 12px; font-weight: 600; }
-.day-note { max-width: 1200px; margin: 5px 0 16px; color: var(--stone-500); font-size: 11px; line-height: 16px; }
 .day-empty { max-width: 720px; margin: 52px auto 0; padding: 34px; border: 1px solid var(--stone-200); border-radius: 16px; background: var(--white); text-align: center; }
 .day-empty h2 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.03em; }
 .day-empty p { margin: 0; color: var(--stone-500); font-size: 13px; }
 
-.list-toolbar { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; max-width: 1200px; margin-bottom: 12px; }
-.list-toolbar label { display: flex; flex-direction: column; gap: 5px; color: var(--stone-500); font-size: 11px; font-weight: 550; }
-.list-toolbar input, .list-toolbar select { height: 36px; padding: 0 11px; border: 1px solid var(--stone-200); border-radius: 10px; background: var(--white); color: var(--stone-900); font-size: 12px; }
-.list-search { flex: 1; min-width: 190px; }
-.list-search input { width: 100%; }
 .list-count { margin-bottom: 8px; color: var(--stone-500); font-size: 11px; }
 .outage-list { max-width: 1200px; overflow: hidden; border: 1px solid var(--stone-200); border-radius: 14px; background: var(--white); }
 .outage-list-head, .outage-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px 125px 120px; align-items: center; gap: 14px; }
 .outage-list-head { padding: 11px 16px; border-bottom: 1px solid var(--stone-200); background: var(--stone-100); color: var(--stone-500); font-size: 11px; }
+.column-incident, .column-status { display: flex; min-width: 0; flex-direction: column; align-items: stretch; gap: 6px; }
+.column-status > span { line-height: 18px; }
+.column-heading { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--stone-500); font: inherit; font-weight: 550; text-align: left; cursor: pointer; }
+.column-heading:hover, .column-heading.selected { color: var(--stone-900); }
+.column-impact-sort { align-self: center; }
+.column-etr { align-self: center; }
+.column-incident input, .column-status select { width: 100%; min-width: 0; height: 34px; padding: 0 9px; border: 1px solid var(--stone-200); border-radius: 9px; background: var(--white); color: var(--stone-900); font-size: 11px; }
+.column-incident input::placeholder { color: var(--stone-500); }
 .outage-row { width: 100%; min-height: 61px; padding: 10px 16px; border: 0; border-bottom: 1px solid var(--stone-200); background: var(--white); color: var(--stone-900); text-align: left; }
 .outage-row:last-child { border-bottom: 0; }
 .outage-row:hover { background: var(--stone-50); }
@@ -284,13 +286,12 @@ button:focus-visible, input:focus-visible {
   .chat-section .chat-link { height: 40px; }
   .main-content { padding: 76px 16px 0; }
   .page-header { flex-direction: column; gap: 12px; min-height: 126px; }
-  .date-bar { display: block; }
-  .day-note { margin: 8px 0 12px; }
-  .list-toolbar { display: grid; grid-template-columns: 1fr 1fr; }
-  .list-search { grid-column: 1 / -1; }
-  .list-toolbar label { min-width: 0; }
-  .list-toolbar select { width: 100%; }
-  .outage-list-head { display: none; }
+  .date-bar { margin-bottom: 14px; }
+  .outage-list-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .column-incident { grid-column: 1 / -1; }
+  .column-incident input { max-width: none; }
+  .column-impact-sort { align-self: end; padding-bottom: 8px; }
+  .column-etr { display: none; }
   .outage-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; min-height: 76px; }
   .row-title { grid-column: 1 / -1; }
   .row-status { display: none; }

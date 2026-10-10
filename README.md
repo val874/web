@@ -13,10 +13,10 @@ Open <http://localhost:8080>. The app can also be opened directly as `index.html
 ## Prototype interactions
 
 - Select an incident card or row to open its conversation.
-- Switch between Cards, List, and Kanban from the toolbar.
+- Switch between Cards, List, and Board from the toolbar.
 - Choose a day with the calendar picker or previous/next buttons. The prototype includes a current day, quiet and empty samples, and 20 historical chart dates.
-- On busy days, List opens by default and supports search, status filtering, impact sorting, and 25-row pages. Cards paginate at 12; Kanban caps visible cards while keeping full column counts.
-- In Kanban, drag an incident between **Queued**, **In progress**, and **Checks**, or use its **Move to** menu. Waiting for parts is Queued; Checks stays active until restoration is confirmed. Changes are saved in this browser only.
+- On busy days, List opens by default and supports search, status filtering, and sorting in the table header, with 25-row pages. Cards paginate at 12; Board caps visible cards while keeping full column counts.
+- On Board, drag an incident between **Queued**, **In progress**, and **Checks**, or use its **Move to** menu. Waiting for parts is Queued; Checks stays active until restoration is confirmed. Changes are saved in this browser only.
 - Home opens the outage dashboard. Recent chats appear as a simple text list; New chat opens a blank prompt. On mobile, the menu button opens the navigation drawer.
 - Expand context sections and switch between internal and member messages.
 - The composer adds a local draft message to the conversation. It does not send anything externally.

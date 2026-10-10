@@ -44,7 +44,6 @@ function dayIncidents() {
   }));
   return historicalCache.get(state.day);
 }
-const dateLabel = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 const shiftDate = (date, amount) => { const value = new Date(`${date}T12:00:00Z`); value.setUTCDate(value.getUTCDate() + amount); return value.toISOString().slice(0, 10); };
 
 const workflowColumns = [
@@ -137,13 +136,11 @@ function header() {
   const day = dayInfo(state.day);
   const meters = incidents.reduce((total, item) => total + item.meters, 0).toLocaleString();
   const summary = day.kind === 'current' ? `${day.count} active · ${meters} impacted meters` : day.kind === 'historical' ? `${day.count} open on day · hourly peak ${hourlyPeaks[state.day]}` : day.kind === 'sample' ? `${day.count} sample outage${day.count === 1 ? '' : 's'}` : 'Data unavailable for this day';
-  return `<header class="page-header"><div><h1>${day.kind === 'current' ? 'Active outages' : 'Outage history'}</h1><strong class="impact-summary">${summary}</strong></div><div class="view-switch" role="group" aria-label="View"><button data-view="cards" class="${state.view === 'cards' ? 'on' : ''}" aria-pressed="${state.view === 'cards'}">Cards</button><button data-view="list" class="${state.view === 'list' ? 'on' : ''}" aria-pressed="${state.view === 'list'}">List</button><button data-view="kanban" class="${state.view === 'kanban' ? 'on' : ''}" aria-pressed="${state.view === 'kanban'}">Kanban</button></div></header>`;
+  return `<header class="page-header"><div><h1>${day.kind === 'current' ? 'Active outages' : 'Outage history'}</h1><strong class="impact-summary">${summary}</strong></div><div class="view-switch" role="group" aria-label="View"><button data-view="cards" class="${state.view === 'cards' ? 'on' : ''}" aria-pressed="${state.view === 'cards'}">Cards</button><button data-view="list" class="${state.view === 'list' ? 'on' : ''}" aria-pressed="${state.view === 'list'}">List</button><button data-view="kanban" class="${state.view === 'kanban' ? 'on' : ''}" aria-pressed="${state.view === 'kanban'}" title="Kanban board by status">Board</button></div></header>`;
 }
 
 function dateBar() {
-  const day = dayInfo(state.day);
-  const note = day.kind === 'historical' ? 'Count from supplied chart. Incident rows are illustrative density samples.' : day.kind === 'sample' ? 'Illustrative day for prototype review.' : day.kind === 'unavailable' ? 'No sample data is available for this date.' : 'Current prototype data.';
-  return `<div class="date-bar"><div class="date-controls"><button data-date-offset="-1" aria-label="Previous day">←</button><label class="date-picker"><input type="date" aria-label="Select calendar date" value="${state.day}" /></label><button data-date-offset="1" aria-label="Next day">→</button></div></div><p class="day-note">${dateLabel(state.day)} · ${note}</p>`;
+  return `<div class="date-bar"><div class="date-controls"><button data-date-offset="-1" aria-label="Previous day">←</button><label class="date-picker"><input type="date" aria-label="Select calendar date" value="${state.day}" /></label><button data-date-offset="1" aria-label="Next day">→</button></div></div>`;
 }
 
 const pageSize = (view) => view === 'list' ? 25 : 12;
@@ -163,7 +160,7 @@ function list() {
   const size = pageSize('list');
   const page = Math.min(state.pageIndex, Math.max(0, Math.ceil(items.length / size) - 1));
   const row = (item) => `<button class="outage-row" ${item.demo ? 'data-action="demo-record"' : `data-incident="${item.id}"`}><span class="row-title"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(statusFor(item))}</small></span><span class="row-status">${workflowLabel(workflowFor(item))}</span><strong class="row-impact">${item.meters.toLocaleString()} <small>meters</small></strong><span class="row-etr">${item.etr === '—' ? '—' : `ETR ${item.etr}`}</span></button>`;
-  return `<div class="list-toolbar"><label class="list-search">Search<input id="outage-search" type="search" placeholder="Find an outage" value="${escapeHtml(state.query)}" /></label><label>Status<select id="status-filter"><option value="all">All statuses</option>${workflowColumns.map((column) => `<option value="${column.id}" ${state.statusFilter === column.id ? 'selected' : ''}>${column.label}</option>`).join('')}</select></label><label>Sort<select id="sort-order"><option value="impact" ${state.sort === 'impact' ? 'selected' : ''}>Impact: high to low</option><option value="low-impact" ${state.sort === 'low-impact' ? 'selected' : ''}>Impact: low to high</option><option value="name" ${state.sort === 'name' ? 'selected' : ''}>Name</option></select></label></div><div class="list-count">${items.length.toLocaleString()} matching outage${items.length === 1 ? '' : 's'}</div><div class="outage-list"><div class="outage-list-head"><span>Incident</span><span>Status</span><span>Impact</span><span>Estimate</span></div>${items.length ? items.slice(page * size, (page + 1) * size).map(row).join('') : '<div class="list-no-match">No outages match these filters.</div>'}</div>${pager(items.length, size)}`;
+  return `<div class="list-count">${items.length.toLocaleString()} matching outage${items.length === 1 ? '' : 's'}</div><div class="outage-list"><div class="outage-list-head"><div class="column-incident"><button data-sort="name" class="column-heading ${state.sort === 'name' ? 'selected' : ''}" aria-label="Sort incidents by name">Incident ${state.sort === 'name' ? '↑' : ''}</button><input id="outage-search" type="search" aria-label="Search incidents" placeholder="Search incidents" value="${escapeHtml(state.query)}" /></div><label class="column-status"><span>Status</span><select id="status-filter" aria-label="Filter by status"><option value="all">All statuses</option>${workflowColumns.map((column) => `<option value="${column.id}" ${state.statusFilter === column.id ? 'selected' : ''}>${column.label}</option>`).join('')}</select></label><button class="column-heading column-impact-sort ${state.sort !== 'name' ? 'selected' : ''}" data-sort="impact" aria-label="Sort by impact">Impact ${state.sort === 'low-impact' ? '↑' : '↓'}</button><span class="column-etr">Estimate</span></div>${items.length ? items.slice(page * size, (page + 1) * size).map(row).join('') : '<div class="list-no-match">No outages match these filters.</div>'}</div>${pager(items.length, size)}`;
 }
 
 function kanban() {
@@ -226,6 +223,7 @@ function toast(message) { state.toast = message; render(); window.setTimeout(() 
 document.addEventListener('click', (event) => {
   const target = event.target.closest('button, .panel-scrim'); if (!target) return;
   if (target.dataset.dateOffset) { setDay(shiftDate(state.day, Number(target.dataset.dateOffset))); return; }
+  if (target.dataset.sort) { state.sort = target.dataset.sort === 'impact' && state.sort === 'impact' ? 'low-impact' : target.dataset.sort; state.pageIndex = 0; render(); return; }
   if (target.dataset.pageStep) { state.pageIndex = Math.max(0, state.pageIndex + Number(target.dataset.pageStep)); render(); return; }
   if (target.dataset.page) { state.page = target.dataset.page; state.sidebar = true; state.mobileNav = false; state.panel = false; render(); return; }
   if (target.dataset.incident) { state.selected = target.dataset.incident; state.page = 'detail'; state.sidebar = false; state.mobileNav = false; state.panel = false; render(); return; }
@@ -253,7 +251,6 @@ document.addEventListener('submit', (event) => {
 document.addEventListener('change', (event) => {
   if (event.target.type === 'date') { setDay(event.target.value); return; }
   if (event.target.id === 'status-filter') { state.statusFilter = event.target.value; state.pageIndex = 0; render(); return; }
-  if (event.target.id === 'sort-order') { state.sort = event.target.value; state.pageIndex = 0; render(); return; }
   const id = event.target.dataset.statusFor;
   if (id) setWorkflow(id, event.target.value);
 });

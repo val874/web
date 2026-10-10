@@ -9,8 +9,8 @@ The supplied charts report **outages open on a day**, not incidents that started
 ## Layout rules
 
 - 0 incidents: a clear empty state, with the date still visible.
-- 1–12 incidents: Cards by default; List and Kanban remain available.
-- 13+ incidents: List by default. List has search, status filter, impact sorting, and 25 rows per page. Cards show 12 per page. Kanban caps visible cards per column and preserves the full counts.
+- 1–12 incidents: Cards by default; List and Board remain available.
+- 13+ incidents: List by default. Its table header holds incident search, status filter, and sort controls, with 25 rows per page. Cards show 12 per page. Board caps visible cards per column and preserves the full counts.
 - Mobile: List rows collapse into two-line summaries; navigation remains available through the drawer.
 
 ## Time navigation
