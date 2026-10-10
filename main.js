@@ -122,13 +122,18 @@ function rangeCalendar() {
 function sidebar() {
   const mobile = window.matchMedia('(max-width:700px)').matches;
   const collapsed = !state.sidebar && !mobile;
+  const outageRecents = incidents.filter((item) => state.outageChats[item.id]?.length).map((item) => {
+    const firstMessage = state.outageChats[item.id][0].body;
+    const label = `${item.title} · ${firstMessage.length > 34 ? `${firstMessage.slice(0, 34).trimEnd()}…` : firstMessage}`;
+    return `<button class="nav-item chat-link ${state.page === 'outage-chat' && state.selected === item.id ? 'active' : ''}" data-chat-incident="${item.id}" title="${escapeHtml(label)}" aria-label="Open chat: ${escapeHtml(label)}"><span>${escapeHtml(label)}</span></button>`;
+  }).join('');
   return `<aside class="sidebar ${collapsed ? 'collapsed' : ''} ${state.mobileNav ? 'mobile-open' : ''}" id="app-sidebar">
     <div class="brand-row">${collapsed ? '' : `<strong>${productName}</strong>`}<button class="icon-button collapse-button" data-action="${mobile ? 'mobile-nav' : 'sidebar'}" aria-label="${mobile ? 'Close navigation' : `${collapsed ? 'Expand' : 'Collapse'} sidebar`}">${icon(mobile ? 'ph-x' : collapsed ? 'panel-left-open' : 'panel-left-close')}</button></div>
     <nav class="nav-primary" aria-label="Main navigation">
       <button class="nav-item ${state.page === 'home' ? 'active' : ''}" data-page="home" title="Home">${icon('ph-house')}<span>Home</span></button>
       <button class="nav-item ${state.page === 'files' ? 'active' : ''}" data-page="files" title="Files">${icon('ph-folder')}<span>Files</span></button>
       <button class="nav-item new-chat ${state.page === 'new-chat' ? 'active' : ''}" data-action="new-chat" title="New chat">${icon('ph-note-pencil')}<span>New chat</span></button>
-      <div class="chat-section"><h2>Recent</h2><div class="recent">${recent.map(([label, id]) => `<button class="nav-item chat-link" data-incident="${id}" title="${escapeHtml(label)}"><span>${escapeHtml(label)}</span></button>`).join('')}</div></div>
+      <div class="chat-section"><h2>Recent</h2><div class="recent">${outageRecents}${recent.map(([label, id]) => `<button class="nav-item chat-link" data-incident="${id}" title="${escapeHtml(label)}"><span>${escapeHtml(label)}</span></button>`).join('')}</div></div>
     </nav>
   </aside>`;
 }
@@ -165,7 +170,7 @@ function header(forceHistory = false, withBack = false) {
   if (forceHistory && (state.page === 'detail' || state.page === 'outage-chat')) {
     const item = selected();
     const hasChat = (state.outageChats[item.id] || []).length > 0;
-    return `<header class="page-header outage-page-header"><button type="button" class="header-back" data-page="home" aria-label="Back to outage history">←</button><span class="outage-header-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</span><nav class="outage-page-tabs" aria-label="Outage views">${hasChat ? `<button type="button" data-page="outage-chat" class="${state.page === 'outage-chat' ? 'active' : ''}" aria-current="${state.page === 'outage-chat' ? 'page' : 'false'}">Chat</button>` : ''}<button type="button" data-page="detail" class="${state.page === 'detail' ? 'active' : ''}" aria-current="${state.page === 'detail' ? 'page' : 'false'}">Outage details</button></nav></header>`;
+    return `<header class="page-header outage-page-header"><button type="button" class="header-back" data-page="home" aria-label="Back to outages">←</button><span class="outage-header-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</span><nav class="outage-page-tabs" aria-label="Outage views">${hasChat ? `<button type="button" data-page="outage-chat" class="${state.page === 'outage-chat' ? 'active' : ''}" aria-current="${state.page === 'outage-chat' ? 'page' : 'false'}">Chat</button>` : ''}<button type="button" data-page="detail" class="${state.page === 'detail' ? 'active' : ''}" aria-current="${state.page === 'detail' ? 'page' : 'false'}">Outage details</button></nav></header>`;
   }
   if (state.view === 'weather' && !forceHistory) return `<header class="page-header"><h1>Storm visibility</h1><p class="impact-summary">Illustrative path · ${formatRange()}</p></header>`;
   const day = dayInfo(state.day);
@@ -358,7 +363,8 @@ document.addEventListener('click', (event) => {
     state.pageIndex = 0; render(); return;
   }
   if (target.dataset.pageStep) { state.pageIndex = Math.max(0, state.pageIndex + Number(target.dataset.pageStep)); render(); return; }
-  if (target.dataset.page) { state.page = target.dataset.page; state.mobileNav = false; state.panel = false; render(); return; }
+  if (target.dataset.page) { state.page = target.dataset.page; if (state.page === 'outage-chat') state.sidebar = false; state.mobileNav = false; state.panel = false; render(); return; }
+  if (target.dataset.chatIncident) { selectOutage(target.dataset.chatIncident); state.page = 'outage-chat'; state.sidebar = false; state.mobileNav = false; state.panel = false; render(); return; }
   if (target.dataset.incident) { selectOutage(target.dataset.incident); state.page = 'detail'; state.mobileNav = false; state.panel = false; render(); return; }
   if (target.dataset.shareChat !== undefined) {
     const draft = state.outageChats[state.selected]?.[Number(target.dataset.shareChat)];
@@ -396,6 +402,7 @@ document.addEventListener('submit', (event) => {
   } else if (state.page === 'detail' || state.page === 'outage-chat') {
     (state.outageChats[state.selected] ||= []).push(draft);
     state.page = 'outage-chat';
+    if (state.outageChats[state.selected].length === 1) state.sidebar = false;
   } else {
     state.chatDrafts.push(draft);
     state.page = 'new-chat';

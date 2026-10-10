@@ -64,9 +64,10 @@ button:focus-visible, input:focus-visible {
 .header-back { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); color: var(--stone-700); font-size: 16px; }
 .header-back:hover { background: var(--stone-100); }
 .impact-summary { margin: 0 0 0 auto; font-size: 12px; line-height: 18px; font-weight: 500; color: var(--stone-500); text-align: right; }
-.outage-page-header { gap: 14px; }
-.outage-header-title { flex: none; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 650; }
-.outage-page-tabs { display: flex; align-self: stretch; align-items: stretch; gap: 4px; margin-left: 12px; }
+.outage-page-header { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; }
+.outage-page-header .header-back { justify-self: start; width: 30px; height: 30px; border: 0; background: transparent; font-size: 20px; }
+.outage-header-title { min-width: 0; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 650; text-align: center; }
+.outage-page-tabs { display: flex; justify-self: end; align-self: stretch; align-items: stretch; gap: 4px; }
 .outage-page-tabs button { position: relative; padding: 0 11px; border: 0; background: transparent; color: var(--stone-500); font-size: 12px; font-weight: 550; white-space: nowrap; }
 .outage-page-tabs button.active { color: var(--stone-900); }
 .outage-page-tabs button.active::after { position: absolute; right: 10px; bottom: -1px; left: 10px; height: 2px; background: var(--stone-900); content: ''; }
@@ -400,9 +401,9 @@ button:focus-visible, input:focus-visible {
   .page-header { min-height: 35px; margin: 0 -16px 10px; padding: 0 16px; }
   .page-header h1 { display: none; }
   .page-header .header-back { display: none; }
-  .outage-page-header { flex-wrap: wrap; gap: 0; margin-bottom: 8px; }
+  .outage-page-header { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 8px; }
   .outage-page-header .outage-header-title { display: none; }
-  .outage-page-tabs { flex: 1; margin: 0; min-height: 40px; }
+  .outage-page-tabs { flex: 1; justify-self: auto; margin: 0; min-height: 40px; }
   .outage-page-tabs button { padding: 0 10px; }
   .impact-summary { margin: 0; text-align: left; }
   .date-bar { flex-direction: column; align-items: stretch; gap: 9px; margin-bottom: 12px; }
