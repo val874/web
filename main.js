@@ -37,11 +37,11 @@ const messages = [
   { time: '9:13', source: 'Field operations · Summary', body: 'Repair scope expanded. Part located on Truck 357; ETR revised to 10:40.', note: 'Based on original field report · 9:10 ↑' },
 ];
 
-const state = { page: 'outages', view: 'cards', selected: 'tree', sidebar: true, panel: false, tab: 'internal', drafts: [], expanded: new Set(), workflow: savedWorkflow, toast: '' };
+const state = { page: 'home', view: 'cards', selected: 'tree', sidebar: true, panel: false, tab: 'internal', drafts: [], expanded: new Set(), workflow: savedWorkflow, toast: '' };
 const recent = [
-  ['Heritage outage', 'zap', 'tree'], ['Why did the ETR change?', 'search', 'tree'],
-  ['Tree-related outage history', 'search', 'tree'], ['Crew availability', 'zap', 'tree'],
-  ["Last week's restorations", 'search', 'tree'],
+  ['Heritage outage', 'tree'], ['Why did the ETR change?', 'tree'],
+  ['Tree-related outage history', 'tree'], ['Crew availability', 'tree'],
+  ["Last week's restorations", 'tree'],
 ];
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const selected = () => incidents.find((item) => item.id === state.selected) || incidents[0];
@@ -63,9 +63,8 @@ function sidebar() {
     <nav class="nav-primary" aria-label="Main navigation">
       <button class="nav-item ${state.page === 'home' ? 'active' : ''}" data-page="home" title="Home">${icon('house')}<span>Home</span></button>
       <button class="nav-item ${state.page === 'files' ? 'active' : ''}" data-page="files" title="Files">${icon('folder')}<span>Files</span></button>
-      <button class="nav-item ${state.page === 'outages' || state.page === 'detail' ? 'active' : ''}" data-page="outages" title="Chats">${icon('message-square')}<span>Chats</span></button>
-      <button class="nav-item sub-item" data-action="new-chat" title="New chat"><span class="badge">${icon('plus')}</span><span>New chat</span></button>
-      <div class="recent">${recent.map(([label, type, id]) => `<button class="nav-item sub-item" data-incident="${id}" title="${escapeHtml(label)}"><span class="badge">${icon(type)}</span><span>${escapeHtml(label)}</span></button>`).join('')}</div>
+      <button class="nav-item new-chat ${state.page === 'new-chat' ? 'active' : ''}" data-action="new-chat" title="New chat">${icon('plus')}<span>New chat</span></button>
+      <div class="chat-section"><h2>Chats</h2><div class="recent">${recent.map(([label, id]) => `<button class="nav-item chat-link" data-incident="${id}" title="${escapeHtml(label)}"><span>${escapeHtml(label)}</span></button>`).join('')}</div></div>
     </nav>
     <nav class="nav-bottom" aria-label="Account navigation"><div class="nav-divider"></div><button class="nav-item" data-page="settings" title="Settings">${icon('settings')}<span>Settings</span></button><button class="nav-item" data-page="account" title="Account">${icon('account')}<span>Account</span></button></nav>
   </aside>`;
@@ -83,7 +82,7 @@ function card(item, index) {
 }
 
 function composer() {
-  const placeholder = state.page === 'outages' && !window.matchMedia('(max-width:700px)').matches ? 'Ask..' : 'Message outage team…';
+  const placeholder = state.page === 'home' && !window.matchMedia('(max-width:700px)').matches ? 'Ask..' : state.page === 'new-chat' ? 'Ask about an outage…' : 'Message outage team…';
   return `<form class="composer" id="composer"><div class="composer-box"><input id="message-input" name="message" type="text" autocomplete="off" aria-label="Message" placeholder="${placeholder}" /><button type="button" class="voice-button" data-action="voice">${icon('mic')}<span>Use voice</span></button><button type="submit" class="send-button">Send ↑</button></div><small>Accio is Ai and can make mistakes</small></form>`;
 }
 
@@ -109,7 +108,7 @@ function kanban() {
 
 function outages() { return `<main class="main-content">${header()}<div class="main-scroll ${state.view === 'kanban' ? 'board-scroll' : ''}">${state.view === 'cards' ? `<div class="incident-grid">${incidents.map(card).join('')}</div>` : state.view === 'list' ? list() : kanban()}</div>${composer()}</main>`; }
 
-function home() { return `<main class="main-content empty-main"><div class="empty-message"><h1>Power’s all up</h1><p>No active outages reported. New incidents will appear here when reported.</p><small>${icon('feed-dot')} Last received 09:14:52 · 8 seconds ago</small></div>${composer()}</main>`; }
+function newChat() { return `<main class="main-content empty-main"><div class="empty-message"><h1>Start a new chat</h1><p>Ask about an outage, crew, or restoration.</p></div>${composer()}</main>`; }
 
 function messagesMarkup(inPanel = false) {
   return `<div class="conversation-tabs"><button class="${state.tab === 'internal' ? 'selected' : ''}" data-tab="internal">Internal conversation</button><button class="${state.tab === 'member' ? 'selected' : ''}" data-tab="member">Member messages ${inPanel ? '→' : '↗'}</button></div>${state.tab === 'member' ? '<div class="member-empty">No member messages in this prototype.</div>' : `<div class="message-list">${inPanel ? '' : '<p class="day-label">Today · local time</p>'}${[...messages, ...state.drafts].map((m) => `<article class="message ${m.quote ? 'quote' : ''}"><time>${m.time}</time><div class="message-body"><div class="message-source">${escapeHtml(m.source)}</div><p>${escapeHtml(m.body)}</p>${m.note ? `<small>${escapeHtml(m.note)}</small>` : ''}</div></article>`).join('')}</div>`}`;
@@ -127,7 +126,7 @@ function contextSections(inPanel = false) {
 
 function detail() {
   const item = selected();
-  return `<main class="main-content detail-main"><div class="detail-content"><div class="detail-nav"><button data-page="outages">← All outages</button><button data-action="next">Next incident ↓</button></div><h1>${item.title}</h1><p class="crew-line">Crew · Chase Kearney · Nate Reichel · Luke Retzloff</p><button class="detail-summary" data-action="panel"><div><span>${item.meters} meters</span><span>ETR ${item.id === 'tree' ? '9:55 → 10:40' : item.etr}</span></div><strong>${item.title} · ${statusFor(item).toLowerCase()}</strong></button>${messagesMarkup()}${contextSections()}</div>${composer()}</main>`;
+  return `<main class="main-content detail-main"><div class="detail-content"><div class="detail-nav"><button data-page="home">← All outages</button><button data-action="next">Next incident ↓</button></div><h1>${item.title}</h1><p class="crew-line">Crew · Chase Kearney · Nate Reichel · Luke Retzloff</p><button class="detail-summary" data-action="panel"><div><span>${item.meters} meters</span><span>ETR ${item.id === 'tree' ? '9:55 → 10:40' : item.etr}</span></div><strong>${item.title} · ${statusFor(item).toLowerCase()}</strong></button>${messagesMarkup()}${contextSections()}</div>${composer()}</main>`;
 }
 
 function panel() {
@@ -139,7 +138,7 @@ function placeholder(page) { const names = { files: 'Files', settings: 'Settings
 
 function render() {
   const scrollLeft = document.querySelector('.main-scroll')?.scrollLeft || 0;
-  document.querySelector('#app').innerHTML = `<div class="app-shell">${sidebar()}${state.page === 'outages' ? outages() : state.page === 'home' ? home() : state.page === 'detail' ? detail() : placeholder(state.page)}</div>${state.panel ? panel() : ''}${state.toast ? `<div class="toast" role="status">${escapeHtml(state.toast)}</div>` : ''}`;
+  document.querySelector('#app').innerHTML = `<div class="app-shell">${sidebar()}${state.page === 'home' ? outages() : state.page === 'new-chat' ? newChat() : state.page === 'detail' ? detail() : placeholder(state.page)}</div>${state.panel ? panel() : ''}${state.toast ? `<div class="toast" role="status">${escapeHtml(state.toast)}</div>` : ''}`;
   const scroller = document.querySelector('.main-scroll');
   if (state.view === 'kanban' && scroller) scroller.scrollLeft = scrollLeft;
 }
@@ -154,7 +153,7 @@ document.addEventListener('click', (event) => {
   if (target.dataset.expand) { state.expanded.has(target.dataset.expand) ? state.expanded.delete(target.dataset.expand) : state.expanded.add(target.dataset.expand); render(); return; }
   switch (target.dataset.action) {
     case 'sidebar': state.sidebar = !state.sidebar; render(); break;
-    case 'new-chat': state.page = 'home'; render(); document.querySelector('#message-input')?.focus(); break;
+    case 'new-chat': state.page = 'new-chat'; render(); document.querySelector('#message-input')?.focus(); break;
     case 'panel': state.panel = true; render(); break;
     case 'panel-close': state.panel = false; render(); break;
     case 'next': state.selected = incidents[(incidents.findIndex((i) => i.id === state.selected) + 1) % incidents.length].id; render(); break;
@@ -204,5 +203,5 @@ document.addEventListener('drop', (event) => {
 render();
 window.addEventListener('resize', () => {
   const input = document.querySelector('#message-input');
-  if (input && state.page === 'outages') input.placeholder = window.matchMedia('(max-width:700px)').matches ? 'Message outage team…' : 'Ask..';
+  if (input && state.page === 'home') input.placeholder = window.matchMedia('(max-width:700px)').matches ? 'Message outage team…' : 'Ask..';
 });

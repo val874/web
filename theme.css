@@ -34,7 +34,14 @@ button:focus-visible, input:focus-visible {
 .nav-item { border-radius: 10px; font-weight: 450; }
 .nav-item:hover { background: var(--stone-100); }
 .nav-item.active { background: var(--stone-200); font-weight: 600; }
-.badge { background: var(--stone-200); }
+.nav-primary .new-chat { margin-top: 8px; }
+.new-chat > .icon { width: 18px; height: 18px; margin-left: 1px; margin-right: 1px; }
+.chat-section { min-width: 0; margin-top: 13px; }
+.chat-section h2 { margin: 0 14px 8px; color: var(--stone-500); font-size: 11px; line-height: 18px; font-weight: 600; letter-spacing: .02em; }
+.chat-section .recent { gap: 2px; }
+.chat-section .chat-link { height: 38px; padding-left: 14px; color: var(--stone-700); font-size: 13px; }
+.chat-link span { overflow: hidden; text-overflow: ellipsis; }
+.collapsed .chat-section { display: none; }
 .nav-divider { border-color: var(--stone-200); }
 .sidebar.collapsed { width: 60px; min-width: 60px; }
 .collapsed .brand-row { padding: 0 8px; }
