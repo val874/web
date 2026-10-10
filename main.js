@@ -61,7 +61,7 @@ const messages = [
   { time: '9:13', source: 'Field operations · Summary', body: 'Repair scope expanded. Part located on Truck 357; ETR revised to 10:40.', note: 'Based on original field report · 9:10 ↑' },
 ];
 
-const state = { page: 'home', rangeStart: currentDate, day: currentDate, view: 'cards', viewOverride: false, stormStep: 0, pageIndex: 0, query: '', statusFilter: 'all', sort: 'impact', selected: 'tree', sidebar: true, mobileNav: false, panel: false, tab: 'internal', outageDrafts: {}, chatDrafts: [], expanded: new Set(), toast: '' };
+const state = { page: 'home', rangeStart: currentDate, day: currentDate, view: 'cards', viewOverride: false, calendarOpen: false, calendarMonth: currentDate.slice(0, 7), calendarStart: null, stormStep: 0, pageIndex: 0, query: '', statusFilter: 'all', sort: 'impact', selected: 'tree', sidebar: true, mobileNav: false, panel: false, tab: 'internal', outageDrafts: {}, chatDrafts: [], expanded: new Set(), toast: '' };
 const recent = [
   ['Heritage outage', 'tree'], ['Why did the ETR change?', 'tree'],
   ['Tree-related outage history', 'tree'], ['Crew availability', 'tree'],
@@ -84,7 +84,35 @@ function setRange(start, end) {
   state.query = '';
   state.statusFilter = 'all';
   state.page = 'home';
+  state.calendarOpen = false;
+  state.calendarStart = null;
   render();
+}
+function shiftMonth(month, amount) {
+  const date = new Date(`${month}-01T12:00:00Z`);
+  date.setUTCMonth(date.getUTCMonth() + amount);
+  return date.toISOString().slice(0, 7);
+}
+function calendarMonth(month, second = false) {
+  const first = new Date(`${month}-01T12:00:00Z`);
+  const year = first.getUTCFullYear();
+  const number = first.getUTCMonth();
+  const count = new Date(Date.UTC(year, number + 1, 0)).getUTCDate();
+  const offset = first.getUTCDay();
+  const title = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(first);
+  const start = state.calendarStart || state.rangeStart;
+  const end = state.calendarStart ? null : state.day;
+  const days = Array.from({ length: offset }, () => '<span class="calendar-blank"></span>').join('') + Array.from({ length: count }, (_, i) => {
+    const date = `${month}-${String(i + 1).padStart(2, '0')}`;
+    const edge = date === start || date === end;
+    const between = end && date > start && date < end;
+    return `<button type="button" class="calendar-day ${edge ? 'range-edge' : ''} ${between ? 'in-range' : ''}" data-calendar-date="${date}" aria-label="${formatDate(date)}" aria-pressed="${edge ? 'true' : 'false'}">${i + 1}</button>`;
+  }).join('');
+  return `<div class="calendar-month ${second ? 'second-month' : ''}"><h3>${title}</h3><div class="calendar-weekdays">${['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((day) => `<span>${day}</span>`).join('')}</div><div class="calendar-days">${days}</div></div>`;
+}
+function rangeCalendar() {
+  if (!state.calendarOpen) return '';
+  return `<div class="range-popover" role="dialog" aria-label="Select date range"><div class="range-popover-header"><div><strong>Select dates</strong><small>${state.calendarStart ? `${formatDate(state.calendarStart)} · select an end date` : 'Choose a start and end date'}</small></div><div><button type="button" data-calendar-month="-1" aria-label="Previous month">←</button><button type="button" data-calendar-month="1" aria-label="Next month">→</button></div></div><div class="calendar-months">${calendarMonth(state.calendarMonth)}${calendarMonth(shiftMonth(state.calendarMonth, 1), true)}</div><div class="range-popover-footer"><span>${state.calendarStart ? 'Select the end date, or use one day.' : formatRange()}</span><div><button type="button" data-action="calendar-cancel">Cancel</button>${state.calendarStart ? '<button type="button" class="calendar-apply" data-action="calendar-single">Use one day</button>' : ''}</div></div></div>`;
 }
 
 function sidebar() {
@@ -121,16 +149,24 @@ function composer() {
 
 const formatDate = (date) => new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
 const formatRange = () => state.rangeStart === state.day ? formatDate(state.day) : `${formatDate(state.rangeStart)} – ${formatDate(state.day)}`;
+const formatRangeLabel = () => {
+  const start = state.rangeStart;
+  const end = state.day;
+  if (start === end) return formatDate(end);
+  if (start.slice(0, 7) === end.slice(0, 7)) return `${formatDate(start).replace(/, \d{4}$/, '')}–${Number(end.slice(8))}, ${end.slice(0, 4)}`;
+  if (start.slice(0, 4) === end.slice(0, 4)) return `${formatDate(start).replace(/, \d{4}$/, '')} – ${formatDate(end)}`;
+  return formatRange();
+};
 function header() {
   if (state.view === 'weather') return `<header class="page-header"><h1>Storm visibility</h1><p class="impact-summary">Illustrative path · ${formatRange()}</p></header>`;
   const day = dayInfo(state.day);
   const meters = incidents.reduce((total, item) => total + item.meters, 0).toLocaleString();
   const summary = day.kind === 'current' ? `${day.count} active · ${meters} meters affected` : day.kind === 'historical' ? `${day.count} open · Peak ${hourlyPeaks[state.day]}` : day.kind === 'sample' ? `${day.count} outage${day.count === 1 ? '' : 's'}` : 'No data for this date';
-  return `<header class="page-header"><h1>${day.kind === 'current' ? 'Active outages' : 'Outage history'}</h1><p class="impact-summary">${state.rangeStart !== state.day ? 'At range end · ' : ''}${summary}</p></header>`;
+  return `<header class="page-header"><h1>Outage history</h1><p class="impact-summary">${state.rangeStart !== state.day ? 'At range end · ' : ''}${summary}</p></header>`;
 }
 
 function dateBar() {
-  return `<div class="date-bar"><div class="date-controls" role="group" aria-label="Browse date range"><button data-date-offset="-1" aria-label="Previous date range">←</button><div class="range-fields"><label class="date-picker"><span>From</span><input id="range-start" type="date" aria-label="Range start" value="${state.rangeStart}" /></label><label class="date-picker"><span>To</span><input id="range-end" type="date" aria-label="Range end" value="${state.day}" /></label></div><button data-date-offset="1" aria-label="Next date range">→</button></div><div class="view-switch" role="group" aria-label="Layout"><button data-view="cards" class="${state.view === 'cards' ? 'on' : ''}" aria-pressed="${state.view === 'cards'}">Cards</button><button data-view="list" class="${state.view === 'list' ? 'on' : ''}" aria-pressed="${state.view === 'list'}">List</button><button data-view="kanban" class="${state.view === 'kanban' ? 'on' : ''}" aria-pressed="${state.view === 'kanban'}">Board</button><button data-view="weather" class="${state.view === 'weather' ? 'on' : ''}" aria-pressed="${state.view === 'weather'}">Storm</button></div></div>`;
+  return `<div class="date-bar"><div class="date-controls" role="group" aria-label="Browse date range"><button data-date-offset="-1" aria-label="Previous date range">←</button><div class="range-picker-wrap"><button type="button" class="range-trigger" data-action="calendar-toggle" aria-label="Select date range: ${formatRange()}" aria-expanded="${state.calendarOpen}" aria-controls="range-calendar"><span class="range-icon">▦</span><span>${formatRangeLabel()}</span><span class="range-chevron">⌄</span></button><div id="range-calendar">${rangeCalendar()}</div></div><button data-date-offset="1" aria-label="Next date range">→</button></div><div class="view-switch" role="group" aria-label="Layout"><button data-view="cards" class="${state.view === 'cards' ? 'on' : ''}" aria-pressed="${state.view === 'cards'}">Cards</button><button data-view="list" class="${state.view === 'list' ? 'on' : ''}" aria-pressed="${state.view === 'list'}">List</button><button data-view="kanban" class="${state.view === 'kanban' ? 'on' : ''}" aria-pressed="${state.view === 'kanban'}">Board</button><button data-view="weather" class="${state.view === 'weather' ? 'on' : ''}" aria-pressed="${state.view === 'weather'}">Storm</button></div></div>`;
 }
 
 const pageSize = (view) => view === 'list' ? 25 : 12;
@@ -223,7 +259,7 @@ function outages() {
   const info = dayInfo(state.day);
   const empty = info.kind === 'unavailable' ? '<div class="day-empty"><h2>No data for this date</h2><p>Choose another date in the calendar.</p></div>' : '<div class="day-empty"><h2>No outages on this day</h2><p>Use the date controls to browse another day.</p></div>';
   const content = state.view === 'weather' ? storm() : info.count === null || info.count === 0 ? empty : state.view === 'cards' ? cards() : state.view === 'list' ? list() : kanban();
-  return `<main class="main-content">${header()}${dateBar()}<div class="main-scroll ${state.view === 'kanban' ? 'board-scroll' : ''}">${content}</div>${composer()}</main>`;
+  return `<main class="main-content home-main">${header()}${dateBar()}<div class="main-scroll ${state.view === 'kanban' ? 'board-scroll' : ''}">${content}</div>${composer()}</main>`;
 }
 
 function newChat() {
@@ -264,14 +300,26 @@ function placeholder(page) { const names = { files: 'Files', settings: 'Settings
 
 function render() {
   const scrollLeft = document.querySelector('.main-scroll')?.scrollLeft || 0;
-  document.querySelector('#app').innerHTML = `<div class="app-shell"><div class="mobile-appbar"><button class="mobile-menu-button" data-action="mobile-nav" aria-label="Open navigation" aria-expanded="${state.mobileNav}" aria-controls="app-sidebar">${icon('ph-list')}</button><strong>${productName}</strong></div>${state.mobileNav ? '<button class="mobile-nav-scrim" data-action="mobile-nav" aria-label="Close navigation"></button>' : ''}${sidebar()}${state.page === 'home' ? outages() : state.page === 'new-chat' ? newChat() : state.page === 'detail' ? detail() : placeholder(state.page)}</div>${state.panel ? panel() : ''}${state.toast ? `<div class="toast" role="status">${escapeHtml(state.toast)}</div>` : ''}`;
+  document.querySelector('#app').innerHTML = `<div class="app-shell"><div class="mobile-appbar"><button class="mobile-menu-button" data-action="mobile-nav" aria-label="Open navigation" aria-expanded="${state.mobileNav}" aria-controls="app-sidebar">${icon('ph-list')}</button><strong>${state.page === 'home' ? (state.view === 'weather' ? 'Storm visibility' : 'Outage history') : productName}</strong></div>${state.mobileNav ? '<button class="mobile-nav-scrim" data-action="mobile-nav" aria-label="Close navigation"></button>' : ''}${sidebar()}${state.page === 'home' ? outages() : state.page === 'new-chat' ? newChat() : state.page === 'detail' ? detail() : placeholder(state.page)}</div>${state.panel ? panel() : ''}${state.toast ? `<div class="toast" role="status">${escapeHtml(state.toast)}</div>` : ''}`;
   const scroller = document.querySelector('.main-scroll');
   if (state.view === 'kanban' && scroller) scroller.scrollLeft = scrollLeft;
 }
 
 function toast(message) { state.toast = message; render(); window.setTimeout(() => { state.toast = ''; render(); }, 2600); }
 document.addEventListener('click', (event) => {
+  if (state.calendarOpen && !event.target.closest('.range-picker-wrap') && !event.target.closest('[data-date-offset]')) {
+    state.calendarOpen = false;
+    state.calendarStart = null;
+    if (!event.target.closest('button, .panel-scrim')) { render(); return; }
+  }
   const target = event.target.closest('button, .panel-scrim'); if (!target) return;
+  if (target.dataset.calendarMonth) { state.calendarMonth = shiftMonth(state.calendarMonth, Number(target.dataset.calendarMonth)); render(); return; }
+  if (target.dataset.calendarDate) {
+    const date = target.dataset.calendarDate;
+    if (!state.calendarStart) { state.calendarStart = date; render(); }
+    else { setRange(date < state.calendarStart ? date : state.calendarStart, date < state.calendarStart ? state.calendarStart : date); }
+    return;
+  }
   if (target.dataset.dateOffset) { const offset = Number(target.dataset.dateOffset); setRange(shiftDate(state.rangeStart, offset), shiftDate(state.day, offset)); return; }
   if (target.dataset.sort) {
     state.sort = target.dataset.sort === 'impact' ? (state.sort === 'impact' ? 'low-impact' : 'impact')
@@ -285,6 +333,9 @@ document.addEventListener('click', (event) => {
   if (target.dataset.tab) { state.tab = target.dataset.tab; render(); return; }
   if (target.dataset.expand) { state.expanded.has(target.dataset.expand) ? state.expanded.delete(target.dataset.expand) : state.expanded.add(target.dataset.expand); render(); return; }
   switch (target.dataset.action) {
+    case 'calendar-toggle': state.calendarOpen = !state.calendarOpen; state.calendarStart = null; state.calendarMonth = state.rangeStart.slice(0, 7); render(); break;
+    case 'calendar-cancel': state.calendarOpen = false; state.calendarStart = null; render(); break;
+    case 'calendar-single': setRange(state.calendarStart, state.calendarStart); break;
     case 'sidebar': state.sidebar = !state.sidebar; render(); break;
     case 'mobile-nav': state.mobileNav = !state.mobileNav; render(); break;
     case 'new-chat': state.page = 'new-chat'; state.mobileNav = false; render(); document.querySelector('#message-input')?.focus(); break;
@@ -310,9 +361,10 @@ document.addEventListener('submit', (event) => {
   render();
 });
 document.addEventListener('change', (event) => {
-  if (event.target.id === 'range-start') { setRange(event.target.value, event.target.value > state.day ? event.target.value : state.day); return; }
-  if (event.target.id === 'range-end') { setRange(event.target.value < state.rangeStart ? event.target.value : state.rangeStart, event.target.value); return; }
   if (event.target.id === 'status-filter') { state.statusFilter = event.target.value; state.pageIndex = 0; render(); return; }
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && state.calendarOpen) { state.calendarOpen = false; state.calendarStart = null; render(); document.querySelector('.range-trigger')?.focus(); }
 });
 document.addEventListener('input', (event) => {
   if (event.target.id === 'storm-progress') { state.stormStep = Number(event.target.value); render(); document.querySelector('#storm-progress')?.focus(); return; }

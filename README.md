@@ -14,7 +14,7 @@ Open <http://localhost:8080>. The app can also be opened directly as `index.html
 
 - Select an incident card or row to open its conversation.
 - Switch between Cards, List, Board, and Storm from the toolbar. A chosen view persists while browsing dates.
-- Choose a start and end date, then use the arrows to move the whole range one day at a time. Cards, List, and Board show the snapshot at the range end. The prototype includes a current-day scenario, quiet and empty examples, and 20 historical chart dates.
+- Open the single date range control and select a start and end day in its calendar. Use the arrows beside it to move the whole range one day at a time. Cards, List, and Board show the snapshot at the range end. The prototype includes a baseline day, quiet and empty examples, and 20 historical chart dates.
 - On busy days, List opens by default and supports search, status filtering, and Impact and Estimate sorting in the table header, with 25-row pages. Estimate sorting is available when the selected rows have times. Cards paginate at 12; Board caps visible cards while keeping full column counts.
 - Board groups incidents into **Queued**, **In progress**, and **Checks**. The Checks column is hidden when empty. Waiting for parts is Queued.
 - Storm shows an interactive, schematic weather path and feeder risk across the selected range. This is illustrative, not measured weather or a forecast. Supplied historical outage counts are shown alongside it where available.
