@@ -61,7 +61,7 @@ const messages = [
   { time: '9:13', source: 'Field operations · Summary', body: 'Repair scope expanded. Part located on Truck 357; ETR revised to 10:40.', note: 'Based on original field report · 9:10 ↑' },
 ];
 
-const state = { page: 'home', rangeStart: currentDate, day: currentDate, view: 'cards', viewOverride: false, calendarOpen: false, calendarMonth: currentDate.slice(0, 7), calendarStart: null, stormStep: 0, pageIndex: 0, query: '', statusFilter: 'all', sort: 'impact', selected: 'tree', sidebar: true, mobileNav: false, panel: false, tab: 'internal', outageDrafts: {}, outageChats: {}, chatDrafts: [], expanded: new Set(), toast: '' };
+const state = { page: 'home', rangeStart: currentDate, day: currentDate, view: 'cards', viewOverride: false, calendarOpen: false, calendarMonth: currentDate.slice(0, 7), calendarStart: null, stormStep: 0, pageIndex: 0, query: '', statusFilter: 'all', sort: 'impact', selected: 'tree', sidebar: true, mobileNav: false, panel: false, splitDetails: false, splitWidth: 300, tab: 'internal', outageDrafts: {}, outageChats: {}, chatDrafts: [], expanded: new Set(), toast: '' };
 const recent = [
   ['Heritage outage', 'tree'], ['Why did the ETR change?', 'tree'],
   ['Tree-related outage history', 'tree'], ['Crew availability', 'tree'],
@@ -162,6 +162,10 @@ const formatRangeLabel = () => {
   return formatRange();
 };
 function header(forceHistory = false, withBack = false, withNext = false) {
+  if (forceHistory && (state.page === 'detail' || state.page === 'outage-chat')) {
+    const item = selected();
+    return `<header class="page-header outage-page-header"><button type="button" class="header-back" data-page="home" aria-label="Back to outage history">←</button><span class="outage-header-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</span><nav class="outage-page-tabs" aria-label="Outage views"><button type="button" data-page="outage-chat" class="${state.page === 'outage-chat' ? 'active' : ''}" aria-current="${state.page === 'outage-chat' ? 'page' : 'false'}">Chat</button><button type="button" data-page="detail" class="${state.page === 'detail' ? 'active' : ''}" aria-current="${state.page === 'detail' ? 'page' : 'false'}">Outage details</button></nav><div class="outage-header-actions"><button type="button" class="split-toggle ${state.splitDetails && state.page === 'outage-chat' ? 'active' : ''}" data-action="split-details" aria-pressed="${state.splitDetails && state.page === 'outage-chat'}">${state.splitDetails && state.page === 'outage-chat' ? 'Hide side by side' : 'Side by side'}</button>${withNext ? '<button type="button" class="header-next" data-action="next">Next incident ↓</button>' : ''}</div></header>`;
+  }
   if (state.view === 'weather' && !forceHistory) return `<header class="page-header"><h1>Storm visibility</h1><p class="impact-summary">Illustrative path · ${formatRange()}</p></header>`;
   const day = dayInfo(state.day);
   const meters = incidents.reduce((total, item) => total + item.meters, 0).toLocaleString();
@@ -290,14 +294,17 @@ function contextSections(inPanel = false) {
   return `<div class="context-sections ${inPanel ? 'in-panel' : ''}">${sections.map(([title, line1, line2]) => `<button class="context-row ${state.expanded.has(title) ? 'expanded' : ''}" data-expand="${title}"><span><strong>${title}</strong>${(inPanel || state.expanded.has(title)) ? `<small>${line1}${line2 ? `<br />${line2}` : ''}</small>` : ''}</span><b>${state.expanded.has(title) ? '−' : '+'}</b></button>`).join('')}</div>`;
 }
 
-function detail() {
+function detailBody(compact = false) {
   const item = selected();
-  return `<main class="main-content detail-main">${header(true, true, true)}<div class="detail-content"><h1>${item.title}</h1><p class="crew-line">${item.id === 'tree' ? 'Crew · Chase Kearney · Nate Reichel · Luke Retzloff' : 'Crew details unavailable in this prototype'}</p><button class="detail-summary" data-action="panel"><div><span>${item.meters} meters</span><span>${etrText(item)}</span></div><strong>${item.title} · ${statusFor(item).toLowerCase()}</strong></button>${messagesMarkup()}${contextSections()}</div>${composer()}</main>`;
+  return `<div class="detail-content ${compact ? 'compact-detail' : ''}"><h1>${escapeHtml(item.title)}</h1><p class="crew-line">${item.id === 'tree' ? 'Crew · Chase Kearney · Nate Reichel · Luke Retzloff' : 'Crew details unavailable in this prototype'}</p><div class="detail-summary"><div><span>${formatRangeLabel()} · ${dayInfo(state.day).count ?? 0} active</span><span>${etrText(item)}</span></div><strong>${item.meters.toLocaleString()} meters affected · ${escapeHtml(statusFor(item))}</strong></div>${messagesMarkup()}${contextSections()}</div>`;
+}
+function detail() {
+  return `<main class="main-content detail-main">${header(true, true, true)}${detailBody()}${composer()}</main>`;
 }
 
 function outageContext() {
   const item = selected();
-  return `<aside class="outage-context" aria-label="Outage details"><div class="context-card-main"><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(statusFor(item))}</p><div class="context-metrics"><span class="context-meters">${item.meters.toLocaleString()} meters affected</span><span>${etrText(item)}</span></div></div><div class="context-card-bottom"><button type="button" data-page="detail">See details →</button></div></aside>`;
+  return `<aside class="outage-context" aria-label="Outage summary"><div class="context-card-main"><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(statusFor(item))}</p><div class="context-metrics"><span>${formatRangeLabel()} · ${dayInfo(state.day).count ?? 0} active</span><span class="context-meters">${item.meters.toLocaleString()} meters affected</span><span>${etrText(item)}</span></div></div><div class="context-card-bottom"><button type="button" data-page="detail">See details →</button></div></aside>`;
 }
 
 function outageChat() {
@@ -307,7 +314,7 @@ function outageChat() {
     const assistant = draft.role === 'assistant';
     return `<article class="chat-turn ${assistant ? 'chat-turn-assistant' : 'chat-turn-user'}" aria-label="${assistant ? 'Assistant' : 'You'} at ${escapeHtml(draft.time)}"><div class="chat-bubble">${escapeHtml(draft.body)}</div><div class="chat-turn-meta"><span>${assistant ? 'Assistant' : 'You'} · ${escapeHtml(draft.time)}</span>${assistant ? '' : `<button type="button" data-share-chat="${index}" ${draft.shared ? 'disabled' : ''}>${draft.shared ? 'Added to internal conversation' : 'Add to internal conversation'}</button>`}</div></article>`;
   }).join('') : `<div class="outage-chat-empty"><h2>Ask about ${escapeHtml(item.title)}</h2><p>Explore what changed, the restoration plan, or what leadership needs to know. This chat stays separate from the internal conversation.</p></div>`;
-  return `<main class="main-content outage-chat-main">${header(true, true)}<div class="outage-chat-layout"><section class="outage-chat-thread" aria-label="Chat about ${escapeHtml(item.title)}"><div class="outage-chat-scroll">${messages}</div></section>${outageContext()}</div>${composer()}</main>`;
+  return `<main class="main-content outage-chat-main ${state.splitDetails ? 'is-split' : ''}" style="--split-width:${state.splitWidth}px">${header(true, true)}<div class="outage-chat-layout"><section class="outage-chat-thread" aria-label="Chat about ${escapeHtml(item.title)}"><div class="outage-chat-scroll">${messages}</div></section>${state.splitDetails ? `<div class="split-handle" role="separator" aria-label="Resize outage details" aria-orientation="vertical" tabindex="0"></div><aside class="split-detail-pane" aria-label="Outage details">${detailBody(true)}</aside>` : outageContext()}</div>${composer()}</main>`;
 }
 
 function panel() {
@@ -319,7 +326,7 @@ function placeholder(page) { const names = { files: 'Files', settings: 'Settings
 
 function render() {
   const scrollLeft = document.querySelector('.main-scroll')?.scrollLeft || 0;
-  document.querySelector('#app').innerHTML = `<div class="app-shell"><div class="mobile-appbar">${state.page === 'outage-chat' || state.page === 'detail' ? '<button class="mobile-menu-button" data-page="home" aria-label="Back to outage history">←</button>' : `<button class="mobile-menu-button" data-action="mobile-nav" aria-label="Open navigation" aria-expanded="${state.mobileNav}" aria-controls="app-sidebar">${icon('ph-list')}</button>`}<strong>${state.page === 'home' ? (state.view === 'weather' ? 'Storm visibility' : 'Outage history') : state.page === 'detail' || state.page === 'outage-chat' ? 'Outage history' : productName}</strong>${state.page === 'detail' ? '<button class="mobile-next-button" data-action="next" aria-label="Next incident">Next ↓</button>' : ''}</div>${state.mobileNav ? '<button class="mobile-nav-scrim" data-action="mobile-nav" aria-label="Close navigation"></button>' : ''}${sidebar()}${state.page === 'home' ? outages() : state.page === 'new-chat' ? newChat() : state.page === 'detail' ? detail() : state.page === 'outage-chat' ? outageChat() : placeholder(state.page)}</div>${state.panel ? panel() : ''}${state.toast ? `<div class="toast" role="status">${escapeHtml(state.toast)}</div>` : ''}`;
+  document.querySelector('#app').innerHTML = `<div class="app-shell"><div class="mobile-appbar">${state.page === 'outage-chat' || state.page === 'detail' ? '<button class="mobile-menu-button" data-page="home" aria-label="Back to outage history">←</button>' : `<button class="mobile-menu-button" data-action="mobile-nav" aria-label="Open navigation" aria-expanded="${state.mobileNav}" aria-controls="app-sidebar">${icon('ph-list')}</button>`}<strong>${state.page === 'home' ? (state.view === 'weather' ? 'Storm visibility' : 'Outage history') : state.page === 'detail' || state.page === 'outage-chat' ? escapeHtml(selected().title) : productName}</strong></div>${state.mobileNav ? '<button class="mobile-nav-scrim" data-action="mobile-nav" aria-label="Close navigation"></button>' : ''}${sidebar()}${state.page === 'home' ? outages() : state.page === 'new-chat' ? newChat() : state.page === 'detail' ? detail() : state.page === 'outage-chat' ? outageChat() : placeholder(state.page)}</div>${state.panel ? panel() : ''}${state.toast ? `<div class="toast" role="status">${escapeHtml(state.toast)}</div>` : ''}`;
   const scroller = document.querySelector('.main-scroll');
   if (state.view === 'kanban' && scroller) scroller.scrollLeft = scrollLeft;
   if (state.page === 'outage-chat') {
@@ -350,7 +357,7 @@ document.addEventListener('click', (event) => {
     state.pageIndex = 0; render(); return;
   }
   if (target.dataset.pageStep) { state.pageIndex = Math.max(0, state.pageIndex + Number(target.dataset.pageStep)); render(); return; }
-  if (target.dataset.page) { state.page = target.dataset.page; state.sidebar = true; state.mobileNav = false; state.panel = false; render(); return; }
+  if (target.dataset.page) { state.page = target.dataset.page; state.mobileNav = false; state.panel = false; render(); return; }
   if (target.dataset.incident) { selectOutage(target.dataset.incident); state.page = 'detail'; state.mobileNav = false; state.panel = false; render(); return; }
   if (target.dataset.shareChat !== undefined) {
     const draft = state.outageChats[state.selected]?.[Number(target.dataset.shareChat)];
@@ -373,6 +380,7 @@ document.addEventListener('click', (event) => {
     case 'new-chat': state.page = 'new-chat'; state.mobileNav = false; render(); document.querySelector('#message-input')?.focus(); break;
     case 'panel': state.panel = true; render(); break;
     case 'panel-close': state.panel = false; render(); break;
+    case 'split-details': state.splitDetails = !state.splitDetails; if (state.page === 'detail') state.page = 'outage-chat'; render(); break;
     case 'next': selectOutage(incidents[(incidents.findIndex((i) => i.id === state.selected) + 1) % incidents.length].id); render(); break;
     case 'voice': toast('Voice input is not connected in this prototype.'); break;
     case 'demo-record': toast('This is an illustrative row; the supplied charts do not include incident details.'); break;
@@ -400,6 +408,18 @@ document.addEventListener('change', (event) => {
 });
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && state.calendarOpen) { state.calendarOpen = false; state.calendarStart = null; render(); document.querySelector('.range-trigger')?.focus(); }
+  if (event.target.classList?.contains('split-handle') && ['ArrowLeft', 'ArrowRight'].includes(event.key)) { event.preventDefault(); state.splitWidth = Math.max(260, Math.min(700, state.splitWidth + (event.key === 'ArrowLeft' ? 24 : -24))); render(); document.querySelector('.split-handle')?.focus(); }
+});
+document.addEventListener('pointerdown', (event) => {
+  if (!event.target.classList?.contains('split-handle')) return;
+  const layout = event.target.closest('.outage-chat-layout');
+  if (!layout) return;
+  event.preventDefault();
+  const move = (pointer) => { state.splitWidth = Math.max(260, Math.min(layout.clientWidth - 210, layout.getBoundingClientRect().right - pointer.clientX)); layout.style.setProperty('--split-width', `${state.splitWidth}px`); };
+  const stop = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', stop); window.removeEventListener('pointercancel', stop); };
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', stop);
+  window.addEventListener('pointercancel', stop);
 });
 document.addEventListener('input', (event) => {
   if (event.target.id === 'storm-progress') { state.stormStep = Number(event.target.value); render(); document.querySelector('#storm-progress')?.focus(); return; }

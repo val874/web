@@ -66,6 +66,16 @@ button:focus-visible, input:focus-visible {
 .header-next { flex: none; padding: 6px 10px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); color: var(--stone-700); font-size: 11px; font-weight: 550; }
 .header-next:hover { background: var(--stone-100); }
 .impact-summary { margin: 0 0 0 auto; font-size: 12px; line-height: 18px; font-weight: 500; color: var(--stone-500); text-align: right; }
+.outage-page-header { gap: 14px; }
+.outage-header-title { flex: none; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 650; }
+.outage-page-tabs { display: flex; align-self: stretch; align-items: stretch; gap: 4px; margin-left: 12px; }
+.outage-page-tabs button { position: relative; padding: 0 11px; border: 0; background: transparent; color: var(--stone-500); font-size: 12px; font-weight: 550; white-space: nowrap; }
+.outage-page-tabs button.active { color: var(--stone-900); }
+.outage-page-tabs button.active::after { position: absolute; right: 10px; bottom: -1px; left: 10px; height: 2px; background: var(--stone-900); content: ''; }
+.outage-page-tabs button:hover { color: var(--stone-900); }
+.outage-header-actions { display: flex; align-items: center; gap: 7px; margin-left: auto; }
+.split-toggle { padding: 6px 10px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); color: var(--stone-700); font-size: 11px; }
+.split-toggle.active { background: var(--stone-900); color: var(--white); }
 .view-switch { opacity: 1; gap: 4px; padding: 4px; border-color: var(--stone-200); border-radius: 999px; background: var(--white); box-shadow: 0 1px 2px #1c19170a; }
 .view-switch button { border-radius: 999px; padding: 7px 13px; font-weight: 550; color: var(--stone-500); }
 .view-switch button.on { background: var(--stone-900); color: var(--white); }
@@ -199,7 +209,7 @@ button:focus-visible, input:focus-visible {
 .detail-main h1 { font-size: 34px; font-weight: 650; letter-spacing: -.045em; }
 .crew-line { color: var(--stone-500); }
 .detail-summary { padding: 20px; border: 1px solid var(--stone-200); border-radius: 16px; background: var(--stone-100); }
-.detail-summary:hover { background: var(--stone-200); }
+.detail-summary { display: block; width: 100%; text-align: left; cursor: default; }
 .detail-summary strong { font-weight: 550; }
 .conversation-tabs { border-color: var(--stone-200); }
 .conversation-tabs button { color: var(--stone-500); }
@@ -220,6 +230,18 @@ button:focus-visible, input:focus-visible {
 .outage-chat-main { padding-top: 0; }
 .outage-chat-main .composer { left: calc((100% - 280px - 22px) / 2); width: min(600px, calc(100% - 280px - 102px)); }
 .outage-chat-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 22px; flex: 1; min-height: 0; padding: 6px 0 105px; }
+.outage-chat-main.is-split .outage-chat-layout { grid-template-columns: minmax(200px, 1fr) 8px minmax(260px, var(--split-width)); gap: 0; }
+.outage-chat-main.is-split .outage-chat-thread { padding-right: 18px; }
+.split-handle { position: relative; min-height: 100%; cursor: col-resize; touch-action: none; }
+.split-handle::before { position: absolute; top: 0; bottom: 0; left: 3px; width: 1px; background: var(--stone-200); content: ''; }
+.split-handle:hover::before, .split-handle:focus::before { left: 2px; width: 3px; background: var(--stone-500); }
+.split-detail-pane { min-width: 0; overflow-y: auto; padding: 0 0 110px 20px; }
+.split-detail-pane .detail-content { width: 100%; padding-top: 0; }
+.split-detail-pane .detail-content h1 { font-size: 25px; }
+.split-detail-pane .message { grid-template-columns: 42px minmax(0, 1fr); }
+.split-detail-pane .message-body { min-width: 0; }
+.outage-chat-main.is-split .composer { left: calc((100% - var(--split-width) - 8px) / 2); width: min(600px, calc(100% - var(--split-width) - 100px)); }
+.outage-chat-main.is-split .voice-button span { display: none; }
 .outage-chat-thread { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .outage-chat-scroll { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow-y: auto; padding: 8px 4px 12px 0; }
 .outage-chat-empty { max-width: 600px; margin: 13vh auto 0; text-align: center; }
@@ -370,6 +392,9 @@ button:focus-visible, input:focus-visible {
 }
 
 @media (max-width: 950px) and (min-width: 701px) {
+  .outage-chat-main.is-split .outage-chat-layout { grid-template-columns: minmax(200px, 1fr) 8px minmax(260px, var(--split-width)); }
+  .outage-header-title { max-width: 120px; }
+  .outage-page-tabs { margin-left: 0; }
   .range-popover { width: 360px; }
   .calendar-months { grid-template-columns: 1fr; }
   .calendar-month.second-month { display: none; }
@@ -393,6 +418,13 @@ button:focus-visible, input:focus-visible {
   .page-header { min-height: 35px; margin: 0 -16px 10px; padding: 0 16px; }
   .page-header h1 { display: none; }
   .page-header .header-back, .page-header .header-next { display: none; }
+  .outage-page-header { flex-wrap: wrap; gap: 0; margin-bottom: 8px; }
+  .outage-page-header .outage-header-title { display: none; }
+  .outage-page-tabs { flex: 1; margin: 0; min-height: 40px; }
+  .outage-page-tabs button { padding: 0 10px; }
+  .outage-header-actions { margin-left: auto; }
+  .outage-header-actions .header-next { display: none; }
+  .split-toggle { font-size: 10px; padding: 5px 8px; }
   .impact-summary { margin: 0; text-align: left; }
   .date-bar { flex-direction: column; align-items: stretch; gap: 9px; margin-bottom: 12px; }
   .date-controls { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 8px; }
@@ -445,7 +477,12 @@ button:focus-visible, input:focus-visible {
   .detail-main h1 { font-size: 29px; }
   .detail-main .composer { bottom: 0; }
   .outage-chat-layout { display: flex; flex-direction: column; gap: 14px; padding: 5px 0 105px; overflow-y: auto; }
+  .outage-chat-main.is-split .outage-chat-layout { display: flex; flex-direction: column; gap: 14px; }
+  .outage-chat-main.is-split .outage-chat-thread { padding: 0; min-height: 260px; }
+  .split-handle { display: none; }
+  .split-detail-pane { overflow: visible; padding: 16px 0 110px; border-top: 1px solid var(--stone-200); }
   .outage-chat-main .composer { left: 50%; width: 100%; }
+  .outage-chat-main.is-split .composer { left: 50%; width: 100%; }
   .outage-context { position: static; order: -1; align-self: stretch; width: 100%; padding: 12px; }
   .context-card-main { padding: 0 0 11px; }
   .context-card-main h2 { font-size: 16px; }

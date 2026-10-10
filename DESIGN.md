@@ -23,7 +23,7 @@ Storm is an illustrative path and feeder risk schematic with three playback stag
 
 ## Estimate and messaging scope
 
-Each ETR has a `predicted`, `confirmed`, or `unavailable` status in the prototype. The statuses are demonstration metadata, because the supplied source does not verify ETR confidence. Opening an outage keeps the desktop sidebar expanded and carries the history header into the detail page, including Back and Next incident controls. The detail page's internal conversation is separate from a private outage chat started by the bottom prompt. Both are keyed by outage ID, while the general dashboard chat is separate. The chat uses compact message bubbles; its context card shows the active outage and links to its details. Sharing a chat message to the internal conversation requires an explicit action.
+Each ETR has a `predicted`, `confirmed`, or `unavailable` status in the prototype. The statuses are demonstration metadata, because the supplied source does not verify ETR confidence. Opening an outage keeps the desktop sidebar independent. The top bar has Chat and Outage details tabs, with the outage name in place of aggregate metrics. The summary card holds the date, active count, affected meters, and ETR. Its See details action switches tabs without an overlay. A resizable split view can show chat and details together on desktop, while mobile stacks them. The detail page's internal conversation is separate from the private outage chat; both are keyed by outage ID, while the general dashboard chat is separate. Sharing a chat message to the internal conversation requires an explicit action.
 
 ## Production path
 
