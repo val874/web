@@ -2,21 +2,28 @@
 
 ## Data contract
 
-Every selected day has one of three states: `known` with incident records, `known` with zero incidents, or `unavailable` when the prototype has no data. A day can also carry an aggregate count without real incident records. All views read the same selected day and filters.
+The selected range has `start` and `end` dates. Cards, List, and Board use the end date as their outage snapshot. Each snapshot has one of three states: `known` with incident records, `known` with zero incidents, or `unavailable` when the prototype has no data. A day can carry an aggregate count without real incident records. Storm reads the full range.
 
-The supplied charts report **outages open on a day**, not incidents that started that day. All 20 dates from the charts are available in the prototype. The busiest examples are 196 open on 2018-10-11 and 197 on 2018-10-12. The hourly chart peaks at 128 on 2018-10-11. Historical row details are absent from the charts, so rows generated for those dates are visibly labeled as illustrative density samples.
+The supplied charts report **outages open on a day**, not incidents that started that day. All 20 dates from the charts are available in the prototype. The busiest examples are 196 open on 2018-10-11 and 197 on 2018-10-12. The hourly chart peaks at 128 on 2018-10-11. Historical row details are absent from the charts, so rows generated for those dates are illustrative density examples; opening one explains the limitation.
 
 ## Layout rules
 
 - 0 incidents: a clear empty state, with the date still visible.
-- 1–12 incidents: Cards by default; List and Board remain available.
+- 1–12 incidents: Cards by default; List, Board, and Storm remain available.
 - 13+ incidents: List by default. Its table header holds incident search, status filter, and Impact and Estimate sorting, with 25 rows per page. Estimate sorting is disabled for chart dates because they provide no incident estimates. Cards show 12 per page. Board caps visible cards per column and preserves the full counts in its header badges.
+- Board hides Checks when its count is zero. Cards open their outage detail without status-move controls.
 - Mobile: List rows collapse into two-line summaries; navigation remains available through the drawer.
 
 ## Time navigation
 
-The date picker and adjacent previous/next buttons select any calendar day. Unknown dates say that data is unavailable; they never imply zero outages. Live and historical dates are labeled separately.
+Start and end date pickers select a range. Previous/next shift both dates by one day. Unknown end dates say that outage data is unavailable; they never imply zero outages. The first date selection uses the density-based default view; after someone chooses a view, it persists while browsing dates.
+
+Storm is an illustrative path and feeder risk schematic with three playback stages. Its historical outage counts come from the supplied charts. A production version needs geocoded feeder assets, weather observations or forecasts, timestamped storm tracks, and a risk model before it can show measured or predicted feeder exposure.
+
+## Estimate and messaging scope
+
+Each ETR has a `predicted`, `confirmed`, or `unavailable` status in the prototype. The statuses are demonstration metadata, because the supplied source does not verify ETR confidence. Incident conversations and drafts are keyed by outage ID; the general dashboard chat is separate. Opening an outage keeps the desktop sidebar expanded.
 
 ## Production path
 
-Replace the in-memory day adapter with an API returning day metadata and paged incident records. Keep date, query, status, sort, and page in the request, while preserving the view components. Hour-level playback needs timestamped incident events and should be added only when those records exist.
+Replace the in-memory day adapter with an API returning range metadata, paged incident records, and ETR source/confidence. Keep range, query, status, sort, and page in the request. Add weather and feeder geometry feeds for the Storm view. Hour-level playback needs timestamped incident and weather events and should be added only when those records exist.
