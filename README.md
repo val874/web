@@ -14,9 +14,13 @@ Open <http://localhost:8080>. The app can also be opened directly as `index.html
 
 - Select an incident card or row to open its conversation.
 - Switch between Cards, List, and Kanban from the toolbar.
+- Choose a day with the calendar picker or previous/next buttons. Quick links demonstrate current, quiet, empty, and peak days.
+- On busy days, List opens by default and supports search, status filtering, impact sorting, and 25-row pages. Cards paginate at 12; Kanban caps visible cards while keeping full column counts.
 - In Kanban, drag an incident between **Queued**, **In progress**, and **Checks**, or use its **Move to** menu. Waiting for parts is Queued; Checks stays active until restoration is confirmed. Changes are saved in this browser only.
 - Home opens the outage dashboard. Recent chats appear as a simple text list; New chat opens a blank prompt. On mobile, the menu button opens the navigation drawer.
 - Expand context sections and switch between internal and member messages.
 - The composer adds a local draft message to the conversation. It does not send anything externally.
 
 The interface uses a rounded stone theme with bundled Inter typography. It remains responsive down to mobile widths. Home, Files, New chat, and mobile menu icons come from [Phosphor Icons](https://github.com/phosphor-icons/core) (MIT); the remaining SVG icons are local Figma exports.
+
+The supplied historical charts give counts and hourly peaks for 20 dates, but no incident-level history. Historical list rows are generated examples for testing layout density and are labeled as such. Dates with no supplied data show **No data**, distinct from the illustrative zero-outage day. The data and layout decisions are described in [DESIGN.md](./DESIGN.md).

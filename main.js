@@ -12,6 +12,41 @@ const incidents = [
   { id: 'insulator', title: 'Damaged insulator', status: 'Repair reported complete; checks underway', mobileStatus: 'Repair complete · checks underway', workflow: 'checks', meters: 32, etr: '09:25', phases: [['Travel ✓', 27, true], ['Repair ✓', 54, true], ['Checks', 19]], current: 81 },
 ];
 
+const currentDate = '2026-10-09';
+const historicalCounts = {
+  '2018-10-11': 196, '2018-10-12': 197, '2018-10-13': 76, '2018-12-09': 122,
+  '2018-08-20': 46, '2018-08-19': 38, '2018-09-20': 33, '2018-09-14': 112,
+  '2018-03-02': 75, '2018-09-19': 22, '2018-01-17': 52, '2018-06-08': 18,
+  '2018-09-10': 26, '2018-09-21': 24, '2018-09-16': 31, '2018-09-01': 14,
+  '2018-12-28': 17, '2018-01-23': 14, '2018-05-10': 18, '2018-08-02': 19,
+};
+const hourlyPeaks = {
+  '2018-10-11': 128, '2018-10-12': 121, '2018-10-13': 44, '2018-12-09': 42,
+  '2018-08-20': 26, '2018-08-19': 26, '2018-09-20': 19, '2018-09-14': 17,
+  '2018-03-02': 17, '2018-09-19': 14, '2018-01-17': 12, '2018-06-08': 12,
+  '2018-09-10': 9, '2018-09-21': 9, '2018-09-16': 9, '2018-09-01': 9,
+  '2018-12-28': 8, '2018-01-23': 8, '2018-05-10': 7, '2018-08-02': 7,
+};
+const historicalCache = new Map();
+const dayInfo = (date) => date === currentDate ? { kind: 'current', count: incidents.length }
+  : date === '2026-10-08' ? { kind: 'sample', count: 2 }
+  : date === '2026-10-07' ? { kind: 'sample', count: 0 }
+  : Object.hasOwn(historicalCounts, date) ? { kind: 'historical', count: historicalCounts[date] }
+  : { kind: 'unavailable', count: null };
+function dayIncidents() {
+  const { kind, count } = dayInfo(state.day);
+  if (kind === 'current') return incidents;
+  if (kind === 'sample') return count ? incidents.slice(0, count).map((item, index) => ({ ...item, id: `sample-${index}`, demo: true })) : [];
+  if (kind !== 'historical') return [];
+  if (!historicalCache.has(state.day)) historicalCache.set(state.day, Array.from({ length: count }, (_, index) => {
+    const template = incidents[index % incidents.length];
+    return { ...template, id: `historical-${state.day}-${index}`, title: `Outage ${String(index + 1).padStart(3, '0')} · ${template.title}`, meters: (index * 37 % 870) + 8, etr: '—', demo: true };
+  }));
+  return historicalCache.get(state.day);
+}
+const dateLabel = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+const shiftDate = (date, amount) => { const value = new Date(`${date}T12:00:00Z`); value.setUTCDate(value.getUTCDate() + amount); return value.toISOString().slice(0, 10); };
+
 const workflowColumns = [
   { id: 'queued', label: 'Queued' },
   { id: 'in_progress', label: 'In progress' },
@@ -37,7 +72,7 @@ const messages = [
   { time: '9:13', source: 'Field operations · Summary', body: 'Repair scope expanded. Part located on Truck 357; ETR revised to 10:40.', note: 'Based on original field report · 9:10 ↑' },
 ];
 
-const state = { page: 'home', view: 'cards', selected: 'tree', sidebar: true, mobileNav: false, panel: false, tab: 'internal', drafts: [], expanded: new Set(), workflow: savedWorkflow, toast: '' };
+const state = { page: 'home', day: currentDate, view: 'cards', pageIndex: 0, query: '', statusFilter: 'all', sort: 'impact', selected: 'tree', sidebar: true, mobileNav: false, panel: false, tab: 'internal', drafts: [], expanded: new Set(), workflow: savedWorkflow, toast: '' };
 const recent = [
   ['Heritage outage', 'tree'], ['Why did the ETR change?', 'tree'],
   ['Tree-related outage history', 'tree'], ['Crew availability', 'tree'],
@@ -45,14 +80,25 @@ const recent = [
 ];
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const selected = () => incidents.find((item) => item.id === state.selected) || incidents[0];
-const workflowFor = (item) => workflowIds.has(state.workflow[item.id]) ? state.workflow[item.id] : item.workflow;
+const workflowFor = (item) => !item.demo && workflowIds.has(state.workflow[item.id]) ? state.workflow[item.id] : item.workflow;
 const workflowLabel = (id) => workflowColumns.find((column) => column.id === id)?.label || id;
 const statusFor = (item, mobile = false) => workflowFor(item) === item.workflow ? (mobile ? item.mobileStatus : item.status) : `Moved to ${workflowLabel(workflowFor(item))}`;
 function setWorkflow(id, workflow) {
+  if (state.day !== currentDate) return;
   const item = incidents.find((incident) => incident.id === id);
   if (!item || !workflowIds.has(workflow)) return;
   if (workflow === item.workflow) delete state.workflow[id]; else state.workflow[id] = workflow;
   try { localStorage.setItem('wake-electric-workflow', JSON.stringify(state.workflow)); } catch {}
+  render();
+}
+function setDay(date) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(new Date(`${date}T12:00:00Z`).getTime())) return;
+  state.day = date;
+  state.view = dayInfo(date).count > 12 ? 'list' : 'cards';
+  state.pageIndex = 0;
+  state.query = '';
+  state.statusFilter = 'all';
+  state.page = 'home';
   render();
 }
 
@@ -76,7 +122,7 @@ function journey(item, compact = false) {
 }
 
 function card(item, index) {
-  return `<button class="incident-card ${item.priority ? 'priority' : ''} ${index === 0 ? 'featured' : ''}" data-incident="${item.id}" aria-label="Open ${item.title} incident">
+  return `<button class="incident-card ${item.priority ? 'priority' : ''} ${index === 0 ? 'featured' : ''}" ${item.demo ? 'data-action="demo-record"' : `data-incident="${item.id}"`} aria-label="${item.demo ? 'Sample' : 'Open'} ${item.title} incident">
     <div class="card-top"><h2>${item.title}</h2><p class="desktop-status">${statusFor(item)}</p><p class="mobile-status">${statusFor(item, true)}</p></div>
     <div class="card-bottom"><div class="card-facts"><strong>${item.meters} meters</strong><span>ETR ${item.etr}</span></div>${journey(item)}</div>
   </button>`;
@@ -88,26 +134,58 @@ function composer() {
 }
 
 function header() {
+  const day = dayInfo(state.day);
   const meters = incidents.reduce((total, item) => total + item.meters, 0).toLocaleString();
-  return `<header class="page-header"><div><h1>Active outages</h1><strong class="impact-summary">${incidents.length} active · ${meters} impacted meters</strong></div><div class="view-switch" role="group" aria-label="View"><button data-view="cards" class="${state.view === 'cards' ? 'on' : ''}" aria-pressed="${state.view === 'cards'}">Cards</button><button data-view="list" class="${state.view === 'list' ? 'on' : ''}" aria-pressed="${state.view === 'list'}">List</button><button data-view="kanban" class="${state.view === 'kanban' ? 'on' : ''}" aria-pressed="${state.view === 'kanban'}">Kanban</button></div></header>`;
+  const summary = day.kind === 'current' ? `${day.count} active · ${meters} impacted meters` : day.kind === 'historical' ? `${day.count} open on day · hourly peak ${hourlyPeaks[state.day]}` : day.kind === 'sample' ? `${day.count} sample outage${day.count === 1 ? '' : 's'}` : 'Data unavailable for this day';
+  return `<header class="page-header"><div><h1>${day.kind === 'current' ? 'Active outages' : 'Outage history'}</h1><strong class="impact-summary">${summary}</strong></div><div class="view-switch" role="group" aria-label="View"><button data-view="cards" class="${state.view === 'cards' ? 'on' : ''}" aria-pressed="${state.view === 'cards'}">Cards</button><button data-view="list" class="${state.view === 'list' ? 'on' : ''}" aria-pressed="${state.view === 'list'}">List</button><button data-view="kanban" class="${state.view === 'kanban' ? 'on' : ''}" aria-pressed="${state.view === 'kanban'}">Kanban</button></div></header>`;
 }
 
+function dateBar() {
+  const day = dayInfo(state.day);
+  const note = day.kind === 'historical' ? 'Count from supplied chart. Incident rows are illustrative density samples.' : day.kind === 'sample' ? 'Illustrative day for prototype review.' : day.kind === 'unavailable' ? 'No sample data is available for this date.' : 'Current prototype data.';
+  return `<div class="date-bar"><div class="date-controls"><button data-date-offset="-1" aria-label="Previous day">←</button><label class="date-picker"><span>Day</span><input type="date" aria-label="Select calendar date" value="${state.day}" /></label><button data-date-offset="1" aria-label="Next day">→</button></div><div class="date-shortcuts" aria-label="Example days"><span>Jump to</span><button data-date="2026-10-09">Current</button><button data-date="2026-10-08">Quiet</button><button data-date="2026-10-07">Empty</button><button data-date="2018-10-12">Peak day</button></div></div><p class="day-note">${dateLabel(state.day)} · ${note}</p>`;
+}
+
+const pageSize = (view) => view === 'list' ? 25 : 12;
+function pager(total, size) {
+  const pages = Math.ceil(total / size);
+  if (pages < 2) return '';
+  const page = Math.min(state.pageIndex, pages - 1);
+  return `<div class="result-pager"><span>Showing ${page * size + 1}–${Math.min((page + 1) * size, total)} of ${total}</span><div><button data-page-step="-1" ${page === 0 ? 'disabled' : ''}>Previous</button><span>Page ${page + 1} of ${pages}</span><button data-page-step="1" ${page >= pages - 1 ? 'disabled' : ''}>Next</button></div></div>`;
+}
+function filteredIncidents() {
+  const query = state.query.toLowerCase().trim();
+  return dayIncidents().filter((item) => (state.statusFilter === 'all' || workflowFor(item) === state.statusFilter) && (!query || `${item.title} ${item.status}`.toLowerCase().includes(query)))
+    .sort((a, b) => state.sort === 'name' ? a.title.localeCompare(b.title) : state.sort === 'low-impact' ? a.meters - b.meters : b.meters - a.meters);
+}
 function list() {
-  const active = incidents.filter((i) => workflowFor(i) !== 'queued');
-  const queued = incidents.filter((i) => workflowFor(i) === 'queued');
-  const row = (item) => `<button class="table-row" data-incident="${item.id}"><div><strong>${item.title}</strong><small>${statusFor(item)}</small></div><strong>${item.meters} meters</strong><span>ETR ${item.etr}</span>${journey(item, true)}</button>`;
-  return `<div class="incident-table"><div class="table-columns"><span>Fault / status</span><span>Impact</span><span>ETR</span><span>Work state</span></div><div class="table-section"><strong>Active incidents <b>${active.length}</b></strong><span>Travel, diagnosis, repair or checks</span></div>${active.map(row).join('')}<div class="table-section"><strong>Queued incidents <b>${queued.length}</b></strong><span>Waiting for dispatch or parts</span></div>${queued.map(row).join('')}</div>`;
+  const items = filteredIncidents();
+  const size = pageSize('list');
+  const page = Math.min(state.pageIndex, Math.max(0, Math.ceil(items.length / size) - 1));
+  const row = (item) => `<button class="outage-row" ${item.demo ? 'data-action="demo-record"' : `data-incident="${item.id}"`}><span class="row-title"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(statusFor(item))}</small></span><span class="row-status">${workflowLabel(workflowFor(item))}</span><strong class="row-impact">${item.meters.toLocaleString()} <small>meters</small></strong><span class="row-etr">${item.etr === '—' ? '—' : `ETR ${item.etr}`}</span></button>`;
+  return `<div class="list-toolbar"><label class="list-search">Search<input id="outage-search" type="search" placeholder="Find an outage" value="${escapeHtml(state.query)}" /></label><label>Status<select id="status-filter"><option value="all">All statuses</option>${workflowColumns.map((column) => `<option value="${column.id}" ${state.statusFilter === column.id ? 'selected' : ''}>${column.label}</option>`).join('')}</select></label><label>Sort<select id="sort-order"><option value="impact" ${state.sort === 'impact' ? 'selected' : ''}>Impact: high to low</option><option value="low-impact" ${state.sort === 'low-impact' ? 'selected' : ''}>Impact: low to high</option><option value="name" ${state.sort === 'name' ? 'selected' : ''}>Name</option></select></label></div><div class="list-count">${items.length.toLocaleString()} matching outage${items.length === 1 ? '' : 's'}</div><div class="outage-list"><div class="outage-list-head"><span>Incident</span><span>Status</span><span>Impact</span><span>Estimate</span></div>${items.length ? items.slice(page * size, (page + 1) * size).map(row).join('') : '<div class="list-no-match">No outages match these filters.</div>'}</div>${pager(items.length, size)}`;
 }
 
 function kanban() {
-  return `<div class="board-intro"><span>Drag cards between statuses, or use each card’s Move to menu.</span><span>Checks stay active until restoration is confirmed.</span></div><div class="kanban-board" aria-label="Outages by status">${workflowColumns.map((column) => {
-    const items = incidents.filter((item) => workflowFor(item) === column.id);
+  return `<div class="board-intro"><span>${state.day === currentDate ? 'Drag cards between statuses, or use each card’s Move to menu.' : 'Historical and sample records are read only.'}</span><span>Checks stay active until restoration is confirmed.</span></div><div class="kanban-board" aria-label="Outages by status">${workflowColumns.map((column) => {
+    const items = dayIncidents().filter((item) => workflowFor(item) === column.id);
     const meters = items.reduce((total, item) => total + item.meters, 0);
-    return `<section class="kanban-column" data-workflow="${column.id}" aria-label="${column.label}, ${items.length} incidents"><div class="kanban-column-header"><h2>${column.label}</h2><span class="column-count">${items.length}</span></div><div class="column-impact">${meters.toLocaleString()} meters affected</div><div class="kanban-stack">${items.length ? items.map((item) => `<article class="kanban-card ${item.priority ? 'priority' : ''}" draggable="true" data-drag-id="${item.id}"><button class="kanban-open" data-incident="${item.id}" aria-label="Open ${item.title} incident"><h3>${item.title}</h3><p>${statusFor(item)}</p><div class="kanban-facts"><strong>${item.meters} meters</strong><span>ETR ${item.etr}</span></div></button><label class="move-label"><span>Move to</span><select data-status-for="${item.id}" aria-label="Move ${item.title} to status">${workflowColumns.map((option) => `<option value="${option.id}" ${option.id === column.id ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label></article>`).join('') : '<p class="column-empty">Drop an incident here</p>'}</div></section>`;
+    return `<section class="kanban-column" data-workflow="${column.id}" aria-label="${column.label}, ${items.length} incidents"><div class="kanban-column-header"><h2>${column.label}</h2><span class="column-count">${items.length}</span></div><div class="column-impact">${state.day === currentDate ? `${meters.toLocaleString()} meters affected` : `${items.length.toLocaleString()} outages open`}</div><div class="kanban-stack">${items.length ? items.slice(0, 8).map((item) => `<article class="kanban-card ${item.priority ? 'priority' : ''}" ${item.demo ? '' : `draggable="true" data-drag-id="${item.id}"`}><button class="kanban-open" ${item.demo ? 'data-action="demo-record"' : `data-incident="${item.id}"`} aria-label="${item.demo ? 'Sample' : 'Open'} ${item.title} incident"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(statusFor(item))}</p><div class="kanban-facts"><strong>${item.meters} meters</strong><span>ETR ${item.etr}</span></div></button>${item.demo ? '' : `<label class="move-label"><span>Move to</span><select data-status-for="${item.id}" aria-label="Move ${item.title} to status">${workflowColumns.map((option) => `<option value="${option.id}" ${option.id === column.id ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label>`}</article>`).join('') : '<p class="column-empty">No outages in this status</p>'}${items.length > 8 ? `<p class="column-overflow">+${items.length - 8} more in ${column.label}</p>` : ''}</div></section>`;
   }).join('')}</div>`;
 }
 
-function outages() { return `<main class="main-content">${header()}<div class="main-scroll ${state.view === 'kanban' ? 'board-scroll' : ''}">${state.view === 'cards' ? `<div class="incident-grid">${incidents.map(card).join('')}</div>` : state.view === 'list' ? list() : kanban()}</div>${composer()}</main>`; }
+function cards() {
+  const items = dayIncidents();
+  const size = pageSize('cards');
+  const page = Math.min(state.pageIndex, Math.max(0, Math.ceil(items.length / size) - 1));
+  return `<div class="incident-grid">${items.slice(page * size, (page + 1) * size).map(card).join('')}</div>${pager(items.length, size)}`;
+}
+function outages() {
+  const info = dayInfo(state.day);
+  const empty = info.kind === 'unavailable' ? '<div class="day-empty"><h2>No data for this date</h2><p>Choose a highlighted example day or another date in the calendar.</p></div>' : '<div class="day-empty"><h2>No outages in this sample day</h2><p>Use the date controls to browse another day.</p></div>';
+  const content = info.count === null || info.count === 0 ? empty : state.view === 'cards' ? cards() : state.view === 'list' ? list() : kanban();
+  return `<main class="main-content">${header()}${dateBar()}<div class="main-scroll ${state.view === 'kanban' ? 'board-scroll' : ''}">${content}</div>${composer()}</main>`;
+}
 
 function newChat() { return `<main class="main-content empty-main"><div class="empty-message"><h1>Start a new chat</h1><p>Ask about an outage, crew, or restoration.</p></div>${composer()}</main>`; }
 
@@ -147,9 +225,12 @@ function render() {
 function toast(message) { state.toast = message; render(); window.setTimeout(() => { state.toast = ''; render(); }, 2600); }
 document.addEventListener('click', (event) => {
   const target = event.target.closest('button, .panel-scrim'); if (!target) return;
+  if (target.dataset.date) { setDay(target.dataset.date); return; }
+  if (target.dataset.dateOffset) { setDay(shiftDate(state.day, Number(target.dataset.dateOffset))); return; }
+  if (target.dataset.pageStep) { state.pageIndex = Math.max(0, state.pageIndex + Number(target.dataset.pageStep)); render(); return; }
   if (target.dataset.page) { state.page = target.dataset.page; state.sidebar = true; state.mobileNav = false; state.panel = false; render(); return; }
   if (target.dataset.incident) { state.selected = target.dataset.incident; state.page = 'detail'; state.sidebar = false; state.mobileNav = false; state.panel = false; render(); return; }
-  if (target.dataset.view) { state.view = target.dataset.view; render(); return; }
+  if (target.dataset.view) { state.view = target.dataset.view; state.pageIndex = 0; render(); return; }
   if (target.dataset.tab) { state.tab = target.dataset.tab; render(); return; }
   if (target.dataset.expand) { state.expanded.has(target.dataset.expand) ? state.expanded.delete(target.dataset.expand) : state.expanded.add(target.dataset.expand); render(); return; }
   switch (target.dataset.action) {
@@ -160,6 +241,7 @@ document.addEventListener('click', (event) => {
     case 'panel-close': state.panel = false; render(); break;
     case 'next': state.selected = incidents[(incidents.findIndex((i) => i.id === state.selected) + 1) % incidents.length].id; render(); break;
     case 'voice': toast('Voice input is not connected in this prototype.'); break;
+    case 'demo-record': toast('This is an illustrative row; the supplied charts do not include incident details.'); break;
     case 'sample': toast('Additional sample incidents are not included in this prototype.'); break;
   }
 });
@@ -170,8 +252,21 @@ document.addEventListener('submit', (event) => {
   state.page = 'detail'; state.tab = 'internal'; render();
 });
 document.addEventListener('change', (event) => {
+  if (event.target.type === 'date') { setDay(event.target.value); return; }
+  if (event.target.id === 'status-filter') { state.statusFilter = event.target.value; state.pageIndex = 0; render(); return; }
+  if (event.target.id === 'sort-order') { state.sort = event.target.value; state.pageIndex = 0; render(); return; }
   const id = event.target.dataset.statusFor;
   if (id) setWorkflow(id, event.target.value);
+});
+document.addEventListener('input', (event) => {
+  if (event.target.id !== 'outage-search') return;
+  const cursor = event.target.selectionStart;
+  state.query = event.target.value;
+  state.pageIndex = 0;
+  render();
+  const next = document.querySelector('#outage-search');
+  next?.focus();
+  next?.setSelectionRange(cursor, cursor);
 });
 document.addEventListener('dragstart', (event) => {
   const card = event.target.closest('.kanban-card');

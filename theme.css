@@ -64,6 +64,42 @@ button:focus-visible, input:focus-visible {
 .view-switch button.on { background: var(--stone-900); color: var(--white); }
 .view-switch button:not(.on):hover { background: var(--stone-100); color: var(--stone-900); }
 
+.date-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; max-width: 1200px; padding: 0 0 4px; }
+.date-controls, .date-shortcuts { display: flex; align-items: center; gap: 6px; }
+.date-controls > button, .date-shortcuts button, .result-pager button { min-height: 34px; padding: 0 11px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); color: var(--stone-700); font-size: 12px; font-weight: 550; }
+.date-controls > button:hover, .date-shortcuts button:hover, .result-pager button:not(:disabled):hover { background: var(--stone-100); }
+.date-shortcuts span { margin-right: 2px; color: var(--stone-500); font-size: 11px; }
+.date-picker { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); color: var(--stone-500); font-size: 11px; }
+.date-picker input { width: 124px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--stone-900); font-size: 12px; font-weight: 600; }
+.day-note { max-width: 1200px; margin: 5px 0 16px; color: var(--stone-500); font-size: 11px; line-height: 16px; }
+.day-empty { max-width: 720px; margin: 52px auto 0; padding: 34px; border: 1px solid var(--stone-200); border-radius: 16px; background: var(--white); text-align: center; }
+.day-empty h2 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.03em; }
+.day-empty p { margin: 0; color: var(--stone-500); font-size: 13px; }
+
+.list-toolbar { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; max-width: 1200px; margin-bottom: 12px; }
+.list-toolbar label { display: flex; flex-direction: column; gap: 5px; color: var(--stone-500); font-size: 11px; font-weight: 550; }
+.list-toolbar input, .list-toolbar select { height: 36px; padding: 0 11px; border: 1px solid var(--stone-200); border-radius: 10px; background: var(--white); color: var(--stone-900); font-size: 12px; }
+.list-search { flex: 1; min-width: 190px; }
+.list-search input { width: 100%; }
+.list-count { margin-bottom: 8px; color: var(--stone-500); font-size: 11px; }
+.outage-list { max-width: 1200px; overflow: hidden; border: 1px solid var(--stone-200); border-radius: 14px; background: var(--white); }
+.outage-list-head, .outage-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px 125px 120px; align-items: center; gap: 14px; }
+.outage-list-head { padding: 11px 16px; border-bottom: 1px solid var(--stone-200); background: var(--stone-100); color: var(--stone-500); font-size: 11px; }
+.outage-row { width: 100%; min-height: 61px; padding: 10px 16px; border: 0; border-bottom: 1px solid var(--stone-200); background: var(--white); color: var(--stone-900); text-align: left; }
+.outage-row:last-child { border-bottom: 0; }
+.outage-row:hover { background: var(--stone-50); }
+.row-title { min-width: 0; }
+.row-title strong { display: block; overflow: hidden; font-size: 13px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.row-title small { display: block; overflow: hidden; margin-top: 4px; color: var(--stone-500); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.row-status { width: max-content; max-width: 100%; padding: 5px 8px; border: 1px solid var(--stone-200); border-radius: 999px; color: var(--stone-700); font-size: 10px; white-space: nowrap; }
+.row-impact { font-size: 12px; font-weight: 650; white-space: nowrap; }
+.row-impact small, .row-etr { color: var(--stone-500); font-size: 11px; font-weight: 450; }
+.list-no-match { padding: 30px 16px; color: var(--stone-500); font-size: 13px; text-align: center; }
+.result-pager { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; max-width: 1200px; padding: 14px 0 0; color: var(--stone-500); font-size: 11px; }
+.result-pager > div { display: flex; align-items: center; gap: 8px; }
+.result-pager button:disabled { opacity: .45; cursor: default; }
+.column-overflow { margin: 4px 0 0; padding: 9px; color: var(--stone-500); font-size: 11px; text-align: center; }
+
 .incident-grid { grid-auto-rows: 280px; gap: 16px; max-width: 1200px; }
 .incident-card {
   border-color: var(--stone-200);
@@ -232,6 +268,7 @@ button:focus-visible, input:focus-visible {
 
 @media (max-width: 1100px) {
   .main-content { padding-left: 28px; padding-right: 28px; }
+  .outage-list-head, .outage-row { grid-template-columns: minmax(0, 1fr) 90px 85px 65px; gap: 8px; }
 }
 
 @media (max-width: 700px) {
@@ -248,6 +285,20 @@ button:focus-visible, input:focus-visible {
   .chat-section .chat-link { height: 40px; }
   .main-content { padding: 76px 16px 0; }
   .page-header { flex-direction: column; gap: 12px; min-height: 126px; }
+  .date-bar { display: block; }
+  .date-shortcuts { gap: 5px; margin-top: 8px; overflow-x: auto; white-space: nowrap; }
+  .date-shortcuts button { min-height: 30px; padding: 0 9px; }
+  .day-note { margin: 8px 0 12px; }
+  .list-toolbar { display: grid; grid-template-columns: 1fr 1fr; }
+  .list-search { grid-column: 1 / -1; }
+  .list-toolbar label { min-width: 0; }
+  .list-toolbar select { width: 100%; }
+  .outage-list-head { display: none; }
+  .outage-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; min-height: 76px; }
+  .row-title { grid-column: 1 / -1; }
+  .row-status { display: none; }
+  .row-impact { grid-column: 1; }
+  .row-etr { grid-column: 2; text-align: right; }
   .page-header h1 { font-size: 29px; line-height: 36px; }
   .impact-summary { margin-top: 4px; font-size: 13px; }
   .view-switch { display: flex; align-self: flex-start; }
