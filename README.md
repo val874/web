@@ -18,4 +18,4 @@ Open <http://localhost:8080>. The app can also be opened directly as `index.html
 - Expand context sections and switch between internal and member messages.
 - The composer adds a local draft message to the conversation. It does not send anything externally.
 
-The interface is responsive down to the mobile layout in the design. SVG icons are local exports from Figma.
+The interface uses a rounded stone theme with bundled Inter typography. It remains responsive down to the mobile layout in the design. SVG icons are local exports from Figma.
