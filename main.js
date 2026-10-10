@@ -310,7 +310,7 @@ function detail() {
 
 function outageContext() {
   const item = selected();
-  return `<aside class="outage-context" aria-label="Outage summary"><div class="context-card-main"><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(statusFor(item))}</p><div class="context-metrics"><span>${formatRangeLabel()} · ${dayInfo(state.day).count ?? 0} active</span><span class="context-meters">${item.meters.toLocaleString()} meters affected</span><span>${etrText(item)}</span></div></div><div class="context-card-bottom"><button type="button" data-page="detail">See details →</button></div></aside>`;
+  return `<aside class="outage-context" aria-label="Outage summary"><div class="context-card-main"><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(statusFor(item))}</p><div class="context-metrics"><span class="context-meters">${item.meters.toLocaleString()} meters affected</span><span>${etrText(item)}</span></div></div><div class="context-card-bottom"><button type="button" data-page="detail">See details →</button></div></aside>`;
 }
 
 function outageChat() {

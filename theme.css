@@ -242,13 +242,13 @@ button:focus-visible, input:focus-visible {
 .chat-turn-meta button:hover:not(:disabled) { color: var(--stone-900); }
 .chat-turn-meta button:disabled { opacity: .6; cursor: default; text-decoration: none; }
 .outage-context { position: sticky; top: 6px; align-self: start; min-width: 0; padding: 15px; border: 1px solid var(--stone-200); border-radius: 16px; background: var(--white); box-shadow: 0 2px 12px #1c191708; }
-.context-card-main { padding: 2px 0 15px; }
+.context-card-main { padding: 2px 0 10px; }
 .context-card-main h2 { margin: 0 0 7px; font-size: 18px; line-height: 1.2; letter-spacing: -.03em; }
-.context-card-main > p { min-height: 34px; margin: 0; color: var(--stone-500); font-size: 11px; line-height: 1.5; }
-.context-metrics { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.context-card-main > p { margin: 0; color: var(--stone-500); font-size: 11px; line-height: 1.5; }
+.context-metrics { display: flex; flex-direction: column; gap: 5px; margin-top: 12px; }
 .context-metrics > span { color: var(--stone-700); font-size: 12px; }
 .context-metrics .context-meters { color: var(--stone-700); font-weight: 400; }
-.context-card-bottom { display: flex; align-items: center; gap: 5px; padding-top: 11px; border-top: 1px solid var(--stone-200); }
+.context-card-bottom { display: flex; align-items: center; gap: 5px; padding-top: 4px; }
 .context-card-bottom button { min-width: 29px; height: 29px; padding: 0 8px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); color: var(--stone-700); font-size: 11px; }
 .context-card-bottom button:last-child { flex: 1; }
 .context-card-bottom button:hover { background: var(--stone-100); }
