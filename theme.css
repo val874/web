@@ -64,12 +64,11 @@ button:focus-visible, input:focus-visible {
 .view-switch button.on { background: var(--stone-900); color: var(--white); }
 .view-switch button:not(.on):hover { background: var(--stone-100); color: var(--stone-900); }
 
-.date-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; max-width: 1200px; padding: 0 0 4px; }
-.date-controls, .date-shortcuts { display: flex; align-items: center; gap: 6px; }
-.date-controls > button, .date-shortcuts button, .result-pager button { min-height: 34px; padding: 0 11px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); color: var(--stone-700); font-size: 12px; font-weight: 550; }
-.date-controls > button:hover, .date-shortcuts button:hover, .result-pager button:not(:disabled):hover { background: var(--stone-100); }
-.date-shortcuts span { margin-right: 2px; color: var(--stone-500); font-size: 11px; }
-.date-picker { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); color: var(--stone-500); font-size: 11px; }
+.date-bar { max-width: 1200px; padding: 0 0 4px; }
+.date-controls { display: flex; align-items: center; gap: 6px; }
+.date-controls > button, .result-pager button { min-height: 34px; padding: 0 11px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); color: var(--stone-700); font-size: 12px; font-weight: 550; }
+.date-controls > button:hover, .result-pager button:not(:disabled):hover { background: var(--stone-100); }
+.date-picker { display: flex; align-items: center; height: 36px; padding: 0 10px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); }
 .date-picker input { width: 124px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--stone-900); font-size: 12px; font-weight: 600; }
 .day-note { max-width: 1200px; margin: 5px 0 16px; color: var(--stone-500); font-size: 11px; line-height: 16px; }
 .day-empty { max-width: 720px; margin: 52px auto 0; padding: 34px; border: 1px solid var(--stone-200); border-radius: 16px; background: var(--white); text-align: center; }
@@ -137,7 +136,7 @@ button:focus-visible, input:focus-visible {
 .phase-labels { color: var(--stone-500); font-size: 10px; }
 .phase-labels span:first-child { color: var(--stone-700); }
 
-.composer { bottom: 28px; width: min(660px, calc(100% - 80px)); }
+.composer { bottom: 8px; width: min(660px, calc(100% - 80px)); }
 .composer-box { height: 60px; border-color: var(--stone-200); border-radius: 18px; box-shadow: 0 4px 20px #1c191712; }
 .composer-box input { color: var(--stone-900); }
 .composer-box input::placeholder { color: var(--stone-500); }
@@ -176,7 +175,7 @@ button:focus-visible, input:focus-visible {
 .context-row { padding: 8px 10px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); }
 .context-row:hover { background: var(--stone-100); }
 .context-row small { color: var(--stone-500); }
-.detail-main .composer { bottom: 28px; }
+.detail-main .composer { bottom: 8px; }
 
 .panel-scrim { background: #1c19176b; backdrop-filter: blur(2px); }
 .conversation-panel { border-radius: 20px 0 0 20px; background: var(--stone-50); overflow: hidden; }
@@ -286,8 +285,6 @@ button:focus-visible, input:focus-visible {
   .main-content { padding: 76px 16px 0; }
   .page-header { flex-direction: column; gap: 12px; min-height: 126px; }
   .date-bar { display: block; }
-  .date-shortcuts { gap: 5px; margin-top: 8px; overflow-x: auto; white-space: nowrap; }
-  .date-shortcuts button { min-height: 30px; padding: 0 9px; }
   .day-note { margin: 8px 0 12px; }
   .list-toolbar { display: grid; grid-template-columns: 1fr 1fr; }
   .list-search { grid-column: 1 / -1; }

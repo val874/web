@@ -143,7 +143,7 @@ function header() {
 function dateBar() {
   const day = dayInfo(state.day);
   const note = day.kind === 'historical' ? 'Count from supplied chart. Incident rows are illustrative density samples.' : day.kind === 'sample' ? 'Illustrative day for prototype review.' : day.kind === 'unavailable' ? 'No sample data is available for this date.' : 'Current prototype data.';
-  return `<div class="date-bar"><div class="date-controls"><button data-date-offset="-1" aria-label="Previous day">←</button><label class="date-picker"><span>Day</span><input type="date" aria-label="Select calendar date" value="${state.day}" /></label><button data-date-offset="1" aria-label="Next day">→</button></div><div class="date-shortcuts" aria-label="Example days"><span>Jump to</span><button data-date="2026-10-09">Current</button><button data-date="2026-10-08">Quiet</button><button data-date="2026-10-07">Empty</button><button data-date="2018-10-12">Peak day</button></div></div><p class="day-note">${dateLabel(state.day)} · ${note}</p>`;
+  return `<div class="date-bar"><div class="date-controls"><button data-date-offset="-1" aria-label="Previous day">←</button><label class="date-picker"><input type="date" aria-label="Select calendar date" value="${state.day}" /></label><button data-date-offset="1" aria-label="Next day">→</button></div></div><p class="day-note">${dateLabel(state.day)} · ${note}</p>`;
 }
 
 const pageSize = (view) => view === 'list' ? 25 : 12;
@@ -182,7 +182,7 @@ function cards() {
 }
 function outages() {
   const info = dayInfo(state.day);
-  const empty = info.kind === 'unavailable' ? '<div class="day-empty"><h2>No data for this date</h2><p>Choose a highlighted example day or another date in the calendar.</p></div>' : '<div class="day-empty"><h2>No outages in this sample day</h2><p>Use the date controls to browse another day.</p></div>';
+  const empty = info.kind === 'unavailable' ? '<div class="day-empty"><h2>No data for this date</h2><p>Choose another date in the calendar.</p></div>' : '<div class="day-empty"><h2>No outages in this sample day</h2><p>Use the date controls to browse another day.</p></div>';
   const content = info.count === null || info.count === 0 ? empty : state.view === 'cards' ? cards() : state.view === 'list' ? list() : kanban();
   return `<main class="main-content">${header()}${dateBar()}<div class="main-scroll ${state.view === 'kanban' ? 'board-scroll' : ''}">${content}</div>${composer()}</main>`;
 }
@@ -225,7 +225,6 @@ function render() {
 function toast(message) { state.toast = message; render(); window.setTimeout(() => { state.toast = ''; render(); }, 2600); }
 document.addEventListener('click', (event) => {
   const target = event.target.closest('button, .panel-scrim'); if (!target) return;
-  if (target.dataset.date) { setDay(target.dataset.date); return; }
   if (target.dataset.dateOffset) { setDay(shiftDate(state.day, Number(target.dataset.dateOffset))); return; }
   if (target.dataset.pageStep) { state.pageIndex = Math.max(0, state.pageIndex + Number(target.dataset.pageStep)); render(); return; }
   if (target.dataset.page) { state.page = target.dataset.page; state.sidebar = true; state.mobileNav = false; state.panel = false; render(); return; }

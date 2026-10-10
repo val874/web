@@ -15,7 +15,7 @@ The supplied charts report **outages open on a day**, not incidents that started
 
 ## Time navigation
 
-The date picker and previous/next buttons select any calendar day. Quick links expose current, quiet, empty, and chart peak examples during prototype review. Unknown dates say that data is unavailable; they never imply zero outages. Live and historical dates are labeled separately.
+The date picker and adjacent previous/next buttons select any calendar day. Unknown dates say that data is unavailable; they never imply zero outages. Live and historical dates are labeled separately.
 
 ## Production path
 
