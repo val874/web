@@ -322,11 +322,21 @@ button:focus-visible, input:focus-visible {
 .auth-eyebrow { color: var(--stone-500); font-size: 10px; font-weight: 700; letter-spacing: .1em; }
 .auth-card h1, .onboarding-heading h1 { margin: 10px 0 12px; font-size: 32px; line-height: 1.12; letter-spacing: -.045em; }
 .auth-card p, .onboarding-heading p { margin: 0; color: var(--stone-500); font-size: 13px; line-height: 1.55; }
+.auth-fields { display: grid; gap: 15px; margin-top: 24px; }
+.auth-fields label { display: grid; gap: 7px; font-size: 12px; font-weight: 600; }
+.auth-fields input { box-sizing: border-box; width: 100%; height: 42px; padding: 0 13px; border: 1px solid var(--stone-200); border-radius: 11px; background: var(--white); color: var(--stone-900); font-size: 13px; }
+.auth-fields input::placeholder { color: var(--stone-500); }
+.auth-fields input:hover { border-color: var(--stone-300); }
 .auth-primary { display: inline-flex; align-items: center; justify-content: space-between; gap: 30px; min-height: 42px; padding: 0 16px; border: 1px solid var(--stone-900); border-radius: 999px; background: var(--stone-900); color: var(--white); font-size: 12px; font-weight: 650; }
 .auth-primary:not(:disabled):hover { background: var(--stone-700); }
 .auth-primary:disabled { opacity: .45; cursor: default; }
 .auth-card .auth-primary { width: 100%; margin-top: 26px; }
 .auth-card small { display: block; margin-top: 11px; color: var(--stone-500); font-size: 11px; text-align: center; }
+.setup-mark { display: grid; place-items: center; width: 38px; height: 38px; margin-top: 24px; border-radius: 50%; background: var(--stone-900); color: var(--white); font-size: 20px; }
+.setup-details { display: grid; gap: 0; margin-top: 25px; border-top: 1px solid var(--stone-200); border-bottom: 1px solid var(--stone-200); }
+.setup-details > span { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; color: var(--stone-500); font-size: 12px; }
+.setup-details > span + span { border-top: 1px solid var(--stone-200); }
+.setup-details strong { color: var(--stone-900); font-weight: 600; text-align: right; }
 .onboarding-content { width: min(920px, calc(100% - 48px)); margin: 0 auto; padding: 44px 0 65px; }
 .onboarding-heading { max-width: 590px; margin-bottom: 25px; }
 .onboarding-shell .role-card { min-height: 142px; }

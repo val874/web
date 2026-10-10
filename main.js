@@ -150,7 +150,7 @@ function sidebar() {
       <button class="nav-item new-chat ${state.page === 'new-chat' ? 'active' : ''}" data-action="new-chat" title="New chat">${icon('ph-note-pencil')}<span>New chat</span></button>
       <div class="chat-section"><h2>Recent</h2><div class="recent">${outageRecents}${recent.map(([label, id]) => `<button class="nav-item chat-link" data-incident="${id}" title="${escapeHtml(label)}"><span>${escapeHtml(label)}</span></button>`).join('')}</div></div>
     </nav>
-    <div class="nav-bottom"><button class="nav-item ${state.page === 'account' ? 'active' : ''}" data-page="account" title="Account" aria-label="Account">${icon('account')}<span>Account${state.signedIn && state.role ? ` · ${roles.find((role) => role.id === state.role)?.name || ''}` : ''}</span></button></div>
+    <div class="nav-bottom"><button class="nav-item ${state.page === 'account' ? 'active' : ''}" data-page="account" title="Account" aria-label="Account">${icon('account')}<span>Account</span></button></div>
   </aside>`;
 }
 
@@ -347,16 +347,16 @@ function panel() {
 function roleCards() {
   return `<div class="role-grid">${roles.map((role) => `<button type="button" class="role-card ${state.role === role.id ? 'selected' : ''}" data-role="${role.id}" aria-pressed="${state.role === role.id}"><span class="role-card-top"><strong>${role.name}</strong><span class="role-check" aria-hidden="true">${state.role === role.id ? '✓' : ''}</span></span><span class="role-summary">${role.summary}</span><span class="role-highlights">${role.capabilities.slice(0, 2).join(' · ')}</span></button>`).join('')}</div>`;
 }
-function permissionsTable() {
-  const capabilityNames = ['View outage history', 'Post internal messages', 'Report field observations', 'Draft member updates', 'Approve member notifications', 'View approved notifications', 'Create reports'];
-  return `<div class="permissions-table" role="table" aria-label="Role permissions"><div class="permissions-row permissions-head" role="row"><span role="columnheader">Capability</span>${roles.map((role) => `<span role="columnheader">${role.name}</span>`).join('')}</div>${capabilityNames.map((capability) => `<div class="permissions-row" role="row"><span role="cell">${capability}</span>${roles.map((role) => `<span role="cell" aria-label="${role.name}: ${role.capabilities.includes(capability) ? 'Included' : 'Not included'}">${role.capabilities.includes(capability) ? '✓' : '—'}</span>`).join('')}</div>`).join('')}</div>`;
-}
 function signInPage() {
-  return `<div class="auth-shell"><header class="auth-topbar"><strong>${productName}</strong><span>Workspace preview</span></header><main class="auth-center"><div class="auth-card"><span class="auth-eyebrow">WELCOME</span><h1>Sign in to your workspace</h1><p>See outage activity, coordinate updates, and work with the information relevant to your role.</p><button type="button" class="auth-primary" data-action="demo-signin">Sign in to demo workspace <span aria-hidden="true">→</span></button><small>No email or password is needed for this prototype.</small></div></main></div>`;
+  return `<div class="auth-shell"><header class="auth-topbar"><strong>${productName}</strong><span>Workspace preview</span></header><main class="auth-center"><form class="auth-card" id="signin-form" autocomplete="off"><span class="auth-eyebrow">WELCOME</span><h1>Sign in</h1><p>Enter your workspace credentials to continue.</p><div class="auth-fields"><label for="signin-email">Email<input id="signin-email" name="email" type="text" inputmode="email" autocomplete="off" placeholder="you@company.com" required /></label><label for="signin-password">Password<input id="signin-password" name="password" type="password" autocomplete="off" placeholder="Password" required /></label></div><button type="submit" class="auth-primary">Sign in <span aria-hidden="true">→</span></button><small>Prototype sign in · credentials are not checked or stored.</small></form></main></div>`;
 }
 function onboardingPage() {
   const activeRole = roles.find((role) => role.id === state.role);
-  return `<div class="auth-shell onboarding-shell"><header class="auth-topbar"><strong>${productName}</strong><button type="button" data-action="demo-signout">Sign out</button></header><main class="onboarding-content"><div class="onboarding-heading"><span class="auth-eyebrow">SET UP YOUR WORKSPACE · STEP 2 OF 2</span><h1>Choose your role</h1><p>Select the view that best matches your work. You can change it later from Account.</p></div>${roleCards()}<div class="onboarding-actions"><span>${activeRole ? `${activeRole.name} selected` : 'Select a role to continue'}</span><button type="button" class="auth-primary" data-action="enter-workspace" ${activeRole ? '' : 'disabled'}>Enter workspace <span aria-hidden="true">→</span></button></div><section class="permissions-section" aria-labelledby="permissions-heading"><div class="permissions-intro"><h2 id="permissions-heading">What each role can do</h2><p>Proposed access for this prototype.</p></div>${permissionsTable()}<p class="permission-note">Field observations are assigned to Field operations, and Dispatch approves member notifications. This policy is a starting point; real authorization is not connected.</p></section></main></div>`;
+  return `<div class="auth-shell onboarding-shell"><header class="auth-topbar"><strong>${productName}</strong><button type="button" data-action="demo-signout">Sign out</button></header><main class="onboarding-content"><div class="onboarding-heading"><span class="auth-eyebrow">SET UP YOUR WORKSPACE · STEP 2 OF 3</span><h1>Choose your role</h1><p>Select the view that best matches your work. You can change it later from Account.</p></div>${roleCards()}<div class="onboarding-actions"><span>${activeRole ? `${activeRole.name} selected` : 'Select a role to continue'}</span><button type="button" class="auth-primary" data-action="review-setup" ${activeRole ? '' : 'disabled'}>Continue <span aria-hidden="true">→</span></button></div></main></div>`;
+}
+function setupPage() {
+  const activeRole = roles.find((role) => role.id === state.role);
+  return `<div class="auth-shell"><header class="auth-topbar"><strong>${productName}</strong><button type="button" data-action="demo-signout">Sign out</button></header><main class="auth-center"><div class="auth-card setup-card"><span class="auth-eyebrow">SET UP YOUR WORKSPACE · STEP 3 OF 3</span><div class="setup-mark" aria-hidden="true">✓</div><h1>Setting up your workspace</h1><p>Your ${activeRole?.name || 'selected'} view is ready. You can review outage activity and start working in your role.</p><div class="setup-details"><span>Workspace access <strong>Ready</strong></span><span>Role <strong>${activeRole?.name || 'Not selected'}</strong></span></div><button type="button" class="auth-primary" data-action="enter-workspace">Enter workspace <span aria-hidden="true">→</span></button></div></main></div>`;
 }
 function accountPage() {
   const activeRole = roles.find((role) => role.id === state.role);
@@ -365,8 +365,8 @@ function accountPage() {
 function placeholder(page) { const names = { files: 'Files', settings: 'Settings' }; return `<main class="main-content placeholder-main"><h1>${names[page]}</h1><p>This destination is a placeholder in the prototype.</p>${composer()}</main>`; }
 
 function render() {
-  if (state.page === 'signin' || state.page === 'onboarding') {
-    document.querySelector('#app').innerHTML = state.page === 'signin' ? signInPage() : onboardingPage();
+  if (state.page === 'signin' || state.page === 'onboarding' || state.page === 'setup') {
+    document.querySelector('#app').innerHTML = state.page === 'signin' ? signInPage() : state.page === 'onboarding' ? onboardingPage() : setupPage();
     return;
   }
   const scrollLeft = document.querySelector('.main-scroll')?.scrollLeft || 0;
@@ -424,9 +424,9 @@ document.addEventListener('click', (event) => {
     case 'sidebar': state.sidebar = !state.sidebar; render(); break;
     case 'mobile-nav': state.mobileNav = !state.mobileNav; render(); break;
     case 'new-chat': state.page = 'new-chat'; state.mobileNav = false; render(); document.querySelector('#message-input')?.focus(); break;
-    case 'demo-signin': state.signedIn = true; state.role = null; state.page = 'onboarding'; saveDemoAccount(); render(); break;
     case 'demo-signout': state.signedIn = false; state.role = null; state.page = 'signin'; state.mobileNav = false; state.panel = false; saveDemoAccount(); render(); break;
     case 'change-role': state.page = 'onboarding'; state.mobileNav = false; render(); break;
+    case 'review-setup': if (state.signedIn && roles.some((role) => role.id === state.role)) { state.page = 'setup'; render(); } break;
     case 'enter-workspace': if (state.signedIn && roles.some((role) => role.id === state.role)) { state.page = 'home'; state.sidebar = true; saveDemoAccount(); render(); } break;
     case 'panel': state.panel = true; render(); break;
     case 'panel-close': state.panel = false; render(); break;
@@ -436,6 +436,14 @@ document.addEventListener('click', (event) => {
   }
 });
 document.addEventListener('submit', (event) => {
+  if (event.target.id === 'signin-form') {
+    event.preventDefault();
+    const email = event.target.elements.email.value.trim();
+    const password = event.target.elements.password.value;
+    if (!email || !password) return;
+    state.signedIn = true; state.role = null; state.page = 'onboarding'; saveDemoAccount(); render();
+    return;
+  }
   if (event.target.id !== 'composer' && event.target.id !== 'panel-composer') return;
   event.preventDefault(); const input = event.target.elements.message; const body = input.value.trim(); if (!body) return;
   const draft = { time: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), source: 'You · Draft', body };
