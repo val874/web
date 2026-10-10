@@ -61,7 +61,7 @@ const messages = [
   { time: '9:13', source: 'Field operations · Summary', body: 'Repair scope expanded. Part located on Truck 357; ETR revised to 10:40.', note: 'Based on original field report · 9:10 ↑' },
 ];
 
-const state = { page: 'home', rangeStart: currentDate, day: currentDate, view: 'cards', viewOverride: false, calendarOpen: false, calendarMonth: currentDate.slice(0, 7), calendarStart: null, stormStep: 0, pageIndex: 0, query: '', statusFilter: 'all', sort: 'impact', selected: 'tree', recentOutages: ['tree'], sidebar: true, mobileNav: false, panel: false, tab: 'internal', outageDrafts: {}, outageChats: {}, chatDrafts: [], expanded: new Set(), toast: '' };
+const state = { page: 'home', rangeStart: currentDate, day: currentDate, view: 'cards', viewOverride: false, calendarOpen: false, calendarMonth: currentDate.slice(0, 7), calendarStart: null, stormStep: 0, pageIndex: 0, query: '', statusFilter: 'all', sort: 'impact', selected: 'tree', sidebar: true, mobileNav: false, panel: false, tab: 'internal', outageDrafts: {}, outageChats: {}, chatDrafts: [], expanded: new Set(), toast: '' };
 const recent = [
   ['Heritage outage', 'tree'], ['Why did the ETR change?', 'tree'],
   ['Tree-related outage history', 'tree'], ['Crew availability', 'tree'],
@@ -72,7 +72,6 @@ const selected = () => incidents.find((item) => item.id === state.selected) || i
 function selectOutage(id) {
   if (!incidents.some((item) => item.id === id)) return;
   state.selected = id;
-  state.recentOutages = [...state.recentOutages.filter((recent) => recent !== id), id].slice(-2);
 }
 const workflowFor = (item) => item.workflow;
 const workflowLabel = (id) => workflowColumns.find((column) => column.id === id)?.label || id;
@@ -162,12 +161,12 @@ const formatRangeLabel = () => {
   if (start.slice(0, 4) === end.slice(0, 4)) return `${formatDate(start).replace(/, \d{4}$/, '')} – ${formatDate(end)}`;
   return formatRange();
 };
-function header(forceHistory = false) {
+function header(forceHistory = false, withBack = false) {
   if (state.view === 'weather' && !forceHistory) return `<header class="page-header"><h1>Storm visibility</h1><p class="impact-summary">Illustrative path · ${formatRange()}</p></header>`;
   const day = dayInfo(state.day);
   const meters = incidents.reduce((total, item) => total + item.meters, 0).toLocaleString();
   const summary = day.kind === 'current' ? `${day.count} active · ${meters} meters affected` : day.kind === 'historical' ? `${day.count} open · Peak ${hourlyPeaks[state.day]}` : day.kind === 'sample' ? `${day.count} outage${day.count === 1 ? '' : 's'}` : 'No data for this date';
-  return `<header class="page-header"><h1>Outage history</h1><p class="impact-summary">${formatRangeLabel()} · ${state.rangeStart !== state.day ? 'At range end · ' : ''}${summary}</p></header>`;
+  return `<header class="page-header">${withBack ? '<button type="button" class="header-back" data-page="home" aria-label="Back to outage history">←</button>' : ''}<h1>Outage history</h1><p class="impact-summary">${formatRangeLabel()} · ${state.rangeStart !== state.day ? 'At range end · ' : ''}${summary}</p></header>`;
 }
 
 function dateBar() {
@@ -298,19 +297,14 @@ function detail() {
 
 function outageContext() {
   const item = selected();
-  const position = incidents.findIndex((incident) => incident.id === item.id) + 1;
-  const tabs = state.recentOutages.map((id) => {
-    const outage = incidents.find((incident) => incident.id === id);
-    return `<button type="button" data-context-id="${id}" class="${id === item.id ? 'active' : ''}" aria-pressed="${id === item.id}">${escapeHtml(outage.title)}</button>`;
-  }).join('');
-  return `<aside class="outage-context" aria-label="Outage context"><div class="context-card-top"><span>OUTAGE CONTEXT</span><span>${position} of ${incidents.length}</span></div><div class="context-switch" aria-label="Recent outages">${tabs}</div><div class="context-card-main"><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(statusFor(item))}</p><div class="context-metrics"><strong>${item.meters.toLocaleString()} <small>meters affected</small></strong><span>${etrText(item)}</span></div></div><div class="context-card-bottom"><button type="button" data-action="context-prev" aria-label="Previous outage">←</button><button type="button" data-action="context-next" aria-label="Next outage">→</button><button type="button" data-page="detail">View internal conversation</button></div></aside>`;
+  return `<aside class="outage-context" aria-label="Outage details"><div class="context-card-main"><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(statusFor(item))}</p><div class="context-metrics"><span class="context-meters">${item.meters.toLocaleString()} meters affected</span><span>${etrText(item)}</span></div></div><div class="context-card-bottom"><button type="button" data-page="detail">See details →</button></div></aside>`;
 }
 
 function outageChat() {
   const item = selected();
   const drafts = state.outageChats[item.id] || [];
   const messages = drafts.length ? drafts.map((draft, index) => `<article class="outage-chat-message"><small>You · ${escapeHtml(draft.time)}</small><p>${escapeHtml(draft.body)}</p><button type="button" data-share-chat="${index}" ${draft.shared ? 'disabled' : ''}>${draft.shared ? 'Added to internal conversation' : 'Add to internal conversation'}</button></article>`).join('') : `<div class="outage-chat-empty"><h2>Ask about ${escapeHtml(item.title)}</h2><p>Explore what changed, the restoration plan, or what leadership needs to know. This chat stays separate from the internal conversation.</p></div>`;
-  return `<main class="main-content outage-chat-main">${header(true)}<div class="outage-chat-layout"><section class="outage-chat-thread" aria-label="Chat about ${escapeHtml(item.title)}"><div class="detail-nav"><button data-page="detail">← Internal conversation</button><button data-page="home">All outages</button></div><div class="outage-chat-scroll">${messages}</div></section>${outageContext()}</div>${composer()}</main>`;
+  return `<main class="main-content outage-chat-main">${header(true, true)}<div class="outage-chat-layout"><section class="outage-chat-thread" aria-label="Chat about ${escapeHtml(item.title)}"><div class="outage-chat-scroll">${messages}</div></section>${outageContext()}</div>${composer()}</main>`;
 }
 
 function panel() {
@@ -322,7 +316,7 @@ function placeholder(page) { const names = { files: 'Files', settings: 'Settings
 
 function render() {
   const scrollLeft = document.querySelector('.main-scroll')?.scrollLeft || 0;
-  document.querySelector('#app').innerHTML = `<div class="app-shell"><div class="mobile-appbar"><button class="mobile-menu-button" data-action="mobile-nav" aria-label="Open navigation" aria-expanded="${state.mobileNav}" aria-controls="app-sidebar">${icon('ph-list')}</button><strong>${state.page === 'home' ? (state.view === 'weather' ? 'Storm visibility' : 'Outage history') : state.page === 'detail' || state.page === 'outage-chat' ? 'Outage history' : productName}</strong></div>${state.mobileNav ? '<button class="mobile-nav-scrim" data-action="mobile-nav" aria-label="Close navigation"></button>' : ''}${sidebar()}${state.page === 'home' ? outages() : state.page === 'new-chat' ? newChat() : state.page === 'detail' ? detail() : state.page === 'outage-chat' ? outageChat() : placeholder(state.page)}</div>${state.panel ? panel() : ''}${state.toast ? `<div class="toast" role="status">${escapeHtml(state.toast)}</div>` : ''}`;
+  document.querySelector('#app').innerHTML = `<div class="app-shell"><div class="mobile-appbar">${state.page === 'outage-chat' ? '<button class="mobile-menu-button" data-page="home" aria-label="Back to outage history">←</button>' : `<button class="mobile-menu-button" data-action="mobile-nav" aria-label="Open navigation" aria-expanded="${state.mobileNav}" aria-controls="app-sidebar">${icon('ph-list')}</button>`}<strong>${state.page === 'home' ? (state.view === 'weather' ? 'Storm visibility' : 'Outage history') : state.page === 'detail' || state.page === 'outage-chat' ? 'Outage history' : productName}</strong></div>${state.mobileNav ? '<button class="mobile-nav-scrim" data-action="mobile-nav" aria-label="Close navigation"></button>' : ''}${sidebar()}${state.page === 'home' ? outages() : state.page === 'new-chat' ? newChat() : state.page === 'detail' ? detail() : state.page === 'outage-chat' ? outageChat() : placeholder(state.page)}</div>${state.panel ? panel() : ''}${state.toast ? `<div class="toast" role="status">${escapeHtml(state.toast)}</div>` : ''}`;
   const scroller = document.querySelector('.main-scroll');
   if (state.view === 'kanban' && scroller) scroller.scrollLeft = scrollLeft;
 }
@@ -351,7 +345,6 @@ document.addEventListener('click', (event) => {
   if (target.dataset.pageStep) { state.pageIndex = Math.max(0, state.pageIndex + Number(target.dataset.pageStep)); render(); return; }
   if (target.dataset.page) { state.page = target.dataset.page; state.sidebar = true; state.mobileNav = false; state.panel = false; render(); return; }
   if (target.dataset.incident) { selectOutage(target.dataset.incident); state.page = 'detail'; state.mobileNav = false; state.panel = false; render(); return; }
-  if (target.dataset.contextId) { selectOutage(target.dataset.contextId); render(); return; }
   if (target.dataset.shareChat !== undefined) {
     const draft = state.outageChats[state.selected]?.[Number(target.dataset.shareChat)];
     if (draft && !draft.shared) {
@@ -374,8 +367,6 @@ document.addEventListener('click', (event) => {
     case 'panel': state.panel = true; render(); break;
     case 'panel-close': state.panel = false; render(); break;
     case 'next': selectOutage(incidents[(incidents.findIndex((i) => i.id === state.selected) + 1) % incidents.length].id); render(); break;
-    case 'context-prev': selectOutage(incidents[(incidents.findIndex((i) => i.id === state.selected) - 1 + incidents.length) % incidents.length].id); render(); break;
-    case 'context-next': selectOutage(incidents[(incidents.findIndex((i) => i.id === state.selected) + 1) % incidents.length].id); render(); break;
     case 'voice': toast('Voice input is not connected in this prototype.'); break;
     case 'demo-record': toast('This is an illustrative row; the supplied charts do not include incident details.'); break;
     case 'sample': toast('Additional sample incidents are not included in this prototype.'); break;

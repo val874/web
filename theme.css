@@ -61,6 +61,8 @@ button:focus-visible, input:focus-visible {
   font-weight: 650;
   letter-spacing: -.025em;
 }
+.header-back { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); color: var(--stone-700); font-size: 16px; }
+.header-back:hover { background: var(--stone-100); }
 .impact-summary { margin: 0 0 0 auto; font-size: 12px; line-height: 18px; font-weight: 500; color: var(--stone-500); text-align: right; }
 .view-switch { opacity: 1; gap: 4px; padding: 4px; border-color: var(--stone-200); border-radius: 999px; background: var(--white); box-shadow: 0 1px 2px #1c19170a; }
 .view-switch button { border-radius: 999px; padding: 7px 13px; font-weight: 550; color: var(--stone-500); }
@@ -216,7 +218,6 @@ button:focus-visible, input:focus-visible {
 .outage-chat-main { padding-top: 0; }
 .outage-chat-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 22px; flex: 1; min-height: 0; padding: 6px 0 105px; }
 .outage-chat-thread { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-.outage-chat-thread .detail-nav { margin: 0 0 20px; }
 .outage-chat-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 4px 12px 0; }
 .outage-chat-empty { max-width: 600px; margin: 13vh auto 0; text-align: center; }
 .outage-chat-empty h2 { margin: 0 0 9px; font-size: 24px; letter-spacing: -.035em; }
@@ -228,17 +229,12 @@ button:focus-visible, input:focus-visible {
 .outage-chat-message button:hover:not(:disabled) { background: var(--stone-200); }
 .outage-chat-message button:disabled { opacity: .55; cursor: default; }
 .outage-context { position: sticky; top: 6px; align-self: start; min-width: 0; padding: 15px; border: 1px solid var(--stone-200); border-radius: 16px; background: var(--white); box-shadow: 0 2px 12px #1c191708; }
-.context-card-top { display: flex; justify-content: space-between; gap: 8px; color: var(--stone-500); font-size: 10px; font-weight: 600; letter-spacing: .025em; }
-.context-switch { display: flex; gap: 5px; margin-top: 13px; overflow: auto; }
-.context-switch button { overflow: hidden; flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--stone-50); color: var(--stone-500); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-.context-switch button.active { border-color: var(--stone-900); background: var(--stone-900); color: var(--white); }
-.context-card-main { padding: 17px 0 15px; }
+.context-card-main { padding: 2px 0 15px; }
 .context-card-main h2 { margin: 0 0 7px; font-size: 18px; line-height: 1.2; letter-spacing: -.03em; }
 .context-card-main > p { min-height: 34px; margin: 0; color: var(--stone-500); font-size: 11px; line-height: 1.5; }
 .context-metrics { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
-.context-metrics strong { font-size: 21px; letter-spacing: -.04em; }
-.context-metrics small { color: var(--stone-500); font-size: 10px; font-weight: 500; letter-spacing: 0; }
-.context-metrics > span { color: var(--stone-700); font-size: 11px; }
+.context-metrics > span { color: var(--stone-700); font-size: 12px; }
+.context-metrics .context-meters { color: var(--stone-900); font-weight: 600; }
 .context-card-bottom { display: flex; align-items: center; gap: 5px; padding-top: 11px; border-top: 1px solid var(--stone-200); }
 .context-card-bottom button { min-width: 29px; height: 29px; padding: 0 8px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); color: var(--stone-700); font-size: 11px; }
 .context-card-bottom button:last-child { flex: 1; }
@@ -387,6 +383,7 @@ button:focus-visible, input:focus-visible {
   .home-main { padding-top: 48px; }
   .page-header { min-height: 35px; margin: 0 -16px 10px; padding: 0 16px; }
   .page-header h1 { display: none; }
+  .page-header .header-back { display: none; }
   .impact-summary { margin: 0; text-align: left; }
   .date-bar { flex-direction: column; align-items: stretch; gap: 9px; margin-bottom: 12px; }
   .date-controls { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 8px; }
@@ -440,11 +437,10 @@ button:focus-visible, input:focus-visible {
   .detail-main .composer { bottom: 0; }
   .outage-chat-layout { display: flex; flex-direction: column; gap: 14px; padding: 5px 0 105px; overflow-y: auto; }
   .outage-context { position: static; order: -1; align-self: stretch; width: 100%; padding: 12px; }
-  .context-card-main { padding: 11px 0; }
+  .context-card-main { padding: 0 0 11px; }
   .context-card-main h2 { font-size: 16px; }
   .context-card-main > p { min-height: 0; }
   .context-metrics { flex-direction: row; justify-content: space-between; align-items: baseline; margin-top: 10px; }
-  .context-metrics strong { font-size: 18px; }
   .context-card-bottom { padding-top: 9px; }
   .outage-chat-thread { min-height: 220px; }
   .outage-chat-scroll { overflow: visible; }
