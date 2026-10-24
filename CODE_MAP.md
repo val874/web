@@ -1,0 +1,50 @@
+# Editing guide
+
+This is a buildless static prototype. Edit `dist/`; no framework or build installation is needed.
+
+## Find the right file first
+
+| Change | File |
+| --- | --- |
+| ETR source, usability condition, deadlines, history, remaining-time display states | `dist/etr-model.js` |
+| Shared snapshot logic, restoration/scope accounting, member groups | `dist/outage-model.js` |
+| Five November 9 scenarios: source narratives, events, topology, crews, communications | `dist/scenarios/` (one file per scenario) |
+| Other examples, role definitions, sample data | `dist/mock-data.js` |
+| Account appearance preferences, palette and mock weather | `dist/appearance.js`, `dist/weather-background.js`, `dist/theme/foundation.css`, `dist/theme/account-responsive.css`, `dist/theme/workspace.css` |
+| Daily outage grid, status groups and quiet states | `dist/queue-view.js` |
+| ETR labels, member-count formatting, cards, shared progress bar | `dist/outage-presentation.js` |
+| Deterministic electrical paths, operational labels, work report projection | `dist/map-content.js` |
+| Shared map entry, tree/member selection and return routing | `dist/map-interactions.js` |
+| Expandable map network schematic and utility device symbols | `dist/network-view.js` |
+| Map preview/full screen, labels, geometry, persistent selection, member service card, Leaflet lifecycle | `dist/map-workspace.js` |
+| Updates bubbles, source disclosures, original reports and correction forms | `dist/timeline-view.js` |
+| Compact member cards, conditional evidence, search/status filtering | `dist/member-view.js` |
+| Chronological event projection, communication grouping, milestones and attribution | `dist/timeline-model.js` |
+| Updates viewport and jump-to-latest button lifecycle | `dist/updates-scroll.js` |
+| Shared composer form, surface, action markup and sizing | `dist/composer-view.js` |
+| Shared message bubbles, action icons and source popovers | `dist/message-view.js`, `dist/theme/messages.css` |
+| HTML escaping | `dist/ui-utils.js` |
+| Initial onboarding profile form | `dist/profile-view.js` |
+| App state, navigation, chat/composer, voice, members/team pages, event routing | `dist/main.js` |
+
+The map and timeline factories receive explicit state/callback dependencies. They do not create a second app state or copy the canonical outage model. Map resources are disposed before each page render.
+
+## Styles
+
+`dist/theme.css` is the ordered entry point. Its imports preserve the existing cascade:
+
+1. `theme/foundation.css` — font, theme tokens, base components, navigation and early page styles.
+2. `theme/account-responsive.css` — account/onboarding and baseline responsive rules.
+3. `theme/workspace.css` — outage, chat, map and project refinements.
+4. `theme/layout-overrides.css` — shared composer, responsive layout, summary and context refinements.
+5. `theme/enrichment.css` — event evidence, member records and equipment map details.
+
+Search for the existing selector and edit it in place. Do not add a new late override when the existing rule can be adjusted. Do not reorder these imports casually; some earlier responsive rules are intentionally refined later. `dist/styles.css` remains the legacy base.
+
+## Verification
+
+Run `node scripts/check.mjs` from this folder. It checks all JS syntax, local module/CSS/font references, and the outage model invariants. For map/layout changes, also inspect desktop and mobile in a local browser.
+
+Browser-local storage keys and data formats should remain stable during structural refactors. Production uses the latest summary; localhost `?prototypeTesting=1` exposes lifecycle time testing.
+
+Before publishing changes, run `node scripts/revision.mjs <release-label>` to update all module/style cache revisions together, then run the checks. This avoids manually changing several import URLs.
