@@ -39,7 +39,7 @@ console.log('Passed: four shared onboarding screens, escaped editable draft, pra
 
 const previewFixture=(value=ONBOARDING_EXAMPLE)=>{
  const classes=new Set(),listeners=new Map(),input={value,addEventListener:(name,fn)=>listeners.set(name,fn),removeEventListener:name=>listeners.delete(name)},bubble={hidden:true};
- const scene={querySelector:selector=>selector==='textarea'?input:bubble,classList:{add:name=>classes.add(name),remove:name=>classes.delete(name)}};
+ const scene={querySelector:selector=>selector==='textarea'?input:selector==='.onboarding-sent-preview'?bubble:null,classList:{add:name=>classes.add(name),remove:name=>classes.delete(name)}};
  return {scene,input,bubble,classes,listeners};
 };
 const staticPreview=previewFixture();let scheduled=0;

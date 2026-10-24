@@ -1,8 +1,8 @@
-import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory } from './etr-model.js?v=onboarding-progress227';
-import { escapeHtml } from './ui-utils.js?v=onboarding-progress227';
-import { renderMessage } from './message-view.js?v=onboarding-progress227';
-import { renderComposer } from './composer-view.js?v=onboarding-progress227';
-import { outageCardContents } from './outage-presentation.js?v=onboarding-progress227';
+import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory } from './etr-model.js?v=onboarding-voice-button228';
+import { escapeHtml } from './ui-utils.js?v=onboarding-voice-button228';
+import { renderMessage } from './message-view.js?v=onboarding-voice-button228';
+import { renderComposer } from './composer-view.js?v=onboarding-voice-button228';
+import { outageCardContents } from './outage-presentation.js?v=onboarding-voice-button228';
 
 export const ONBOARDING_EXAMPLE='We found a broken insulator near Rogers Road. The replacement is on Truck 357.';
 export const ONBOARDING_HEADINGS=['Set up your access.','See what’s going on with outages.','Say or type outage updates','Share with the team or ask privately.'];
@@ -22,7 +22,7 @@ export function renderOnboarding({productName,step=0,fullName='',email='',role=n
  }else if(step===1){
   content=`<div class="onboarding-card-stack"><button type="button" class="incident-card outage-summary-card onboarding-focus-card" data-action="onboard-open" aria-label="Open Tree on line and continue">${previewCard(exampleOutage)}</button><div class="onboarding-stack-rest" aria-hidden="true" inert><div class="incident-card outage-summary-card">${previewCard({...exampleOutage,title:'Wire across driveway',meters:12,metersStillOut:12,workflow:'en_route',status:'Crew traveling'})}</div><div class="incident-card outage-summary-card">${previewCard({...exampleOutage,title:'Broken pole',meters:260,metersStillOut:260})}</div></div></div>`;
  }else if(step===2){
-  content=`<div class="onboarding-compose-scene" data-onboarding-preview><div class="onboarding-muted-events" aria-hidden="true"><span>Tree reported</span><span>Crew on site</span></div><div class="onboarding-sent-preview" hidden>${renderMessage({id:'onboarding-example-message',className:'onboarding-demo-bubble chat-turn-user',label:'Example outage update preview',bodyHtml:escapeHtml(ONBOARDING_EXAMPLE)})}</div><div class="onboarding-composer-focus">${renderComposer({id:'onboarding-composer',label:'Practice draft',draft,placeholder:'Type your update…',voiceIcon,actionsPrefix:'<span class="onboarding-demo-voice"><span class="voice-waveform" aria-hidden="true">'+Array.from({length:16},(_,index)=>'<i style="--n:'+index+'"></i>').join('')+'</span><small>Voice example</small></span>',voiceAction:voiceAvailable?'onboard-mic':'onboard-example',voiceLabel:voiceAvailable?'Use voice':'Play example',showSubmit:false})}<span id="onboarding-voice-status" class="sr-only" role="status" aria-live="polite"></span></div></div>`;
+  content=`<div class="onboarding-compose-scene" data-onboarding-preview><div class="onboarding-muted-events" aria-hidden="true"><span>Tree reported</span><span>Crew on site</span></div><div class="onboarding-sent-preview" hidden>${renderMessage({id:'onboarding-example-message',className:'onboarding-demo-bubble chat-turn-user',label:'Example outage update preview',bodyHtml:escapeHtml(ONBOARDING_EXAMPLE)})}</div><div class="onboarding-composer-focus">${renderComposer({id:'onboarding-composer',label:'Practice draft',draft,placeholder:'Type your update…',voiceIcon:voiceIcon+'<span class="voice-waveform onboarding-button-waveform" aria-hidden="true">'+Array.from({length:16},(_,index)=>'<i style="--n:'+index+'"></i>').join('')+'</span><small class="onboarding-wave-example" aria-hidden="true">Voice example</small>', voiceAction:voiceAvailable?'onboard-mic':'onboard-example',voiceLabel:voiceAvailable?'Use voice':'Play example',showSubmit:false})}<span id="onboarding-voice-status" class="sr-only" role="status" aria-live="polite"></span></div></div>`;
  }else{
   const isPrivate=destination==='private';
   content=`<div class="onboarding-destination-scene"><span class="onboarding-outage-anchor">Tree on line</span><div class="onboarding-destinations" role="group" aria-label="Message destination"><button type="button" data-action="onboard-team" aria-pressed="${!isPrivate}">Outage team</button><button type="button" data-action="onboard-private" aria-pressed="${isPrivate}">Private chat</button></div><section class="onboarding-message-preview ${isPrivate?'is-private':'is-team'}" aria-label="${isPrivate?'Private chat':'Outage team'} message preview"><header><strong>${isPrivate?'Private chat with Accio':'Outage team'}</strong><small>${isPrivate?'Not posted to the outage':'Shared outage conversation · preview only'}</small></header>${renderComposer({id:'onboarding-composer',label:'Practice draft',draft,voice:false,placeholder:'Edit your draft…',showSubmit:false})}</section></div>`;
@@ -67,23 +67,24 @@ export function createOnboardingVoice({environment,onDraft,onStatus}){
 // draft stores, communication status or microphone permissions.
 export function connectOnboardingPreview(scene,{environment=window}={}){
  if(!scene)return ()=>{};
- const input=scene.querySelector('textarea'),bubble=scene.querySelector('.onboarding-sent-preview');
+ const input=scene.querySelector('textarea'),bubble=scene.querySelector('.onboarding-sent-preview'),button=scene.querySelector('.voice-button');
  if(!input||!bubble||input.value!==ONBOARDING_EXAMPLE)return ()=>{};
+ const resetButton=()=>{scene.classList.remove('is-voice-press');scene.classList.remove('is-voice-example');button?.removeAttribute('aria-label');};
  let cancelled=false;const timers=[];
- const cancel=()=>{cancelled=true;timers.forEach(id=>environment.clearTimeout(id));scene.classList.remove('is-sending');scene.classList.remove('is-voice-example');input.removeEventListener('focus',cancel);};
+ const cancel=()=>{cancelled=true;timers.forEach(id=>environment.clearTimeout(id));scene.classList.remove('is-sending');resetButton();input.removeEventListener('focus',cancel);};
  const size=()=>{if(input.style){input.style.height='auto';input.style.height=`${Math.max(44,Math.min(input.scrollHeight||44,96))}px`;}};
- const reveal=()=>{if(cancelled)return;bubble.hidden=false;input.value='';size();scene.classList.remove('is-sending');scene.classList.remove('is-voice-example');scene.classList.add('has-preview-message');};
+ const reveal=()=>{if(cancelled)return;bubble.hidden=false;input.value='';size();scene.classList.remove('is-sending');resetButton();scene.classList.add('has-preview-message');};
  if(environment.matchMedia('(prefers-reduced-motion: reduce)').matches){reveal();return cancel;}
- input.value='';size();scene.classList.add('is-voice-example');
+ input.value='';size();scene.classList.add('is-voice-press');
  input.addEventListener('focus',cancel,{once:true});
  const words=ONBOARDING_EXAMPLE.split(' ');let count=0;
  const typeWord=()=>{
   if(cancelled)return;
   input.value=words.slice(0,++count).join(' ');size();
   if(count<words.length)timers.push(environment.setTimeout(typeWord,105));
-  else timers.push(environment.setTimeout(()=>{if(cancelled)return;scene.classList.remove('is-voice-example');scene.classList.add('is-sending');timers.push(environment.setTimeout(reveal,260));},450));
+  else timers.push(environment.setTimeout(()=>{if(cancelled)return;resetButton();scene.classList.add('is-sending');timers.push(environment.setTimeout(reveal,260));},450));
  };
- timers.push(environment.setTimeout(typeWord,300));
+ timers.push(environment.setTimeout(()=>{if(cancelled)return;scene.classList.remove('is-voice-press');scene.classList.add('is-voice-example');button?.setAttribute('aria-label','Voice example playing');timers.push(environment.setTimeout(typeWord,140));},360));
  return cancel;
 }
 

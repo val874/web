@@ -1,8 +1,8 @@
-import { renderMessage, updateMessageActions } from './message-view.js?v=onboarding-progress227';
-import { lifecycles, communicationsFor, equipmentFor, stamp, displayTime } from './outage-model.js?v=onboarding-progress227';
-import { serviceMessages } from './mock-data.js?v=onboarding-progress227';
-import { escapeHtml } from './ui-utils.js?v=onboarding-progress227';
-import { projectTimeline } from './timeline-model.js?v=onboarding-progress227';
+import { renderMessage, updateMessageActions } from './message-view.js?v=onboarding-voice-button228';
+import { lifecycles, communicationsFor, equipmentFor, stamp, displayTime } from './outage-model.js?v=onboarding-voice-button228';
+import { serviceMessages } from './mock-data.js?v=onboarding-voice-button228';
+import { escapeHtml } from './ui-utils.js?v=onboarding-voice-button228';
+import { projectTimeline } from './timeline-model.js?v=onboarding-voice-button228';
 
 export function createTimelineRenderer({state, selected, modelEvents, memberMessageState, briefFor, getClock}) {
  function assetText(text,assets){
