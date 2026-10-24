@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {renderOnboarding,createOnboardingVoice,completeOnboarding,ONBOARDING_EXAMPLE,ONBOARDING_HEADINGS} from '../dist/onboarding-view.js';
+const roles=['dispatch','field','support','leadership'].map(id=>({id,name:id}));
+for(const role of roles){
+ for(let step=0;step<4;step++){
+  const html=renderOnboarding({productName:'Accio',roles,role:role.id,step,draft:'My edited draft <safe>',destination:'private'});
+  assert.equal((html.match(/<h1\b/g)||[]).length,1);
+  assert.ok(html.includes(ONBOARDING_HEADINGS[step]));
+  assert.ok(!html.includes('You’re all set'));
+  if(step>1)assert.ok(html.includes('My edited draft &lt;safe&gt;'));
+  if(step===3){assert.ok(html.includes('Not posted to the outage'));assert.ok(html.includes('Open workspace'));assert.equal((html.match(/<textarea\b/g)||[]).length,1);}
+ }
+}
+const workspace={outageDrafts:{tree:[{body:'existing'}]},memberMessages:{tree:{sent:[{text:'accepted SMS'}]}},workspaceChats:{existing:{messages:[{body:'existing chat'}]}},outageChats:{tree:[{body:'private'}]}};
+for(const role of roles){
+ const state={...structuredClone(workspace),role:role.id,onboardingIndex:3,onboardingDraft:'Practice only',onboardingDestination:'private'};
+ const before=JSON.stringify(workspace);completeOnboarding(state);
+ for(const key of Object.keys(workspace))assert.equal(JSON.stringify(state[key]),JSON.stringify(workspace[key]));
+ assert.equal(JSON.stringify(workspace),before);assert.equal(state.page,'home');assert.equal(state.onboardingDraft,ONBOARDING_EXAMPLE);
+}
+function harness({recognition=true,reduced=false}={}){
+ const drafts=[],statuses=[],timers=new Map();let nextId=0,starts=0,mediaRequests=0,last;
+ class Recognition{constructor(){last=this;}start(){starts++;this.onstart?.();}abort(){this.aborted=true;}}
+ const environment={...(recognition?{SpeechRecognition:Recognition}:{}),navigator:{mediaDevices:{getUserMedia(){mediaRequests++;throw Error('Unexpected request');}}},matchMedia:()=>({matches:reduced}),setInterval:fn=>{timers.set(++nextId,fn);return nextId;},clearInterval:id=>timers.delete(id)};
+ const controller=createOnboardingVoice({environment,onDraft:x=>drafts.push(x),onStatus:x=>statuses.push(x)});
+ return {controller,drafts,statuses,timers,get starts(){return starts;},get mediaRequests(){return mediaRequests;},get last(){return last;}};
+}
+const denied=harness();assert.equal(denied.starts,0);denied.controller.listen();assert.equal(denied.starts,1);
+denied.last.onerror({error:'not-allowed'});assert.ok(denied.statuses.at(-1).includes('denied'));assert.deepEqual(denied.drafts,[]);assert.equal(denied.mediaRequests,0);
+const actual=harness();actual.controller.listen();actual.last.onresult({results:[[{transcript:'Actual crew words'}]]});assert.equal(actual.drafts.at(-1),'Actual crew words');
+const delayed=actual.last.onresult;actual.controller.stop();delayed({results:[[{transcript:'Late words'}]]});assert.equal(actual.drafts.at(-1),'Actual crew words');
+const absent=harness({recognition:false});absent.controller.listen();assert.ok(absent.statuses.at(-1).includes('type'));assert.equal(absent.starts,0);assert.equal(absent.mediaRequests,0);
+absent.controller.example();for(let i=0;i<50;i++)for(const tick of [...absent.timers.values()])tick();assert.equal(absent.drafts.at(-1),ONBOARDING_EXAMPLE);assert.equal(absent.timers.size,0);assert.equal(absent.mediaRequests,0);
+const reduced=harness({recognition:false,reduced:true});reduced.controller.example();assert.equal(reduced.drafts.at(-1),ONBOARDING_EXAMPLE);assert.equal(reduced.timers.size,0);
+const editing=harness({recognition:false});editing.controller.example();editing.controller.stop();assert.equal(editing.timers.size,0);
+console.log('Passed: four shared onboarding screens, escaped editable draft, practice isolation across all roles, actual transcription, permission denial, unavailable voice, cancellation and reduced motion.');

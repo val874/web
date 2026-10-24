@@ -1,5 +1,5 @@
 // Read-only projection: source events stay chronological and intact; the UI groups message milestones.
-import { minutes } from './outage-model.js?v=onboarding-profile223';
+import { minutes } from './outage-model.js?v=onboarding-four224';
 export const EVENT_CATEGORIES = {system:'System',field:'Crew report',analysis:'Accio analysis',correction:'Operational change',operational:'Operational change',communication:'Member communication'};
 export const concise = value => (String(value||'').match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g)||[]).slice(0,2).map(s=>s.trim()).join(' ');
 export function attribution(event,scenario){

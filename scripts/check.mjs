@@ -16,5 +16,6 @@ execFileSync(process.execPath,['--experimental-default-type=module','tests/etr-m
 execFileSync(process.execPath,['--experimental-default-type=module','tests/timeline.test.mjs'],{cwd:root,stdio:'inherit'});
 execFileSync(process.execPath,['--experimental-default-type=module','tests/members.test.mjs'],{cwd:root,stdio:'inherit'});
 execFileSync(process.execPath,['--experimental-default-type=module','tests/map-content.test.mjs'],{cwd:root,stdio:'inherit'});
+execFileSync(process.execPath,['--experimental-default-type=module','tests/onboarding.test.mjs'],{cwd:root,stdio:'inherit'});
 execFileSync('git',['diff','--check'],{cwd:root,stdio:'inherit'});
 console.log('Passed: JavaScript syntax and local module/style/asset references.');

@@ -1,17 +1,17 @@
-import { renderProfileStep } from './profile-view.js?v=onboarding-profile223';
-import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=onboarding-profile223';
-import { applyWeatherAppearance } from './weather-background.js?v=onboarding-profile223';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=onboarding-profile223';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=onboarding-profile223';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=onboarding-profile223';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=onboarding-profile223';
-import { projectTimeline } from './timeline-model.js?v=onboarding-profile223';
-import { connectUpdatesScroll } from './updates-scroll.js?v=onboarding-profile223';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=onboarding-profile223';
-import { createTimelineRenderer } from './timeline-view.js?v=onboarding-profile223';
-import { escapeHtml } from './ui-utils.js?v=onboarding-profile223';
-import { workflowFor, workflowLabel, statusFor, outageState, etrText, etrRevision, etrRevisionMarkup, compactEta, etrAccessible, journey, cardEtr, outageProgress, mobilePinnedProgress, outageCardContents, card, estimateMinutes } from './outage-presentation.js?v=onboarding-profile223';
-import { createMapWorkspace } from './map-workspace.js?v=onboarding-profile223';
+import { renderOnboarding, createOnboardingVoice, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=onboarding-four224';
+import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=onboarding-four224';
+import { applyWeatherAppearance } from './weather-background.js?v=onboarding-four224';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=onboarding-four224';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=onboarding-four224';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=onboarding-four224';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=onboarding-four224';
+import { projectTimeline } from './timeline-model.js?v=onboarding-four224';
+import { connectUpdatesScroll } from './updates-scroll.js?v=onboarding-four224';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=onboarding-four224';
+import { createTimelineRenderer } from './timeline-view.js?v=onboarding-four224';
+import { escapeHtml } from './ui-utils.js?v=onboarding-four224';
+import { workflowFor, workflowLabel, statusFor, outageState, etrText, etrRevision, etrRevisionMarkup, compactEta, etrAccessible, journey, cardEtr, outageProgress, mobilePinnedProgress, outageCardContents, card, estimateMinutes } from './outage-presentation.js?v=onboarding-four224';
+import { createMapWorkspace } from './map-workspace.js?v=onboarding-four224';
 import {
   incidents as incidentTemplates,
   responsePeople,
@@ -30,9 +30,9 @@ import {
   workflowColumns,
   messages,
   incidentBriefs,
-} from './mock-data.js?v=onboarding-profile223';
+} from './mock-data.js?v=onboarding-four224';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=onboarding-profile223';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=onboarding-four224';
 function readEnrichmentStore() { try { return JSON.parse(localStorage.getItem('outage-enrichment-v3') || '{}'); } catch { return {}; } }
 const enrichmentStore = readEnrichmentStore();
 const prototypeTesting = ['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('prototypeTesting');
@@ -182,7 +182,7 @@ function readProjects() {
   try { const value = JSON.parse(window.localStorage.getItem('outage-intelligence-projects') || '[]'); return Array.isArray(value) ? value.filter((item) => item && typeof item.id === 'string' && typeof item.name === 'string') : []; }
   catch { return []; }
 }
-const state = { fullName:typeof savedAccount.name==='string'?savedAccount.name:'', profileEmail:savedAccount.email||'', profileCompleted:savedAccount.profileCompleted===true, onboardingStep:savedAccount.profileCompleted===true?'role':'profile', appearance: normalizeAppearance(savedAccount.appearance), page: savedAccount.signedIn === true ? (savedAccount.role ? 'home' : 'onboarding') : 'signin', rangeStart: currentDate, day: currentDate, view: 'cards', viewOverride: false, calendarOpen: false, calendarMode: 'day', calendarMonth: currentDate.slice(0, 7), calendarStart: null, outageNavOpen: true, stormStep: 0, mapPanel: window.innerWidth > 700, mapLayers: { outages: true, trucks: true, feeders: true, weather: true }, pageIndex: 0, query: '', statusFilter: 'all', sort: 'impact', selected: 'tree', focusedFaultCandidate: 'A', lastOutageView: 'detail', sidebar: false, navPeek: false, mobileNav: false, panel: false, chatContextExpanded: false, workspaceArtifact: null, workspaceContextVisible: true, chatContextTab: 'timeline', tab: 'internal', teamAction: null, personProfile: null, introStep: 0, introSelected: false, introChoice: null, introSubmitted: false, introApproved: false, introFeedback: '', introBriefed: false, introMic: 'idle', introReportChatId: null, signedIn: savedAccount.signedIn === true, email: savedAccount.email || '', role: savedAccount.role || null, outageDrafts: savedChats.outageDrafts || {}, outageChats: savedChats.outageChats || {}, chatContexts: savedChats.chatContexts || {}, chatDrafts: savedChats.chatDrafts || [], workspaceChats: savedWorkspaceChats, activeWorkspaceChatId: savedChats.activeWorkspaceChatId || null, chatMeta: savedChats.meta || {}, summaryUpdates: savedChats.summaryUpdates || {}, memberMessages: savedMemberMessages, projects: readProjects(), activeProjectId: null, createProjectOpen: false, feedback: readFeedbackStore(), chatMenu: null, expanded: new Set(), toast: '' };
+const state = { fullName:typeof savedAccount.name==='string'?savedAccount.name:'', profileEmail:savedAccount.email||'', profileCompleted:savedAccount.profileCompleted===true, onboardingIndex:0, onboardingDraft:ONBOARDING_EXAMPLE, onboardingDraftKind:'example', onboardingDestination:'team', appearance: normalizeAppearance(savedAccount.appearance), page: savedAccount.signedIn === true ? (savedAccount.role ? 'home' : 'onboarding') : 'onboarding', rangeStart: currentDate, day: currentDate, view: 'cards', viewOverride: false, calendarOpen: false, calendarMode: 'day', calendarMonth: currentDate.slice(0, 7), calendarStart: null, outageNavOpen: true, stormStep: 0, mapPanel: window.innerWidth > 700, mapLayers: { outages: true, trucks: true, feeders: true, weather: true }, pageIndex: 0, query: '', statusFilter: 'all', sort: 'impact', selected: 'tree', focusedFaultCandidate: 'A', lastOutageView: 'detail', sidebar: false, navPeek: false, mobileNav: false, panel: false, chatContextExpanded: false, workspaceArtifact: null, workspaceContextVisible: true, chatContextTab: 'timeline', tab: 'internal', teamAction: null, personProfile: null, signedIn: savedAccount.signedIn === true, email: savedAccount.email || '', role: savedAccount.role || null, outageDrafts: savedChats.outageDrafts || {}, outageChats: savedChats.outageChats || {}, chatContexts: savedChats.chatContexts || {}, chatDrafts: savedChats.chatDrafts || [], workspaceChats: savedWorkspaceChats, activeWorkspaceChatId: savedChats.activeWorkspaceChatId || null, chatMeta: savedChats.meta || {}, summaryUpdates: savedChats.summaryUpdates || {}, memberMessages: savedMemberMessages, projects: readProjects(), activeProjectId: null, createProjectOpen: false, feedback: readFeedbackStore(), chatMenu: null, expanded: new Set(), toast: '' };
 for (const record of Object.values(state.memberMessages)) {
  if (record.schemaVersion !== MODEL_VERSION) {
   for (const message of record.sent || []) { message.status = 'Copied'; message.published = false; message.legacy = true; }
@@ -194,11 +194,22 @@ state.focusedFaultCandidate = incidents.find(x=>x.id===state.selected)?.primaryC
 const dismissedMemberUpdates = new Set();
 for(const item of incidents)if(state.chatContexts[item.id])state.chatContexts[item.id].title=item.title;
 const savedNavigation = readNavigation();
-if(['profile','role'].includes(savedNavigation.onboardingStep))state.onboardingStep=savedNavigation.onboardingStep;
+const practice = savedNavigation.onboardingPractice;
+if(practice && typeof practice==='object') {
+ state.onboardingIndex=Number.isInteger(practice.step)?Math.max(0,Math.min(3,practice.step)):0;
+ state.onboardingDraft=typeof practice.draft==='string'?practice.draft:ONBOARDING_EXAMPLE;
+ state.onboardingDraftKind=['speech','typed'].includes(practice.kind)?practice.kind:'example';
+ state.onboardingDestination=practice.destination==='private'?'private':'team';
+ if(typeof practice.fullName==='string')state.fullName=practice.fullName;
+ if(typeof practice.email==='string')state.profileEmail=practice.email;
+ if(rolesForOnboarding(practice.role))state.role=practice.role;
+}
+function rolesForOnboarding(role){return ['dispatch','field','support','leadership'].includes(role);}
+
 if (state.signedIn) {
   const workspacePages = ['home', 'detail', 'outage-map', 'member', 'crew', 'outage-chat', 'new-chat', 'workspace-chat', 'projects', 'project', 'connectors', 'account', 'help'];
   if (state.role && workspacePages.includes(savedNavigation.page)) state.page = savedNavigation.page;
-  else if (savedNavigation.page === 'onboarding' || (state.role && ['intro', 'setup'].includes(savedNavigation.page))) state.page = savedNavigation.page;
+  else if (['onboarding','intro','setup'].includes(savedNavigation.page)) state.page = 'onboarding';
   if (validDate(savedNavigation.day)) state.day = savedNavigation.day;
   if (validDate(savedNavigation.rangeStart) && savedNavigation.rangeStart <= state.day) state.rangeStart = savedNavigation.rangeStart;
   if (['cards', 'list', 'weather'].includes(savedNavigation.view)) state.view = savedNavigation.view;
@@ -219,7 +230,7 @@ if (state.signedIn) {
 }
 function saveNavigation() {
   try {
-    window.sessionStorage.setItem('outage-intelligence-navigation', JSON.stringify({ page: state.page, onboardingStep:state.onboardingStep, day: state.day, rangeStart: state.rangeStart, view: state.view, viewOverride: state.viewOverride, outageNavOpen: state.outageNavOpen, selected: state.selected, lastOutageView: state.lastOutageView, chatContextExpanded: state.chatContextExpanded, chatContextTab: state.chatContextTab, chatContextWidth: state.chatContextWidth, composerDrafts: state.composerDrafts, query: state.query, statusFilter: state.statusFilter, sort: state.sort, pageIndex: state.pageIndex, activeProjectId: state.activeProjectId }));
+    window.sessionStorage.setItem('outage-intelligence-navigation', JSON.stringify({ page: state.page, onboardingPractice:{step:state.onboardingIndex,draft:state.onboardingDraft,kind:state.onboardingDraftKind,destination:state.onboardingDestination,fullName:state.fullName,email:state.profileEmail,role:state.role}, day: state.day, rangeStart: state.rangeStart, view: state.view, viewOverride: state.viewOverride, outageNavOpen: state.outageNavOpen, selected: state.selected, lastOutageView: state.lastOutageView, chatContextExpanded: state.chatContextExpanded, chatContextTab: state.chatContextTab, chatContextWidth: state.chatContextWidth, composerDrafts: state.composerDrafts, query: state.query, statusFilter: state.statusFilter, sort: state.sort, pageIndex: state.pageIndex, activeProjectId: state.activeProjectId }));
   } catch { /* Navigation still works if session storage is unavailable. */ }
 }
 function saveProjects() {
@@ -272,15 +283,6 @@ const roles = [
   { id: 'support', name: 'Customer support', summary: 'Answer member questions using approved outage information.', capabilities: ['Draft member updates', 'View approved notifications', 'View outage history'] },
   { id: 'leadership', name: 'Operations leadership', summary: 'Review the system picture and prepare operational reports.', capabilities: ['Create reports', 'View outage history', 'View approved notifications'] },
 ];
-function roleIcon(id) {
-  const paths = {
-    dispatch: '<rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 10h18M8 16h3m2 0h3"/>',
-    field: '<path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
-    support: '<path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2Zm16 0h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2ZM17 19c0 2-2 3-5 3"/>',
-    leadership: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-  };
-  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[id] || paths.leadership}</svg>`;
-}
 const selected = () => dayIncidents().find((item) => item.id === state.selected) || incidents.find((item) => item.id === state.selected) || incidents[0];
 function selectOutage(id) {
   if (!dayIncidents().some((item) => item.id === id) && !incidents.some((item) => item.id === id)) return;
@@ -675,81 +677,13 @@ function panel() {
   return `<div class="panel-scrim" data-action="panel-close"></div><aside class="conversation-panel" aria-label="${escapeHtml(item.title)} conversation"><header><span>${escapeHtml(item.title)} · Conversation</span><button data-action="panel-close">Close ×</button></header><div class="panel-scroll"><div class="pinned"><small>Current understanding</small><h2>${item.title}</h2><strong>${statusFor(item)}</strong><div><strong>${item.meters} members</strong><span class="pinned-etr ${item.etrType}">${etrText(item)}${etrRevisionMarkup(item)}</span></div>${item.id === 'tree' ? '<small>Previous predicted ETR 9:55 · part need reported at 9:10</small><p>Delivery, repair completion, switching and service restoration not confirmed.</p>' : ''}</div>${messagesMarkup()}</div>${renderComposer({id:'panel-composer',placeholder:`Post to ${item.title} internal conversation…`,label:'Post to internal conversation',voice:false})}</aside>`;
 }
 
-function roleCards() {
-  return `<div class="role-grid">${roles.map((role) => `<button type="button" class="role-card ${state.role === role.id ? 'selected' : ''}" data-role="${role.id}" aria-pressed="${state.role === role.id}"><span class="role-illustration">${roleIcon(role.id)}</span><span class="role-card-top"><strong>${role.name}</strong><span class="role-check" aria-hidden="true">${state.role === role.id ? '✓' : ''}</span></span></button>`).join('')}</div>`;
-}
-function signInPage() {
-  return `<div class="auth-shell signin-shell"><header class="auth-topbar"><strong>${productName}</strong><span>Workspace preview</span></header><main class="auth-center"><form class="auth-card" id="signin-form" autocomplete="off"><h1>Sign in</h1><p>Enter your email to continue.</p><div class="auth-fields"><label for="signin-email">Email<input id="signin-email" name="email" type="text" inputmode="email" enterkeyhint="go" autocomplete="off" placeholder="you@company.com" required /></label></div><button type="submit" class="auth-primary">Continue <span aria-hidden="true">→</span></button></form></main></div>`;
-}
 function onboardingPage() {
-  if(state.onboardingStep==='profile')return renderProfileStep({productName,fullName:state.fullName,email:state.profileEmail||state.email});
-  const activeRole = roles.find((role) => role.id === state.role);
-  return `<div class="auth-shell onboarding-shell"><header class="auth-topbar"><strong>${productName}</strong><button type="button" data-action="demo-signout">Sign out</button></header><main class="onboarding-content"><button type="button" class="onboarding-back" data-action="onboarding-profile">← Back to profile</button><div class="onboarding-heading"><h1>Choose your role</h1></div>${roleCards()}<div class="onboarding-actions"><span>${activeRole ? `${activeRole.name} selected` : 'Select a role to continue'}</span><button type="button" class="auth-primary" data-action="review-setup" ${activeRole ? '' : 'disabled'}>Continue <span aria-hidden="true">→</span></button></div></main></div>`;
+ return renderOnboarding({productName,step:state.onboardingIndex,fullName:state.fullName,email:state.profileEmail||state.email,role:state.role,roles,draft:state.onboardingDraft,kind:state.onboardingDraftKind,destination:state.onboardingDestination,voiceAvailable:!!(window.SpeechRecognition||window.webkitSpeechRecognition),voiceIcon:icon('mic')});
 }
-function practiceScenario() {
-  const scenarios = {
-    office: {
-      alert: 'Member update requested', heading: 'Tree on line', context: '850 members affected', source: '850 members are affected. Predicted ETR is 10:40. The crew is waiting for a replacement insulator.',
-      openTitle: 'Review an outage update', title: 'Choose the member update',
-      choices: ['A crew is on site. The predicted restoration time is 10:40; the repair is waiting for a replacement part.', 'Power has been restored to every member.', 'The crew has not arrived and no estimate is available.'],
-      send: 'Request approval ↑',
-    },
-    field: {
-      alert: 'Crew assignment', heading: 'Tree on line', context: 'Near Rogers Road · Pole 1840-31-0008', source: 'The crew found a broken insulator. The replacement is on Truck 357; repair has not started.',
-      openTitle: 'Open your crew assignment', title: 'Report what you found',
-      choices: ['Broken insulator found. Replacement is on Truck 357; repair has not started.', 'The replacement is installed and restoration checks are complete.', 'The fault is still unknown and no crew has arrived.'],
-      send: 'Post field report ↑',
-    },
-  };
-  return scenarios[state.role === 'field' ? 'field' : 'office'];
-}
-function fieldPracticeIcon(index) {
-  const paths = [
-    '<path d="M4 16.5 9.5 11m1.5-1.5 3-3m-1-3.5a5 5 0 0 0 7 7l-6 6-4-4-6 6 2 2 6-6"/>',
-    '<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',
-    '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.7 2.7 0 0 1 5.2 1c0 1.7-2.7 2-2.7 3.4M12 17h.01"/>',
-  ];
-  return `<span class="field-choice-icon field-choice-icon-${index}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[index]}</svg></span>`;
-}
-function practiceSummary(isField) {
-  const variants = isField
-    ? [
-        ['Repair starting', 'Broken insulator found. The replacement is on Truck 357; repair has not started.'],
-        ['Checks complete', 'The replacement is installed and restoration checks are complete.'],
-        ['Cause unknown', 'The fault is still unknown and no crew has arrived.'],
-      ]
-    : [
-        ['Crew on site', '850 members affected. Predicted restoration time is 10:40; repair is waiting for a replacement part.'],
-        ['Restored', 'Power has been restored to every member.'],
-        ['Crew not on site', 'The crew has not arrived and no estimate is available.'],
-      ];
-  const selected = state.introChoice === null
-    ? isField
-      ? ['Tree on line', 'Crew assigned near Rogers Road. A broken insulator has been found.']
-      : ['Tree on line', '850 members affected. Crew on site, waiting for a replacement insulator. Predicted ETR 10:40.']
-    : variants[state.introChoice];
-  const status = state.introApproved ? 'Approved' : state.introSubmitted ? isField ? 'Sent to dispatch' : 'Waiting for approval' : state.introChoice === null ? 'Current summary' : state.introChoice === 0 ? 'Proposed summary' : 'Needs review';
-  return `<section class="practice-summary" aria-label="Outage summary" aria-live="polite"><span class="practice-status ${state.introChoice > 0 ? 'needs-changes' : ''}">${status}</span><h2>${escapeHtml(selected[0])}</h2><p>${escapeHtml(selected[1])}</p></section>`;
-}
-function introPage() {
-  const step = Math.max(0, Math.min(2, state.introStep));
-  const scripts = {
-    dispatch: { prompt: 'Draft an SMS update for members affected by this outage.', output: 'Crews are repairing a tree-related outage affecting 850 members. The predicted restoration time is 10:40. We will share another update when the estimate changes.', heading: 'Send a member update', action: 'Send SMS preview' },
-    field: { prompt: 'Report what you found at the outage.', output: 'Broken insulator found near Rogers Road. Replacement is on Truck 357; repair has not started.', heading: 'Share field findings', action: 'Post findings to dispatch' },
-    support: { prompt: 'Log a note about the member calls.', output: 'Members report intermittent power near Rogers Road. I shared the approved ETR and flagged a callback request.', heading: 'Save an internal note', action: 'Save note' },
-    leadership: { prompt: 'Create a report across these outages.', output: 'Create a report across outages showing member impact, restoration status, and reliability measures.', heading: 'Create a report', action: 'Create report in chat' },
-  };
-  const scenario = scripts[state.role] || scripts.dispatch;
-  const content = step === 0
-    ? `<div class="practice-stage"><h1>Find the outage that needs you</h1><p>Three outages are open. Select the one marked for action.</p><div class="practice-outage-list"><div class="practice-outage-row"><span><strong>Wire across driveway</strong><small>12 members · crew traveling</small></span></div><button type="button" class="practice-outage-row actionable" data-action="intro-open" aria-label="Open Tree on line outage"><i class="practice-alert-dot" aria-hidden="true"></i><span><strong>Tree on line</strong><small>850 members · part needed · predicted ETR 10:40</small></span><b aria-hidden="true">→</b></button><div class="practice-outage-row"><span><strong>Broken pole</strong><small>260 members · repair underway</small></span></div></div></div>`
-    : step === 1
-      ? `<div class="practice-stage"><h1>${state.role === 'field' ? 'Listen, then respond' : 'Talk to the outage workspace'}</h1><div class="practice-summary"><span class="practice-status">Tree on line · 850 members</span><h2>${state.role === 'field' ? 'Crew briefing' : 'Outage context'}</h2><p>${state.role === 'field' ? 'A crew is assigned near Rogers Road. The replacement insulator is on Truck 357. Tell dispatch what you found.' : 'The crew is on site and waiting for a replacement insulator. Predicted ETR is 10:40.'}</p></div>${state.role === 'field' ? `<button type="button" class="practice-listen" data-action="intro-listen">${state.introBriefed ? '↻ Replay briefing' : '▶ Listen to briefing'}</button>` : ''}<div class="practice-voice-box ${state.introMic === 'listening' ? 'is-listening' : ''}"><span class="practice-composer-label">${state.introMic === 'listening' ? 'Listening' : 'Try saying'}</span><p>“${escapeHtml(scenario.prompt)}”</p>${state.introMic === 'listening' ? `<div class="practice-listening-row"><span class="practice-waveform" aria-label="Microphone is on">${Array.from({ length: 18 }, () => '<i></i>').join('')}</span><button type="button" class="practice-mic" data-action="intro-stop">Stop and review ↑</button></div>` : `<button type="button" class="practice-mic" data-action="intro-mic" ${state.role === 'field' && !state.introBriefed ? 'disabled' : ''} aria-label="Allow microphone and simulate voice request">${icon('mic')}<span>${state.introMic === 'requesting' ? 'Requesting microphone…' : 'Talk to workspace'}</span></button>`}<small>Microphone permission is requested when you tap Talk. This practice shows a sample transcript; audio is not saved.</small>${state.introMic === 'denied' ? '<button type="button" class="practice-fallback" data-action="intro-voice-fallback">Use sample transcript instead</button>' : ''}</div></div>`
-      : `<div class="practice-stage"><h1>${escapeHtml(scenario.heading)}</h1><div class="practice-review"><small>VOICE REQUEST</small><strong>${escapeHtml(scenario.prompt)}</strong><span>Sample transcript · no audio saved</span></div><div class="composer-box practice-approval-composer"><span class="practice-composer-label">${state.role === 'dispatch' ? 'SMS preview' : state.role === 'field' ? 'Field report' : state.role === 'support' ? 'Internal note' : 'Report request'}</span><p>${escapeHtml(scenario.output)}</p><div class="practice-composer-actions"><button type="button" class="send-button" data-action="intro-finish">${escapeHtml(scenario.action)} ↑</button>${state.role === 'dispatch' ? '<button type="button" class="practice-copy" data-action="intro-copy">Copy SMS</button>' : ''}</div></div>${state.introFeedback ? `<p class="practice-feedback" role="status">${escapeHtml(state.introFeedback)}</p>` : ''}</div>`;
-  return `<div class="auth-shell intro-shell"><header class="auth-topbar"><strong>${productName}</strong><button type="button" data-action="demo-signout">Sign out</button></header><main class="intro-main"><div class="intro-card practice-card"><div class="intro-dots" aria-label="Step ${step + 1} of 3">${[0, 1, 2].map((index) => `<i class="${index === step ? 'active' : ''}"></i>`).join('')}</div>${content}<div class="intro-footer"><button type="button" class="intro-back" data-action="intro-back">← Back</button><span>Step ${step + 1} of 3</span></div></div></main></div>`;
-}
-function setupPage() {
-  const activeRole = roles.find((role) => role.id === state.role);
-  return `<div class="auth-shell"><header class="auth-topbar"><strong>${productName}</strong><button type="button" data-action="demo-signout">Sign out</button></header><main class="auth-center"><div class="auth-card setup-card"><div class="setup-mark" aria-hidden="true">✓</div><h1>You’re all set</h1><p>Your ${activeRole?.name || 'selected'} workspace is ready.</p><div class="setup-details"><span>Workspace access <strong>Ready</strong></span><span>Role <strong>${activeRole?.name || 'Not selected'}</strong></span></div><button type="button" class="auth-primary" data-action="enter-workspace">Open workspace <span aria-hidden="true">→</span></button></div></main></div>`;
+function moveOnboarding(step,{history=true}={}) {
+ state.page='onboarding';state.onboardingIndex=Math.max(0,Math.min(3,step));
+ if(history)window.history.pushState({accioOnboarding:state.onboardingIndex},'');
+ render();document.querySelector('.onboarding-flow h1')?.focus();
 }
 function accountPage() {
   const activeRole = roles.find((role) => role.id === state.role);
@@ -791,11 +725,10 @@ const exampleFieldUpdate = 'Crew reached the pole near Rogers Road. The replacem
 const exampleReportRequest = "How did today's storm impact our SAIDI and SAIFI? Create a report I can download.";
 const isReliabilityReportPrompt = (body) => /(storm|saidi|saifi)/i.test(body) && /(impact|numbers|report|download|file)/i.test(body);
 let voiceSession = null;
-let introStream = null;
-function stopIntroMicrophone() {
-  introStream?.getTracks().forEach((track) => track.stop());
-  introStream = null;
-}
+const onboardingVoice=createOnboardingVoice({environment:window,
+ onDraft(value,kind){state.onboardingDraft=value;state.onboardingDraftKind=kind||'example';const label=document.querySelector('.onboarding-example-label');if(label)label.textContent=(kind==='speech'?'Your draft':'Example draft')+' · Tree on line';const input=document.querySelector('#onboarding-composer-input');if(input)input.value=value;saveNavigation();sizeComposers();},
+ onStatus(value){const status=document.querySelector('#onboarding-voice-status');if(status)status.textContent=value;const button=document.querySelector('[data-action="onboard-mic"]');if(button){button.setAttribute('aria-pressed',String(value==='Listening…'));button.querySelector('span').textContent=value==='Listening…'?'Stop listening':'Use voice';}}
+});
 function stopVoiceCapture() {
   if (!voiceSession) return;
   const session = voiceSession;
@@ -976,14 +909,16 @@ function render() {
   const savedUpdateScroll=state.page==='detail'&&oldUpdates?.dataset.updatesOutage===state.selected&&oldScroller?{top:oldScroller.scrollTop,bottom:oldScroller.scrollHeight-oldScroller.clientHeight-oldScroller.scrollTop<80}:null;
   disconnectUpdatesScroll();
   stopVoiceCapture();
+  onboardingVoice.stop();
   if (['detail', 'outage-map', 'member', 'crew'].includes(state.page)) state.lastOutageView = state.page;
   saveNavigation();
   stopWeatherPlayback();
   window.speechSynthesis?.cancel();
   mapWorkspace.dispose();
   if (state.page === 'signin' || state.page === 'onboarding' || state.page === 'intro' || state.page === 'setup') {
-    document.querySelector('#app').innerHTML = state.page === 'signin' ? signInPage() : state.page === 'onboarding' ? onboardingPage() : state.page === 'intro' ? introPage() : setupPage();
+    document.querySelector('#app').innerHTML = onboardingPage();
     applyWeatherAppearance(document.querySelector('#app'), state.appearance);
+    sizeComposers();
     return;
   }
   const scrollLeft = document.querySelector('.main-scroll')?.scrollLeft || 0;
@@ -1221,7 +1156,6 @@ document.addEventListener('click', async (event) => {
     state.pageIndex = 0; render(); return;
   }
   if (target.dataset.pageStep) { state.pageIndex = Math.max(0, state.pageIndex + Number(target.dataset.pageStep)); render(); return; }
-  if (target.dataset.introChoice !== undefined && state.page === 'intro' && [1, 2].includes(state.introStep) && !state.introSubmitted) { state.introChoice = Number(target.dataset.introChoice); state.introApproved = false; state.introFeedback = ''; render(); return; }
   if (target.dataset.openProject) { if (state.projects.some((project) => project.id === target.dataset.openProject)) { state.activeProjectId = target.dataset.openProject; state.page = 'project'; state.mobileNav = false; render(); } return; }
   if (target.dataset.addChart) { const project = activeProject(); if (project && projectChartCatalog.some((chart) => chart.id === target.dataset.addChart) && !(project.charts || []).includes(target.dataset.addChart)) { (project.charts ||= []).push(target.dataset.addChart); saveProjects(); render(); } return; }
   if (target.dataset.removeChart) { const project = activeProject(); if (project) { project.charts = (project.charts || []).filter((id) => id !== target.dataset.removeChart); saveProjects(); render(); } return; }
@@ -1242,7 +1176,6 @@ document.addEventListener('click', async (event) => {
   if (target.dataset.page) { if (target.dataset.page === 'home' && target.closest('#app-sidebar.collapsed') && window.innerWidth > 700) { state.navPeek = true; render(); return; } state.page = target.dataset.page; if(state.page==='outage-map')openOutageMap(state); if (!['project', 'workspace-chat'].includes(state.page)) state.activeProjectId = null; if (state.page === 'outage-chat') state.chatContextExpanded = window.innerWidth <= 700; state.mobileNav = false; state.panel = false; render(); return; }
   if (target.dataset.workspaceChat) { const id = target.dataset.workspaceChat; if (!state.workspaceChats[id]) return; state.activeWorkspaceChatId = id; state.activeProjectId = state.workspaceChats[id].projectId || null; state.page = 'workspace-chat'; state.mobileNav = false; state.panel = false; if (state.chatMeta[`workspace-${id}`]) state.chatMeta[`workspace-${id}`].unread = false; saveChats(); render(); return; }
   if (target.dataset.chatIncident) { const context = state.chatContexts[target.dataset.chatIncident]; if (context?.date) { state.day = context.date; state.rangeStart = context.date; } selectOutage(target.dataset.chatIncident); state.page = 'outage-chat'; state.lastOutageView = 'detail'; state.chatContextExpanded = window.innerWidth <= 700; state.chatContextTab = 'timeline'; state.mobileNav = false; state.panel = false; const meta = state.chatMeta[`outage-${target.dataset.chatIncident}`]; if (meta) meta.unread = false; saveChats(); render(); return; }
-  if (target.dataset.role) { if (state.signedIn && state.page === 'onboarding' && roles.some((role) => role.id === target.dataset.role)) { state.role = target.dataset.role; render(); } return; }
   if (target.dataset.incident) { const key = target.closest('.chat-row')?.dataset.chatKey; if (key && state.chatMeta[key]) { state.chatMeta[key].unread = false; saveChats(); } const previousPage = state.page; selectOutage(target.dataset.incident); state.page = ['detail', 'outage-map', 'member', 'crew', 'outage-chat'].includes(previousPage) ? previousPage : 'detail'; if (selected().caseType === 'service' && state.page === 'outage-map') state.page = 'detail'; state.mobileNav = false; state.panel = false; render(); return; }
   if (target.dataset.shareChat !== undefined) {
     const draft = state.outageChats[state.selected]?.[Number(target.dataset.shareChat)];
@@ -1314,55 +1247,13 @@ document.addEventListener('click', async (event) => {
       if (input) { input.dataset.kind = target.dataset.action === 'project-upload-chart' ? 'chart' : 'file'; input.accept = input.dataset.kind === 'chart' ? '.svg,.png,.jpg,.jpeg,.webp,.csv,image/*,text/csv' : '.pdf,.txt,.md,.csv,.svg,.png,.jpg,.jpeg,.webp,application/pdf,text/plain,text/markdown,text/csv,image/*'; input.click(); }
       break;
     }
-    case 'demo-signout': stopIntroMicrophone(); state.signedIn = false; state.email = '';state.fullName='';state.profileEmail='';state.profileCompleted=false;state.onboardingStep='profile'; state.role = null; state.page = 'signin'; state.mobileNav = false; state.panel = false; saveDemoAccount(); render(); break;
-    case 'onboarding-profile': state.onboardingStep='profile';state.profileEmail=state.email;render();break;
-    case 'change-role': state.onboardingStep=state.profileCompleted?'role':'profile';state.page = 'onboarding'; state.mobileNav = false; render(); break;
-    case 'review-setup': if (state.signedIn && roles.some((role) => role.id === state.role)) { state.introStep = 0; state.introSelected = false; state.introChoice = null; state.introSubmitted = false; state.introApproved = false; state.introFeedback = ''; state.introBriefed = false; state.introMic = 'idle'; state.page = 'intro'; render(); } break;
-    case 'intro-open': if (state.page === 'intro' && state.introStep === 0) { state.introSelected = true; state.introStep = 1; render(); } break;
-    case 'intro-back': if (state.page === 'intro') { stopIntroMicrophone(); state.introMic = 'idle'; if (state.introStep === 0) {state.page = 'onboarding';state.onboardingStep='role';} else state.introStep -= 1; state.introFeedback = ''; render(); } break;
-    case 'intro-listen': if (state.page === 'intro' && state.introStep === 1 && state.role === 'field') {
-      state.introBriefed = true; render();
-      if (window.speechSynthesis && window.SpeechSynthesisUtterance) window.speechSynthesis.speak(new SpeechSynthesisUtterance('Tree on line near Rogers Road. Eight hundred fifty members affected. The crew found a broken insulator. Replacement is on Truck 357. Report your findings to dispatch.'));
-      break;
-    }
-    case 'intro-mic': if (state.page === 'intro' && state.introStep === 1) {
-      if (state.role === 'field' && !state.introBriefed) break;
-      state.introMic = 'requesting'; render();
-      try {
-        if (!navigator.mediaDevices?.getUserMedia) throw new Error('Microphone unavailable');
-        introStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        state.introMic = 'listening'; render();
-      } catch { state.introMic = 'denied'; state.introFeedback = 'Microphone unavailable. You can continue with the sample transcript.'; render(); }
-      break;
-    }
-    case 'intro-stop': if (state.page === 'intro' && state.introStep === 1 && state.introMic === 'listening') { stopIntroMicrophone(); state.introMic = 'complete'; state.introStep = 2; render(); } break;
-    case 'intro-voice-fallback': if (state.page === 'intro' && state.introStep === 1) { state.introStep = 2; render(); } break;
-    case 'intro-finish': if (state.page === 'intro' && state.introStep === 2) {
-      const time = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-      if (state.role === 'dispatch') {
-        const message = editableMemberMessageState(incidents.find((item) => item.id === 'tree'));
-        (message.sent ||= []).push({ time, text: 'Crews are repairing a tree-related outage affecting 850 members. The predicted restoration time is 10:40. We will share another update when the estimate changes.', preview: true });
-        message.pending = false; saveMemberMessages();
-      } else if (state.role === 'field' || state.role === 'support') {
-        (state.outageDrafts.tree ||= []).push({ time, source: state.role === 'field' ? 'Field operations · Practice report' : 'Customer support · Practice note', body: state.role === 'field' ? 'Broken insulator found near Rogers Road. Replacement is on Truck 357; repair has not started.' : 'Members report intermittent power near Rogers Road. I shared the approved ETR and flagged a callback request.' });
-        saveChats();
-      } else if (state.role === 'leadership') {
-        const id = `practice-report-${Date.now()}`;
-        state.workspaceChats[id] = { title: 'Outage impact and reliability report', date: state.day, createdAt: Date.now(), messages: [{ role: 'user', time, body: 'Create a report across outages showing member impact, restoration status, and reliability measures.' }, { role: 'assistant', time, body: '', report: 'reliability' }] };
-        state.introReportChatId = id; state.activeWorkspaceChatId = id; saveChats();
-      }
-      state.page = 'setup'; render(); break;
-    }
-    case 'intro-copy': if (state.page === 'intro' && state.introStep === 2 && state.role === 'dispatch') {
-      const body = document.querySelector('.practice-approval-composer p')?.textContent || '';
-      try { await navigator.clipboard.writeText(body); state.page = 'setup'; render(); }
-      catch { state.introFeedback = 'Copy was unavailable in this browser. You can use the SMS preview button.'; render(); }
-      break;
-    }
-    case 'intro-next': if (state.page === 'intro') { if (state.introStep === 0 && state.introSelected) state.introStep = 1; else if (state.introStep === 1 && state.introChoice !== null) state.introStep = 2; else if (state.introStep === 2 && (state.role === 'dispatch' ? state.introApproved : state.introSubmitted)) state.page = 'setup'; render(); } break;
-    case 'intro-submit': if (state.page === 'intro' && state.introStep === 2 && state.introChoice === 0) { state.introSubmitted = true; render(); } break;
-    case 'intro-approve': if (state.page === 'intro' && state.introStep === 2 && state.role === 'dispatch' && state.introSubmitted && state.introChoice === 0) { state.introApproved = true; render(); } break;
-    case 'enter-workspace': if (state.signedIn && roles.some((role) => role.id === state.role)) { state.page = state.introReportChatId ? 'workspace-chat' : 'home'; state.sidebar = false; saveDemoAccount(); render(); } break;
+    case 'demo-signout': onboardingVoice.stop(); state.signedIn=false;state.email='';state.fullName='';state.profileEmail='';state.profileCompleted=false;state.role=null;state.onboardingIndex=0;state.onboardingDraft=ONBOARDING_EXAMPLE;state.onboardingDraftKind='example';state.onboardingDestination='team';state.page='onboarding';state.mobileNav=false;state.panel=false;saveDemoAccount();window.history.replaceState({accioOnboarding:0},'');render();break;
+    case 'change-role': state.onboardingIndex=0;state.page='onboarding';state.mobileNav=false;window.history.pushState({accioOnboarding:0},'');render();break;
+    case 'onboard-open': if(state.page==='onboarding'&&state.onboardingIndex===1)moveOnboarding(2);break;
+    case 'onboard-back': if(state.page==='onboarding'&&state.onboardingIndex>0)window.history.back();break;
+    case 'onboard-team': case 'onboard-private': if(state.page==='onboarding'&&state.onboardingIndex===3){state.onboardingDestination=target.dataset.action==='onboard-private'?'private':'team';render();document.querySelector(`[data-action="${target.dataset.action}"]`)?.focus();}break;
+    case 'onboard-example': if(state.page==='onboarding'&&state.onboardingIndex===2)onboardingVoice.example();break;
+    case 'onboard-mic': if(state.page==='onboarding'&&state.onboardingIndex===2)onboardingVoice.listen(state.onboardingDraft);break;
     case 'panel': state.panel = true; render(); break;
     case 'panel-close': state.panel = false; render(); break;
     case 'voice': startVoiceComposer(); break;
@@ -1437,19 +1328,18 @@ document.addEventListener('submit', async (event) => {
     saveFeedback(); render();
     return;
   }
-  if(event.target.id==='profile-form'){
+  if(event.target.id==='onboarding-access'){
     event.preventDefault();
-    const form=event.target,fullName=form.elements.fullName.value.trim(),email=form.elements.email.value.trim();
+    const form=event.target,fullName=form.elements.fullName.value.trim(),email=form.elements.email.value.trim(),role=form.elements.role.value;
     if(!fullName){form.elements.fullName.setCustomValidity('Enter your full name.');form.elements.fullName.reportValidity();return;}
-    if(!email||!form.reportValidity())return;
-    state.fullName=fullName;state.email=email;state.profileEmail=email;state.profileCompleted=true;state.onboardingStep='role';
-    saveDemoAccount();render();return;
+    if(!email||!form.reportValidity()||!rolesForOnboarding(role))return;
+    state.fullName=fullName;state.email=email;state.profileEmail=email;state.role=role;state.profileCompleted=true;state.signedIn=true;
+    saveDemoAccount();moveOnboarding(1);return;
   }
-  if (event.target.id === 'signin-form') {
-    event.preventDefault();
-    const email = event.target.elements.email.value.trim();
-    if (!email) return;
-    state.signedIn = true; state.email = email;state.profileEmail=email;state.onboardingStep='profile';state.profileCompleted=false; state.role = null; state.page = 'onboarding'; saveDemoAccount(); render();
+  if(event.target.id==='onboarding-composer'){
+    event.preventDefault();state.onboardingDraft=event.target.elements.message.value;onboardingVoice.stop();
+    if(state.onboardingIndex===2)moveOnboarding(3);
+    else if(state.onboardingIndex===3){completeOnboarding(state);saveDemoAccount();window.history.replaceState({},'');render();}
     return;
   }
   if (event.target.id !== 'composer' && event.target.id !== 'panel-composer') return;
@@ -1462,6 +1352,7 @@ document.addEventListener('submit', async (event) => {
   postComposerMessage(event.target.elements.message.value.trim(), { panel: event.target.id === 'panel-composer', voice: event.target.classList.contains('voice-composer'), contextUpdate: state.page === 'outage-map' });
 });
 document.addEventListener('change', (event) => {
+  if(event.target.closest('#onboarding-access')){if(event.target.name==='role')state.role=event.target.value;saveNavigation();return;}
   if (event.target.matches('[data-appearance]')) {
     const key = event.target.dataset.appearance;
     if (!['theme', 'weather', 'motion'].includes(key)) return;
@@ -1521,7 +1412,8 @@ document.addEventListener('keydown', (event) => {
   }
 });
 document.addEventListener('input', (event) => {
-  if(event.target.closest('#profile-form')){event.target.setCustomValidity('');if(event.target.name==='fullName')state.fullName=event.target.value;if(event.target.name==='email')state.profileEmail=event.target.value;return;}
+  if(event.target.closest('#onboarding-access')){event.target.setCustomValidity?.('');if(event.target.name==='fullName')state.fullName=event.target.value;if(event.target.name==='email')state.profileEmail=event.target.value;if(event.target.name==='role')state.role=event.target.value;saveNavigation();return;}
+  if(event.target.id==='onboarding-composer-input'){onboardingVoice.stop();const status=document.querySelector('#onboarding-voice-status');if(status)status.textContent='Draft edited · ready to continue';state.onboardingDraft=event.target.value;state.onboardingDraftKind='typed';const label=document.querySelector('.onboarding-example-label');if(label)label.textContent='Your draft · Tree on line';saveNavigation();sizeComposers();return;}
   if(event.target.matches('[data-enriched-member-search]')) {const cursor=event.target.selectionStart;state.memberQuery=event.target.value;state.memberPage=0;render();const next=document.querySelector('[data-enriched-member-search]');next?.focus();return;}
   if (event.target.id === 'voice-transcript') {
     if (voiceSession?.demoTimer) { clearInterval(voiceSession.demoTimer); voiceSession.demoTimer = null; voiceSession.form.classList.remove('is-demo'); voiceStatus('Edited transcript · ready to send.', 'ready'); }
@@ -1639,6 +1531,12 @@ window.addEventListener('focus', syncAccountRole);
 document.addEventListener('keydown', (event) => { if (event.target.matches('[data-etr-info]') && ['Enter', ' '].includes(event.key)) { event.preventDefault(); event.stopPropagation(); event.target.click(); } });
 
 // Stop ambient work in background tabs; preserve the user's explicit pause choice.
+window.addEventListener('pagehide',()=>onboardingVoice.stop());
 document.addEventListener('visibilitychange', () => {
+  if(document.hidden)onboardingVoice.stop();
   document.querySelectorAll('[data-weather]').forEach(surface => surface.setAttribute('data-weather-playback', document.hidden || !state.appearance.motion ? 'paused' : 'running'));
 });
+
+// Browser Back moves within practice without publishing or creating workspace records.
+window.addEventListener('popstate',event=>{if(state.page==='onboarding'&&Number.isInteger(event.state?.accioOnboarding))moveOnboarding(event.state.accioOnboarding,{history:false});});
+if(state.page==='onboarding')window.history.replaceState({accioOnboarding:state.onboardingIndex},'');

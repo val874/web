@@ -1,0 +1,78 @@
+/* Four compact screens, sharing workspace card and composer surfaces. */
+.onboarding-flow { min-height:100dvh; }
+.onboarding-flow .auth-topbar { flex:none; }
+.onboarding-main { display:grid; place-items:center; flex:1; padding:28px 20px; }
+.onboarding-frame { width:min(500px,100%); min-width:0; }
+.onboarding-frame h1 { margin:0 0 30px; font-size:34px; line-height:1.12; letter-spacing:-.045em; max-width:470px; }
+.onboarding-frame h1:focus { outline:none; }
+.onboarding-access { padding:24px; border:1px solid var(--stone-200); border-radius:22px; background:var(--white); box-shadow:0 12px 35px #1c191709; }
+.onboarding-access .auth-fields { margin:0; gap:16px; }
+.onboarding-access select { box-sizing:border-box; width:100%; height:44px; padding:0 12px; border:1px solid var(--stone-200); border-radius:11px; background:var(--white); color:var(--stone-900); font:inherit; }
+.onboarding-access small { font-size:11px; font-weight:400; color:var(--stone-500); }
+.onboarding-access .auth-primary { width:100%; margin-top:24px; min-height:44px; }
+.onboarding-footer { display:flex; align-items:center; justify-content:space-between; min-height:44px; margin-top:22px; gap:12px; color:var(--stone-500); }
+.onboarding-footer > :first-child { width:64px; text-align:left; }
+.onboarding-footer .intro-back { padding:0; min-height:44px; font-weight:400; }
+.onboarding-step { width:64px; text-align:right; font-size:11px; }
+.onboarding-progress { display:flex; list-style:none; gap:6px; padding:0; margin:0; }
+.onboarding-progress li { width:6px; height:6px; background:var(--stone-300); border-radius:99px; }
+.onboarding-progress [aria-current] { width:18px; background:var(--stone-900); }
+.onboarding-card-stack { position:relative; height:400px; overflow:hidden; }
+.onboarding-card-stack .incident-card { box-sizing:border-box; width:100%; height:auto; min-height:0; margin:0; padding:24px; background:var(--white); border-radius:22px; }
+.onboarding-card-stack .incident-card h2 { margin:20px 0 8px; font-size:28px; line-height:1.15; }
+.onboarding-card-stack .outage-card-summary { min-height:0; margin:0; font-size:13px; }
+.onboarding-card-stack .outage-card-progress { margin-top:24px; }
+.onboarding-card-stack .incident-card .journey { display:block; }
+.onboarding-focus-card { position:relative; z-index:1; cursor:pointer; text-align:left; }
+.onboarding-update-cue { display:flex; align-items:center; gap:7px; margin-top:18px; font-size:11px; color:var(--stone-500); }
+.onboarding-update-cue i { width:5px; height:5px; background:var(--stone-700); border-radius:50%; }
+.onboarding-update-cue > span { margin-left:auto; }
+.onboarding-stack-rest { position:relative; margin:12px 12px 0; opacity:.35; display:grid; gap:12px; pointer-events:none; mask-image:linear-gradient(black,transparent 75%); }
+.onboarding-stack-rest .incident-card { padding:12px 20px; }
+.onboarding-stack-rest .outage-card-progress,.onboarding-stack-rest .outage-card-summary { display:none; }
+.onboarding-stack-rest .incident-card h2 { margin:8px 0 0; font-size:18px; }
+.onboarding-compose-scene { position:relative; padding-top:4px; }
+.onboarding-muted-events { display:grid; gap:12px; padding:0 18px 26px; color:var(--stone-500); opacity:.5; font-size:13px; }
+.onboarding-muted-events span { padding:14px 16px; width:75%; border:1px solid var(--stone-200); background:var(--stone-100); border-radius:16px 16px 16px 4px; }
+.onboarding-muted-events span:last-child { margin-left:18px; }
+.onboarding-example-label,.onboarding-outage-anchor { display:block; margin:0 0 10px 4px; color:var(--stone-500); font-size:12px; }
+.onboarding-flow .composer { position:static; inset:auto; width:100%; max-width:none; transform:none; padding:0; margin:0; --composer-input-max:160; }
+.onboarding-flow .composer::before { display:none; }
+.onboarding-flow .composer:not(.voice-composer) .composer-box { display:flex; flex-direction:column; align-items:stretch; justify-content:space-between; box-sizing:border-box; height:auto; min-height:180px; max-height:none; padding:18px; gap:18px; border-radius:22px; }
+.onboarding-flow .composer:not(.voice-composer) [data-composer-input] { flex:none; box-sizing:border-box; width:100%; min-height:74px; max-height:160px; white-space:pre-wrap; overflow-wrap:anywhere; overflow-x:hidden; font-size:16px; line-height:1.5; }
+.onboarding-flow .composer:not(.voice-composer) .composer-actions { display:flex; width:100%; justify-content:flex-end; gap:10px; }
+.onboarding-flow .voice-button { min-height:44px; padding:8px 10px; }
+.onboarding-flow .voice-button span { display:inline; font-size:12px; }
+.onboarding-flow .send-button { min-height:44px; height:auto; font-size:12px; padding:10px 18px; }
+#onboarding-voice-status { display:block; min-height:18px; margin:10px 4px 0; color:var(--stone-500); font-size:11px; }
+.onboarding-destinations { display:flex; gap:4px; padding:4px; border:1px solid var(--stone-200); border-radius:99px; width:fit-content; margin:18px 0; background:var(--white); }
+.onboarding-destinations button { min-height:44px; padding:0 18px; border:0; background:transparent; color:var(--stone-500); border-radius:99px; font-size:13px; }
+.onboarding-destinations [aria-pressed=true] { background:var(--stone-100); color:var(--stone-900); font-weight:650; }
+.onboarding-message-preview { padding:18px; border:1px solid var(--stone-200); border-radius:20px 20px 20px 5px; background:var(--stone-100); }
+.onboarding-message-preview.is-private { border-radius:22px; background:var(--white); box-shadow:0 12px 35px #1c191709; }
+.onboarding-message-preview > header { display:grid; gap:5px; margin:0 2px 16px; }
+.onboarding-message-preview strong { font-size:13px; }
+.onboarding-message-preview small { color:var(--stone-500); font-size:11px; }
+.onboarding-message-preview .composer-box { box-shadow:none; }
+.onboarding-flow :is(input,select,textarea,button):focus-visible { outline:2px solid var(--stone-700); outline-offset:3px; }
+@media(max-width:700px){
+ .onboarding-main { padding:24px 20px max(12px,env(safe-area-inset-bottom)); align-items:center; }
+ .onboarding-frame h1 { font-size:30px; margin-bottom:24px; }
+ .onboarding-access { padding:20px; }
+ .onboarding-access .auth-fields { gap:14px; }
+ .onboarding-access .auth-fields input { height:44px; font-size:16px; }
+ .onboarding-access select { font-size:16px; }
+ .onboarding-footer { margin-top:14px; }
+ .onboarding-card-stack { height:370px; }
+ .onboarding-card-stack .incident-card { padding:20px; }
+ .onboarding-card-stack .incident-card h2 { font-size:27px; }
+ .onboarding-card-stack .outage-card-etr { flex-wrap:wrap; row-gap:8px; }
+ .onboarding-card-stack .card-etr-info { margin-left:auto; }
+ .onboarding-flow .composer:not(.voice-composer) .composer-box { padding:16px; min-height:196px; }
+ .onboarding-message-preview { padding:14px; }
+ .onboarding-destinations { width:100%; box-sizing:border-box; }
+ .onboarding-destinations button { flex:1; padding-inline:10px; }
+ .onboarding-flow .auth-topbar span { font-size:10px; }
+}
+@media(max-height:650px){.onboarding-main { align-items:start; padding-top:18px; }.onboarding-frame h1{margin-bottom:18px;font-size:27px;}.onboarding-access{padding:18px;}.onboarding-access .auth-fields{gap:10px;}.onboarding-footer{margin-top:8px;}.onboarding-card-stack{height:340px;}}
+@media(prefers-reduced-motion:reduce){.onboarding-flow *, .onboarding-flow *::before,.onboarding-flow *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}

@@ -1,0 +1,61 @@
+import { escapeHtml } from './ui-utils.js?v=onboarding-four224';
+import { renderComposer } from './composer-view.js?v=onboarding-four224';
+import { outageCardContents } from './outage-presentation.js?v=onboarding-four224';
+
+export const ONBOARDING_EXAMPLE='We found a broken insulator near Rogers Road. The replacement is on Truck 357.';
+export const ONBOARDING_HEADINGS=['Set up your access.','Know where outages stand.','Say it or type it.','Share with the team or ask privately.'];
+// Deliberately separate from accepted outage records and the workspace clock.
+const exampleOutage={id:'onboarding-example',title:'Tree on line',workflow:'repairing',meters:850,metersStillOut:850,status:'Repair underway near Rogers Road',etr:'10:40',etrType:'confirmed',etrUpdatedAt:'10:00',asOf:'10:05',outageStartedAt:'08:50'};
+function previewCard(item){
+ // One interactive card, without the workspace's nested ETR tooltip control.
+ return outageCardContents(item,'h2').replace(/ tabindex="0" role="button"/g,'').replace(/ data-etr-[\w-]+="[^"]*"/g,'').replace(/ aria-expanded="false"/g,'');
+}
+export function renderOnboarding({productName,step=0,fullName='',email='',role=null,roles=[],draft=ONBOARDING_EXAMPLE,kind='example',destination='team',voiceAvailable=false,voiceIcon=''}) {
+ const heading=ONBOARDING_HEADINGS[step];
+ const footer=`<footer class="onboarding-footer">${step?'<button type="button" class="intro-back" data-action="onboard-back">← Back</button>':'<span></span>'}<ol class="onboarding-progress" aria-label="Onboarding progress">${ONBOARDING_HEADINGS.map((title,index)=>`<li ${index===step?'aria-current="step"':''}><span class="sr-only">${index+1}. ${escapeHtml(title)}</span></li>`).join('')}</ol><span class="onboarding-step">${step+1} / 4</span></footer>`;
+ let content;
+ if(step===0){
+  content=`<form id="onboarding-access" class="onboarding-access"><div class="auth-fields"><label for="access-name">Name<input id="access-name" name="fullName" autocomplete="name" maxlength="80" value="${escapeHtml(fullName)}" placeholder="Your name" required></label><label for="access-email">Work email<input id="access-email" name="email" type="email" inputmode="email" autocomplete="email" value="${escapeHtml(email)}" placeholder="you@company.com" required></label><label for="access-role">Role<select id="access-role" name="role" required aria-describedby="role-preview-note"><option value="" ${role?'':'selected'} disabled>Choose your role</option>${roles.map(item=>`<option value="${item.id}" ${role===item.id?'selected':''}>${escapeHtml(item.name)}</option>`).join('')}</select></label><small id="role-preview-note">Workspace preview · permissions not enforced</small></div><button type="submit" class="auth-primary">Continue <span aria-hidden="true">→</span></button></form>`;
+ }else if(step===1){
+  content=`<div class="onboarding-card-stack"><button type="button" class="incident-card outage-summary-card onboarding-focus-card" data-action="onboard-open" aria-label="Open Tree on line and continue">${previewCard(exampleOutage)}<span class="onboarding-update-cue"><i aria-hidden="true"></i>New crew update<span aria-hidden="true">↗</span></span></button><div class="onboarding-stack-rest" aria-hidden="true" inert><div class="incident-card outage-summary-card">${previewCard({...exampleOutage,title:'Wire across driveway',meters:12,metersStillOut:12,workflow:'en_route',status:'Crew traveling'})}</div><div class="incident-card outage-summary-card">${previewCard({...exampleOutage,title:'Broken pole',meters:260,metersStillOut:260})}</div></div></div>`;
+ }else if(step===2){
+  content=`<div class="onboarding-compose-scene"><div class="onboarding-muted-events" aria-hidden="true"><span>Tree reported</span><span>Crew on site</span></div><div class="onboarding-composer-focus"><span class="onboarding-example-label">${kind==='example'?'Example draft':'Your draft'} · Tree on line</span>${renderComposer({id:'onboarding-composer',label:'Practice draft',draft,placeholder:'Type your update…',voiceIcon,voiceAction:voiceAvailable?'onboard-mic':'onboard-example',voiceLabel:voiceAvailable?'Use voice':'Play example',submitLabel:'Continue'})}<small id="onboarding-voice-status" role="status" aria-live="polite">${voiceAvailable?'Type or use your microphone':'Example only · no microphone access'}</small></div></div>`;
+ }else{
+  const isPrivate=destination==='private';
+  content=`<div class="onboarding-destination-scene"><span class="onboarding-outage-anchor">Tree on line</span><div class="onboarding-destinations" role="group" aria-label="Message destination"><button type="button" data-action="onboard-team" aria-pressed="${!isPrivate}">Outage team</button><button type="button" data-action="onboard-private" aria-pressed="${isPrivate}">Private chat</button></div><section class="onboarding-message-preview ${isPrivate?'is-private':'is-team'}" aria-label="${isPrivate?'Private chat':'Outage team'} message preview"><header><strong>${isPrivate?'Private chat with Accio':'Outage team'}</strong><small>${isPrivate?'Not posted to the outage':'Shared outage conversation · preview only'}</small></header>${renderComposer({id:'onboarding-composer',label:'Practice draft',draft,voice:false,placeholder:'Edit your draft…',submitLabel:'Open workspace'})}</section></div>`;
+ }
+ return `<div class="auth-shell onboarding-flow"><header class="auth-topbar"><strong>${escapeHtml(productName)}</strong><span>Workspace preview</span></header><main class="onboarding-main"><div class="onboarding-frame onboarding-screen-${step}"><h1 tabindex="-1">${heading}</h1>${content}${footer}</div></main></div>`;
+}
+
+// Practice completion changes navigation/profile state only, never workspace data.
+export function completeOnboarding(state){
+ state.onboardingIndex=0;state.onboardingDraft=ONBOARDING_EXAMPLE;state.onboardingDraftKind='example';
+ state.onboardingDestination='team';state.page='home';state.sidebar=false;
+}
+
+// Speech is used only if actual browser transcription is available. Examples never
+// request permission and never masquerade as recognized words.
+export function createOnboardingVoice({environment,onDraft,onStatus}){
+ let recognition=null,timer=null,generation=0;
+ function stop(){generation++;if(timer)environment.clearInterval(timer);timer=null;if(recognition){const current=recognition;recognition=null;current.onresult=null;current.onerror=null;current.onend=null;try{current.abort();}catch{/* Already stopped. */}}}
+ function example(){
+  stop();onStatus('Example only · no microphone access');
+  if(environment.matchMedia('(prefers-reduced-motion: reduce)').matches){onDraft(ONBOARDING_EXAMPLE);return;}
+  const words=ONBOARDING_EXAMPLE.split(' ');let count=0;
+  onDraft('');timer=environment.setInterval(()=>{onDraft(words.slice(0,++count).join(' '));if(count===words.length){environment.clearInterval(timer);timer=null;onStatus('Example draft · edit to try it');}},95);
+ }
+ function listen(){
+  if(recognition){stop();onStatus('Stopped · edit your draft');return;}
+  stop();const Recognition=environment.SpeechRecognition||environment.webkitSpeechRecognition;
+  if(!Recognition){onStatus('Voice unavailable · type your update');return;}
+  const token=generation,session=new Recognition();recognition=session;
+  session.lang='en-US';session.continuous=true;session.interimResults=true;
+  session.onresult=event=>{if(token!==generation)return;const text=Array.from(event.results).map(result=>result[0]?.transcript||'').join(' ').trim();if(text)onDraft(text,'speech');};
+  session.onerror=event=>{if(token!==generation)return;stop();onStatus(event.error==='not-allowed'||event.error==='service-not-allowed'?'Microphone access denied · type your update':'Voice unavailable · type your update');};
+  session.onend=()=>{if(token!==generation)return;recognition=null;onStatus('Ready to edit · or use voice again');};
+  onStatus('Requesting microphone access…');
+  session.onstart=()=>{if(token===generation)onStatus('Listening…');};
+  try{session.start();}catch{stop();onStatus('Microphone unavailable · type your update');}
+ }
+ return {stop,example,listen};
+}

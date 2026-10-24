@@ -24,7 +24,7 @@ This is a buildless static prototype. Edit `dist/`; no framework or build instal
 | Shared composer form, surface, action markup and sizing | `dist/composer-view.js` |
 | Shared message bubbles, action icons and source popovers | `dist/message-view.js`, `dist/theme/messages.css` |
 | HTML escaping | `dist/ui-utils.js` |
-| Initial onboarding profile form | `dist/profile-view.js` |
+| Shared four-screen onboarding, isolated example draft and real speech/example handling | `dist/onboarding-view.js`, `dist/theme/onboarding.css` |
 | App state, navigation, chat/composer, voice, members/team pages, event routing | `dist/main.js` |
 
 The map and timeline factories receive explicit state/callback dependencies. They do not create a second app state or copy the canonical outage model. Map resources are disposed before each page render.
