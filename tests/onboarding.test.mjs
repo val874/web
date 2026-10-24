@@ -7,6 +7,8 @@ for(const role of roles){
   assert.equal((html.match(/<h1\b/g)||[]).length,1);
   assert.ok(html.includes(ONBOARDING_HEADINGS[step]));
   assert.ok(!html.includes('You’re all set'));
+  assert.ok(html.includes('class="auth-primary onboarding-next"'));
+  if(step<3)assert.ok(html.includes('>Next '));
   if(step>1)assert.ok(html.includes('My edited draft &lt;safe&gt;'));
   if(step===3){assert.ok(html.includes('Not posted to the outage'));assert.ok(html.includes('Open workspace'));assert.equal((html.match(/<textarea\b/g)||[]).length,1);}
  }
