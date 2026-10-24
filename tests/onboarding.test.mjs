@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {renderOnboarding,createOnboardingVoice,connectOnboardingPreview,completeOnboarding,ONBOARDING_EXAMPLE,ONBOARDING_HEADINGS} from '../dist/onboarding-view.js';
+import {renderOnboarding,createOnboardingVoice,connectOnboardingPreview,onboardingTimelineFrame,completeOnboarding,ONBOARDING_EXAMPLE,ONBOARDING_HEADINGS} from '../dist/onboarding-view.js';
 const roles=['dispatch','field','support','leadership'].map(id=>({id,name:id}));
 for(const role of roles){
  for(let step=0;step<4;step++){
@@ -49,3 +49,18 @@ const userDraft=previewFixture('My own unsent words');
 connectOnboardingPreview(userDraft.scene,{environment:{matchMedia:()=>({matches:false}),setTimeout:()=>{scheduled++;},clearTimeout:()=>{}}});
 assert.equal(scheduled,0);assert.equal(userDraft.input.value,'My own unsent words');assert.equal(userDraft.bubble.hidden,true);
 console.log('Passed: reduced-motion preview is immediate; personal drafts never animate or clear.');
+
+const firstFrame=onboardingTimelineFrame(0),lastFrame=onboardingTimelineFrame(1);
+assert.equal(firstFrame.estimate.label,'50m remaining');assert.equal(lastFrame.estimate.label,'35m remaining');
+assert.equal(firstFrame.estimate.estimatedRestorationAt,lastFrame.estimate.estimatedRestorationAt);
+assert.equal(firstFrame.estimate.source,'crew-reported');assert.equal(lastFrame.estimate.source,'crew-reported');
+assert.ok(Math.abs(firstFrame.timeline.percent-60/110*100)<.001);
+assert.ok(Math.abs(lastFrame.timeline.percent-75/110*100)<.001);
+console.log('Passed: animated ETR advances the example clock, preserving original start, crew source and deadline.');
+
+const wordPreview=previewFixture(),sendTimers=new Map(),revealed=[];let timerId=0;
+connectOnboardingPreview(wordPreview.scene,{environment:{matchMedia:()=>({matches:false}),setTimeout:fn=>{sendTimers.set(++timerId,fn);return timerId;},clearTimeout:id=>sendTimers.delete(id)}});
+while(sendTimers.size){const [id,fn]=sendTimers.entries().next().value;sendTimers.delete(id);fn();revealed.push(wordPreview.input.value);}
+assert.ok(revealed.includes('We'));assert.ok(revealed.includes('We found'));assert.ok(revealed.includes(ONBOARDING_EXAMPLE));
+assert.equal(wordPreview.bubble.hidden,false);assert.equal(wordPreview.input.value,'');
+console.log('Passed: voice example reveals words in order before moving into the outgoing preview.');

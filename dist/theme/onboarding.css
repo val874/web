@@ -47,13 +47,24 @@
 .onboarding-compose-scene.is-sending .onboarding-composer-focus { opacity:0; transform:translateY(-18px); }
 .onboarding-sent-preview { margin-bottom:16px; }
 .onboarding-sent-preview[hidden] { display:none; }
-.onboarding-demo-bubble { width:100%; max-width:none; margin:0; animation:onboarding-message-arrive .32s ease-out; }
+.onboarding-demo-bubble { width:88%; max-width:88%; margin:0 0 0 auto; animation:onboarding-message-arrive .32s ease-out; }
 .onboarding-demo-bubble .message-bubble { padding:14px 16px; }
 .onboarding-demo-bubble .message-actions { display:none; }
 .has-preview-message .onboarding-muted-events { gap:6px; padding-bottom:14px; font-size:11px; }
 .has-preview-message .onboarding-muted-events span { padding:6px 12px; }
 .onboarding-flow .has-preview-message .composer:not(.voice-composer) .composer-box { min-height:140px; gap:10px; }
 .onboarding-flow .has-preview-message .composer:not(.voice-composer) [data-composer-input] { min-height:40px; }
+.onboarding-focus-card { --entry-opacity:1; animation:onboarding-card-arrive 500ms ease-out both; }
+.onboarding-card-stack .onboarding-stack-rest .incident-card { --entry-opacity:.5; animation:onboarding-card-arrive 500ms 220ms ease-out both; }
+.onboarding-card-stack .onboarding-stack-rest .incident-card + .incident-card { --entry-opacity:.25; animation-delay:440ms; }
+.onboarding-flow .onboarding-composer-focus .composer:not(.voice-composer) .composer-box { min-height:112px; padding:12px 14px; gap:8px; }
+.onboarding-flow .onboarding-composer-focus .composer:not(.voice-composer) [data-composer-input] { min-height:44px; max-height:96px; }
+.onboarding-demo-voice { display:none; align-items:center; gap:8px; margin-right:auto; color:var(--stone-500); }
+.is-voice-example .onboarding-demo-voice { display:flex; }
+.is-voice-example .onboarding-demo-voice .voice-waveform { order:0; flex:none; width:70px; height:28px; }
+.onboarding-demo-voice small { font-size:10px; white-space:nowrap; }
+.is-voice-example .onboarding-demo-voice .voice-waveform i { animation:voice-demo-wave .55s ease-in-out infinite alternate; animation-delay:calc(var(--n) * 35ms); }
+@keyframes onboarding-card-arrive { from {opacity:0;transform:translateY(14px);} to {opacity:var(--entry-opacity);transform:translateY(0);} }
 @keyframes onboarding-message-arrive { from {opacity:0;transform:translateY(20px);} to {opacity:1;transform:translateY(0);} }
 
 .onboarding-destinations { display:flex; gap:4px; padding:4px; border:1px solid var(--stone-200); border-radius:99px; width:fit-content; margin:18px 0; background:var(--white); }
