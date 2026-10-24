@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {renderOnboarding,createOnboardingVoice,completeOnboarding,ONBOARDING_EXAMPLE,ONBOARDING_HEADINGS} from '../dist/onboarding-view.js';
+import {renderOnboarding,createOnboardingVoice,connectOnboardingPreview,completeOnboarding,ONBOARDING_EXAMPLE,ONBOARDING_HEADINGS} from '../dist/onboarding-view.js';
 const roles=['dispatch','field','support','leadership'].map(id=>({id,name:id}));
 for(const role of roles){
  for(let step=0;step<4;step++){
@@ -36,3 +36,16 @@ absent.controller.example();for(let i=0;i<50;i++)for(const tick of [...absent.ti
 const reduced=harness({recognition:false,reduced:true});reduced.controller.example();assert.equal(reduced.drafts.at(-1),ONBOARDING_EXAMPLE);assert.equal(reduced.timers.size,0);
 const editing=harness({recognition:false});editing.controller.example();editing.controller.stop();assert.equal(editing.timers.size,0);
 console.log('Passed: four shared onboarding screens, escaped editable draft, practice isolation across all roles, actual transcription, permission denial, unavailable voice, cancellation and reduced motion.');
+
+const previewFixture=(value=ONBOARDING_EXAMPLE)=>{
+ const classes=new Set(),listeners=new Map(),input={value,addEventListener:(name,fn)=>listeners.set(name,fn),removeEventListener:name=>listeners.delete(name)},bubble={hidden:true};
+ const scene={querySelector:selector=>selector==='textarea'?input:bubble,classList:{add:name=>classes.add(name),remove:name=>classes.delete(name)}};
+ return {scene,input,bubble,classes,listeners};
+};
+const staticPreview=previewFixture();let scheduled=0;
+connectOnboardingPreview(staticPreview.scene,{environment:{matchMedia:()=>({matches:true}),setTimeout:()=>{scheduled++;},clearTimeout:()=>{}}});
+assert.equal(scheduled,0);assert.equal(staticPreview.bubble.hidden,false);assert.equal(staticPreview.input.value,'');
+const userDraft=previewFixture('My own unsent words');
+connectOnboardingPreview(userDraft.scene,{environment:{matchMedia:()=>({matches:false}),setTimeout:()=>{scheduled++;},clearTimeout:()=>{}}});
+assert.equal(scheduled,0);assert.equal(userDraft.input.value,'My own unsent words');assert.equal(userDraft.bubble.hidden,true);
+console.log('Passed: reduced-motion preview is immediate; personal drafts never animate or clear.');
