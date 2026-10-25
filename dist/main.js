@@ -1,32 +1,32 @@
-import {createCalendarControls} from './calendar-controller.js?v=prototype-features238';
-import {createProjectControls} from './project-controller.js?v=prototype-features238';
-import {createMemberControls} from './member-controller.js?v=prototype-features238';
-import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-features238';
-import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-features238';
-import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-features238';
-import {createBrowserStorage} from './browser-storage.js?v=prototype-features238';
-import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-features238';
-import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-features238';
-import { createWorkspacePages } from './workspace-pages.js?v=prototype-features238';
-import { createCalendarViews } from './calendar-view.js?v=prototype-features238';
-import { createVoiceController } from './voice-controller.js?v=prototype-features238';
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-features238';
-import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-features238';
-import { applyWeatherAppearance } from './weather-background.js?v=prototype-features238';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-features238';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-features238';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-features238';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-features238';
-import { projectTimeline } from './timeline-model.js?v=prototype-features238';
-import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-features238';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-features238';
-import { createTimelineRenderer } from './timeline-view.js?v=prototype-features238';
-import { escapeHtml } from './ui-utils.js?v=prototype-features238';
-import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-features238';
-import { createMapWorkspace } from './map-workspace.js?v=prototype-features238';
-import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-features238';
+import {createCalendarControls} from './calendar-controller.js?v=prototype-projects239';
+import {createProjectControls} from './project-controller.js?v=prototype-projects239';
+import {createMemberControls} from './member-controller.js?v=prototype-projects239';
+import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-projects239';
+import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-projects239';
+import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-projects239';
+import {createBrowserStorage} from './browser-storage.js?v=prototype-projects239';
+import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-projects239';
+import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-projects239';
+import { createWorkspacePages } from './workspace-pages.js?v=prototype-projects239';
+import { createCalendarViews } from './calendar-view.js?v=prototype-projects239';
+import { createVoiceController } from './voice-controller.js?v=prototype-projects239';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-projects239';
+import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-projects239';
+import { applyWeatherAppearance } from './weather-background.js?v=prototype-projects239';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-projects239';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-projects239';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-projects239';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-projects239';
+import { projectTimeline } from './timeline-model.js?v=prototype-projects239';
+import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-projects239';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-projects239';
+import { createTimelineRenderer } from './timeline-view.js?v=prototype-projects239';
+import { escapeHtml } from './ui-utils.js?v=prototype-projects239';
+import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-projects239';
+import { createMapWorkspace } from './map-workspace.js?v=prototype-projects239';
+import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-projects239';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-features238';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-projects239';
 const storage=createBrowserStorage(window);
 function readEnrichmentStore() { return storage.read('enrichment'); }
 const enrichmentStore = readEnrichmentStore();
@@ -299,7 +299,7 @@ function composerDraftKey() {
 }
 function composer() {
   const outage = state.page === 'detail' || state.page === 'outage-chat' || state.page === 'outage-map' || state.page === 'member' || state.page === 'crew';
-  const placeholder = outage ? state.page==='detail' ? 'Message the outage team…' : `Ask about ${selected().title}…` : activeProject() && ['new-chat', 'workspace-chat'].includes(state.page) ? `Ask with ${activeProject().name} context…` : 'Ask about outages…';
+  const placeholder = outage ? state.page==='detail' ? 'Message the outage team…' : `Ask about ${selected().title}…` : 'Ask about outages…';
   const location = state.page === 'outage-map';
   const memberUpdate = (state.page === 'detail' || state.page === 'member' || state.page === 'outage-chat') && state.role === 'dispatch' ? memberComposerSuggestion(selected()) : '';
   return renderComposer({placeholder:location?'Send a field update from this location…':placeholder,label:outage?(state.page==='detail'?'Message the outage team':'Private message to Accio about this outage'):'Ask about outages',draft:state.composerDrafts?.[composerDraftKey()]||'',memberUpdate,voiceIcon:icon('mic'),jump:state.page==='detail'});
@@ -437,7 +437,7 @@ function outages() {
 
 function newChat() {
   const project = activeProject();
-  return `<main class="main-content empty-main"><div class="empty-message"><h1>${project ? `Ask with ${escapeHtml(project.name)}` : 'Start a new chat'}</h1><p>${project ? `${(project.charts || []).length + (project.files || []).filter((file) => file.kind === 'chart').length} charts · ${(project.files || []).filter((file) => file.kind !== 'chart').length} files linked to this chat. This demo does not analyze file contents.` : 'Ask across all outages, crews, or restoration.'}</p></div>${composer()}</main>`;
+  return `<main class="main-content empty-main"><div class="empty-message"><h1>Start a new chat</h1><p>${project ? `In ${escapeHtml(project.name)}` : 'Ask across all outages, crews, or restoration.'}</p></div>${composer()}</main>`;
 }
 
 function reliabilityReportCard() {
@@ -473,14 +473,14 @@ function workspaceChat() {
     return sharedChatMessage(message,index,'workspace');
   }).join('');
   const project = state.projects.find((item) => item.id === chat.projectId);
-  const projectReports = project?.reports || [];
   const reportOutput = chat.messages.some((message) => message.report === 'reliability') ? `<button type="button" class="project-context-report" data-action="report-preview">SAIDI and SAIFI report ↗</button>` : '';
   const contextDate = chat.contextDate || chat.date;
   const contextOutages = contextDate === currentDate ? incidents.filter(x=>x.detected!==false) : [];
-  const dailyContext = !project && contextOutages.length ? `<div class="chat-project-context daily-chat-context"><strong>Context</strong><details class="day-context-group"><summary>${escapeHtml(formatDate(contextDate))} outages <span>${contextOutages.length}</span></summary><div class="day-context-list">${contextOutages.map((item) => `<button type="button" data-context-outage="${escapeHtml(item.id)}" data-context-date="${contextDate}"><span>${escapeHtml(item.title)}</span><small>${(item.metersStillOut ?? item.meters).toLocaleString()} members out</small></button>`).join('')}</div></details>${reportOutput}</div>` : '';
-  const context = project ? `<div class="chat-project-context"><button type="button" data-open-project="${escapeHtml(project.id)}">${icon('ph-folder')} ${escapeHtml(project.name)} ↗</button><span>${(project.charts || []).length + (project.files || []).filter((file) => file.kind === 'chart').length} charts · ${(project.files || []).filter((file) => file.kind !== 'chart').length} files · ${projectReports.length} reports</span>${projectReports.filter((report) => report.chatId !== state.activeWorkspaceChatId).map((report) => `<button type="button" class="project-context-report" data-workspace-chat="${escapeHtml(report.chatId)}" aria-label="Open ${escapeHtml(report.title)}">${escapeHtml(report.title)} →</button>`).join('')}${reportOutput}</div>` : dailyContext || (reportOutput ? `<div class="chat-project-context"><strong>Context</strong><span>Across outages</span>${reportOutput}</div>` : '');
+  const dailyContext = contextOutages.length ? `<div class="chat-project-context daily-chat-context"><strong>Context</strong><details class="day-context-group"><summary>${escapeHtml(formatDate(contextDate))} outages <span>${contextOutages.length}</span></summary><div class="day-context-list">${contextOutages.map((item) => `<button type="button" data-context-outage="${escapeHtml(item.id)}" data-context-date="${contextDate}"><span>${escapeHtml(item.title)}</span><small>${(item.metersStillOut ?? item.meters).toLocaleString()} members out</small></button>`).join('')}</div></details>${reportOutput}</div>` : '';
+  const context = dailyContext || (reportOutput ? `<div class="chat-project-context"><strong>Context</strong><span>Across outages</span>${reportOutput}</div>` : '');
+  const folder = project ? `<div class="chat-project-context"><button type="button" data-open-project="${escapeHtml(project.id)}">${icon('ph-folder')} ${escapeHtml(project.name)} ↗</button></div>` : '';
   const artifact = state.workspaceArtifact === 'report' ? `<aside class="outage-context workspace-artifact-panel report-artifact" aria-label="Report preview"><div class="context-resize-handle" data-action="context-resize" role="separator" aria-label="Resize report panel" aria-orientation="vertical" tabindex="0"></div><div class="context-panel-heading"><h2>SAIDI and SAIFI report</h2><div class="report-header-actions"><a class="report-download-icon" href="./reports/storm-saidi-saifi-2026-11-09.pdf" download="saidi-saifi-report.pdf" aria-label="Download report PDF" title="Download PDF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a><button type="button" data-action="workspace-artifact-close" aria-label="Close report preview" title="Close report preview">×</button></div></div><div class="report-document-preview"><img src="./reports/storm-saidi-saifi-preview.png" alt="SAIDI and SAIFI sample reliability report for November 9, 2026" /></div></aside>` : state.workspaceArtifact === 'outage' ? outageContext().replace('class="outage-context"', 'class="outage-context workspace-artifact-panel"').replaceAll('data-action="chat-context-toggle"', 'data-action="workspace-artifact-close"') : '';
-  return `<main class="main-content outage-chat-main workspace-chat-main ${artifact ? 'workspace-artifact-open' : ''} ${state.workspaceContextVisible ? '' : 'workspace-summary-hidden'}"><header class="page-header chat-page-header"><button type="button" class="header-back" data-page="${project ? 'project' : 'home'}" aria-label="Back">←</button><h1>${escapeHtml(state.chatMeta[`workspace-${state.activeWorkspaceChatId}`]?.name || chat.title)}</h1>${chatNavigationActions(`workspace-${state.activeWorkspaceChatId}`)}</header><div class="outage-chat-layout workspace-chat-layout"><section class="outage-chat-thread workspace-chat-thread" aria-label="Conversation about all outages"><div class="outage-chat-scroll">${messages}</div>${composer()}</section>${state.workspaceContextVisible ? artifact || `<aside class="workspace-context-rail" aria-label="Chat context">${context}</aside>` : ''}</div></main>`;
+  return `<main class="main-content outage-chat-main workspace-chat-main ${artifact ? 'workspace-artifact-open' : ''} ${state.workspaceContextVisible ? '' : 'workspace-summary-hidden'}"><header class="page-header chat-page-header"><button type="button" class="header-back" data-page="${project ? 'project' : 'home'}" aria-label="Back">←</button><h1>${escapeHtml(state.chatMeta[`workspace-${state.activeWorkspaceChatId}`]?.name || chat.title)}</h1>${chatNavigationActions(`workspace-${state.activeWorkspaceChatId}`)}</header><div class="outage-chat-layout workspace-chat-layout"><section class="outage-chat-thread workspace-chat-thread" aria-label="Conversation about all outages"><div class="outage-chat-scroll">${folder}${messages}</div>${composer()}</section>${state.workspaceContextVisible ? artifact || `<aside class="workspace-context-rail" aria-label="Chat context">${context}</aside>` : ''}</div></main>`;
 }
 
 function timelineNarrative(item = selected()) {
@@ -593,7 +593,7 @@ function moveOnboarding(step,{history=true}={}) {
  if(history)window.history.pushState({accioOnboarding:state.onboardingIndex},'');
  render();document.querySelector('.onboarding-flow h1')?.focus();
 }
-const {accountPage,helpPage,projectCollection,projectDetail,connectorsPage,placeholder,projectChartCatalog}=createWorkspacePages({state,roles,chatEntries,icon,appearanceSettings,activeProject,connectorDefinitions,connectorTimes,connectorChecking,composer});
+const {accountPage,helpPage,projectCollection,projectDetail,connectorsPage,placeholder}=createWorkspacePages({state,roles,chatEntries,icon,appearanceSettings,activeProject,connectorDefinitions,connectorTimes,connectorChecking,composer});
 
 const exampleFieldUpdate = 'Crew reached the pole near Rogers Road. The replacement insulator is on site, and repair is starting now.';
 const exampleReportRequest = "How did today's storm impact our SAIDI and SAIFI? Create a report I can download.";
@@ -640,11 +640,7 @@ function postComposerMessage(body, { panel = false, voice = false, contextUpdate
     state.workspaceChats[id].messages.push(draft);
     if (report) {
       state.workspaceChats[id].messages.push({ role: 'assistant', time: draft.time, body: '', report: 'reliability' });
-      const project = state.projects.find((item) => item.id === state.workspaceChats[id].projectId);
-      if (project && !(project.reports || []).some((item) => item.chatId === id)) {
-        (project.reports ||= []).push({ title: 'SAIDI and SAIFI report', date: state.day, chatId: id });
-        saveProjects();
-      }
+
     }
     state.page = 'workspace-chat';
     state.mobileNav = false;
@@ -790,7 +786,7 @@ document.addEventListener('keydown', (event) => {
 });
 const memberControls=createMemberControls({state,render:refreshMembers,document});
 const calendarControls=createCalendarControls({state,setRange,shiftMonth,shiftDate,rangeCalendar,document,isMobile:()=>window.matchMedia('(max-width:700px)').matches});
-const projectControls=createProjectControls({state,activeProject,projectChartCatalog,saveProjects,render,toast,environment:window});
+const projectControls=createProjectControls({state,activeProject,saveProjects,saveChats,render,toast,environment:window});
 state.updateRatings=storage.read('ratings');
 document.addEventListener('toggle',event=>{if(event.target.matches?.('.message-source-popover')&&event.newState==='open')positionMessageSources(event.target);},true);
 document.addEventListener('click', async (event) => {
@@ -1101,7 +1097,7 @@ document.addEventListener('change', (event) => {
    state.focusedFaultCandidate=selected().primaryCandidate || 'A';saveEnrichment();render();return;
   }
   if(memberControls.change(event.target))return;
-  if(projectControls.change(event.target)||calendarControls.change(event.target))return;
+  if(calendarControls.change(event.target))return;
   if (event.target.id === 'status-filter') { state.statusFilter = event.target.value; state.pageIndex = 0; render(); return; }
   if (event.target.id === 'team-person-role') { event.target.closest('form')?.querySelector('.team-crew-fields')?.toggleAttribute('hidden', event.target.value !== 'field'); return; }
 

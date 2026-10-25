@@ -12,19 +12,14 @@ calendar.change({id:'calendar-month-select',value:'12'});assert.equal(state.cale
 calendar.keydown({key:'Escape'});assert.equal(state.calendarOpen,false);assert.equal(slots['home-range-calendar'].innerHTML,'');assert.ok(focus);
 calendar.click(target({action:'calendar-toggle'}));calendar.outside({closest:()=>false});assert.equal(state.calendarOpen,false);
 assert.equal(calendar.click(target({})),false);assert.equal(calendar.change({id:'other'}),false);
-let persisted=true,renders=0,reader,notices=[];state.projects=[];
-class Reader{constructor(){reader=this;}readAsDataURL(){this.result='data:text/plain;base64,dGVzdA==';}}
-const projects=createProjectControls({state,document,environment:{document,FileReader:Reader},activeProject:()=>state.projects.find(p=>p.id===state.activeProjectId),projectChartCatalog:[{id:'impact'}],saveProjects:()=>persisted,render:()=>renders++,toast:text=>notices.push(text)});
+let persisted=true,renders=0,notices=[];state.projects=[];state.workspaceChats={existing:{title:'Existing',messages:[{body:'Original words'}]}};state.chatMeta={};
+const projects=createProjectControls({state,environment:{document},activeProject:()=>state.projects.find(p=>p.id===state.activeProjectId),saveProjects:()=>persisted,saveChats:()=>persisted,render:()=>renders++,toast:text=>notices.push(text)});
 const submit=name=>({target:{id:'project-create-form',elements:{name:{value:name}}},preventDefault(){}});
-projects.submit(submit(' Test   project '));assert.equal(state.projects[0].name,'Test project');assert.equal(state.page,'project');
-projects.click(target({addChart:'impact'}));projects.click(target({addChart:'impact'}));assert.deepEqual(state.projects[0].charts,['impact']);
-projects.click(target({removeChart:'impact'}));assert.deepEqual(state.projects[0].charts,[]);
-const input={id:'project-file-input',dataset:{kind:'file'},files:[{name:'note.txt',size:4,type:'text/plain'}]};
-projects.change(input);reader.onload();assert.equal(state.projects[0].files[0].data,reader.result);
-persisted=false;projects.change(input);reader.onload();assert.equal(state.projects[0].files.length,1);assert.match(notices.at(-1),/storage is full/);
-input.files[0].size=750001;projects.change(input);assert.match(notices.at(-1),/under 750 KB/);
+projects.submit(submit(' Test   project '));assert.equal(state.projects[0].name,'Test project');assert.equal(state.page,'project');assert.equal(state.projects[0].files,undefined);
+const projectId=state.activeProjectId;
+projects.submit({target:{id:'project-add-conversation',elements:{chatKey:{value:'workspace-existing'}}},preventDefault(){}});assert.equal(state.workspaceChats.existing.projectId,projectId);
+projects.click(target({projectRemoveChat:'workspace-existing'}));assert.equal(state.workspaceChats.existing.projectId,null);assert.equal(state.workspaceChats.existing.messages[0].body,'Original words');
+persisted=false;projects.submit({target:{id:'project-add-conversation',elements:{chatKey:{value:'workspace-existing'}}},preventDefault(){}});assert.equal(state.workspaceChats.existing.projectId,null);assert.match(notices.at(-1),/Unable to move/);
 projects.submit(submit('Cannot persist'));assert.equal(state.projects.length,1);assert.match(notices.at(-1),/Unable to save/);
-persisted=true;state.activeProjectId=state.projects[0].id;input.files[0].size=4;
-projects.change(input);state.projects[0].files=Array.from({length:12},(_,i)=>({id:String(i)}));reader.onload();assert.equal(state.projects[0].files.length,12);assert.match(notices.at(-1),/12 files/);
-assert.equal(projects.click(target({})),false);assert.equal(projects.change({id:'other'}),false);assert.ok(renders);
-console.log('Passed: local calendar updates, ordered range commit, Escape/outside close, project create/chart actions, file limits and persistence rollback.');
+assert.equal(projects.click(target({})),false);assert.ok(renders);
+console.log('Passed: local calendar/range controls and conversation-folder create, move, remove, content retention and persistence rollback.');

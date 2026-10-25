@@ -20,7 +20,7 @@ Components must not import `main.js`. Factories receive their dependencies expli
 | Session/navigation restoration | `navigation-state.js` | Validates saved values and projects a snapshot of app state |
 | Shared card/summary/ETR | `outage-presentation.js` | Derives view data from the shared model; escapes text |
 | Calendar controls | `calendar-controller.js` | Updates the calendar slots locally; commits dates through the app callback |
-| Project controls | `project-controller.js` | Explicit state/storage callbacks; owns file reads, limits and rollback |
+| Conversation folders | `project-model.js`, `project-controller.js` | Project membership only; explicit persistence callbacks and rollback; conversations keep their original context |
 | Member controls | `member-controller.js` | Receives shared state/render/document; owns no global listeners or record copies |
 | Messages/composer | `message-view.js`, `composer-view.js` | Shared surfaces across chat, Updates, and communications |
 | Voice | `voice-controller.js` | Owns capture, recognition, animation and example timers; stop releases resources |

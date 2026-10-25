@@ -41,6 +41,15 @@
 - Project creation, chart add/remove, reload persistence and browser-local file rules retain the same records. New tests cover file-size limits, failed-save rollback and late completion at the 12-file limit. A completed upload no longer rerenders an unrelated page.
 - Full repository checks pass, with regression coverage for reverse date ranges, Escape/outside close, project storage failure, duplicate charts and upload limits. Browser console is clean on the affected flows.
 
+## Projects clarified as conversation organization
+
+- Projects now contain a name and conversations. Removed chart templates, file uploads, project report collections and their actions/styles from the interface.
+- Added explicit conversation membership: create a chat in a project, move an existing workspace/private outage chat into it, and remove membership without deleting the conversation.
+- Project tiles show conversation counts; detail uses a compact chat list and New chat action. Existing available conversations can be selected with one native selector.
+- Projects do not supply additional analysis context. Removed file/chart context claims from the composer/new-chat view and replaced the project context panel with a folder link. Original outage/day context remains attached to each conversation.
+- Existing stored project fields are retained untouched for compatibility; new projects create only identity, name and creation time. Chat-generated reports remain within their original chats and no longer create project report records.
+- Tests verify workspace/private membership, unchanged message/context identity, invalid destinations, persistence rollback, legacy data retention and absence of upload/chart UI. Browser checks cover create, move, open, new chat, refresh and mobile layout at 374px.
+
 ## Preserved
 
 - Existing browser storage keys and record formats.
