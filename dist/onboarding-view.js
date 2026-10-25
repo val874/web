@@ -1,7 +1,7 @@
-import { escapeHtml } from './ui-utils.js?v=onboarding-aligned-bars233';
-import { renderMessage } from './message-view.js?v=onboarding-aligned-bars233';
-import { renderComposer } from './composer-view.js?v=onboarding-aligned-bars233';
-import { outageCardContents } from './outage-presentation.js?v=onboarding-aligned-bars233';
+import { escapeHtml } from './ui-utils.js?v=onboarding-bar-first234';
+import { renderMessage } from './message-view.js?v=onboarding-bar-first234';
+import { renderComposer } from './composer-view.js?v=onboarding-bar-first234';
+import { outageCardContents } from './outage-presentation.js?v=onboarding-bar-first234';
 
 export const ONBOARDING_EXAMPLE='We found a broken insulator near Rogers Road. The replacement is on Truck 357.';
 export const ONBOARDING_OFFICE_EXAMPLE='Truck 357 is bringing the replacement to Rogers Road.';
@@ -106,15 +106,19 @@ export function connectOnboardingEffect(scene,{environment=window}={}){
  let cancelled=false;const timers=[];
  const schedule=(fn,delay)=>timers.push(environment.setTimeout(()=>{if(!cancelled)fn();},delay));
  const arrive=()=>{scene.classList.add('has-source-update');scene.dataset.effectState='arrived';};
- const advance=()=>{if(status)status.textContent='Awaiting Materials';bar?.setAttribute('aria-label','Awaiting Materials');scene.classList.add('has-stage-change');scene.dataset.effectState='complete';};
- const final=()=>{arrive();if(scene.dataset.effectSupported==='true'){if(sentence)sentence.textContent=scene.dataset.effectValue;advance();}else scene.dataset.effectState='complete';};
+ const updateStatus=()=>{if(status)status.textContent='Awaiting Materials';bar?.setAttribute('aria-label','Awaiting Materials');};
+ const advance=()=>{scene.dataset.effectState='complete';};
+ const final=()=>{arrive();if(scene.dataset.effectSupported==='true'){if(sentence)sentence.textContent=scene.dataset.effectValue;scene.classList.add('has-stage-change');updateStatus();advance();}else scene.dataset.effectState='complete';};
  if(environment.matchMedia('(prefers-reduced-motion: reduce)').matches){final();return ()=>{};}
  scene.dataset.effectState='waiting';
  schedule(()=>{
   arrive();
   if(scene.dataset.effectSupported!=='true'||!sentence){scene.dataset.effectState='complete';return;}
   schedule(()=>{
-   scene.dataset.effectState='erasing';
+   scene.classList.add('has-stage-change');scene.dataset.effectState='bar-filling';
+   // Let the existing 700ms bar animation finish before changing the text.
+   schedule(()=>{
+   updateStatus();scene.dataset.effectState='erasing';
    const erase=()=>{
     sentence.textContent=sentence.textContent.slice(0,-1);
     if(sentence.textContent.length)schedule(erase,32);
@@ -124,6 +128,7 @@ export function connectOnboardingEffect(scene,{environment=window}={}){
      type();
     },180);
    };erase();
+   },750);
   },650);
  },350);
  return ()=>{cancelled=true;timers.forEach(id=>environment.clearTimeout(id));};

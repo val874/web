@@ -1,5 +1,5 @@
-import { normalizeEtrHistory, deriveEtr } from './etr-model.js?v=onboarding-aligned-bars233';
-import { scenarios } from './scenarios/november9.js?v=onboarding-aligned-bars233';
+import { normalizeEtrHistory, deriveEtr } from './etr-model.js?v=onboarding-bar-first234';
+import { scenarios } from './scenarios/november9.js?v=onboarding-bar-first234';
 
 // Accepted synthetic records shared by every view. Scope reductions are not restorations.
 export const MODEL_VERSION = 3;

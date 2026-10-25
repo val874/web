@@ -67,6 +67,8 @@ for(const role of roles){
  const scene={dataset:{effectValue:effect.after,effectSupported:'true'},querySelector:selector=>({'[data-story-sentence]':value,'[data-story-status]':status,'[data-story-bar]':bar}[selector]||null),classList:{add:name=>classes.add(name)}};
  connectOnboardingEffect(scene,{environment:{matchMedia:()=>({matches:false}),setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout:()=>{}}});
  assert.equal(value.textContent,effect.before);timers.shift()();assert.ok(classes.has('has-source-update'));assert.equal(value.textContent,effect.before);
+ timers.shift()();assert.ok(classes.has('has-stage-change'));assert.equal(scene.dataset.effectState,'bar-filling');assert.equal(status.textContent,'Repairing');assert.equal(value.textContent,effect.before);
+ timers.shift()();assert.equal(status.textContent,'Awaiting Materials');assert.equal(scene.dataset.effectState,'erasing');frames.push(value.textContent);
  while(timers.length){timers.shift()();frames.push(value.textContent);}
  assert.ok(frames.includes('Waiting for a replacemen'));assert.ok(frames.includes(''));assert.ok(frames.includes('R'));assert.ok(frames.includes('Replacement is on the way'));
  assert.equal(value.textContent,effect.after);assert.equal(status.textContent,'Awaiting Materials');assert.equal(bar.label,'Awaiting Materials');assert.ok(classes.has('has-stage-change'));assert.equal(scene.dataset.effectState,'complete');

@@ -1,8 +1,8 @@
-import { renderMessage, updateMessageActions } from './message-view.js?v=onboarding-aligned-bars233';
-import { lifecycles, communicationsFor, equipmentFor, stamp, displayTime } from './outage-model.js?v=onboarding-aligned-bars233';
-import { serviceMessages } from './mock-data.js?v=onboarding-aligned-bars233';
-import { escapeHtml } from './ui-utils.js?v=onboarding-aligned-bars233';
-import { projectTimeline } from './timeline-model.js?v=onboarding-aligned-bars233';
+import { renderMessage, updateMessageActions } from './message-view.js?v=onboarding-bar-first234';
+import { lifecycles, communicationsFor, equipmentFor, stamp, displayTime } from './outage-model.js?v=onboarding-bar-first234';
+import { serviceMessages } from './mock-data.js?v=onboarding-bar-first234';
+import { escapeHtml } from './ui-utils.js?v=onboarding-bar-first234';
+import { projectTimeline } from './timeline-model.js?v=onboarding-bar-first234';
 
 export function createTimelineRenderer({state, selected, modelEvents, memberMessageState, briefFor, getClock}) {
  function assetText(text,assets){

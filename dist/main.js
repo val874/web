@@ -1,17 +1,17 @@
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=onboarding-aligned-bars233';
-import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=onboarding-aligned-bars233';
-import { applyWeatherAppearance } from './weather-background.js?v=onboarding-aligned-bars233';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=onboarding-aligned-bars233';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=onboarding-aligned-bars233';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=onboarding-aligned-bars233';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=onboarding-aligned-bars233';
-import { projectTimeline } from './timeline-model.js?v=onboarding-aligned-bars233';
-import { connectUpdatesScroll } from './updates-scroll.js?v=onboarding-aligned-bars233';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=onboarding-aligned-bars233';
-import { createTimelineRenderer } from './timeline-view.js?v=onboarding-aligned-bars233';
-import { escapeHtml } from './ui-utils.js?v=onboarding-aligned-bars233';
-import { workflowFor, workflowLabel, statusFor, outageState, etrText, etrRevision, etrRevisionMarkup, compactEta, etrAccessible, journey, cardEtr, outageProgress, mobilePinnedProgress, outageCardContents, card, estimateMinutes } from './outage-presentation.js?v=onboarding-aligned-bars233';
-import { createMapWorkspace } from './map-workspace.js?v=onboarding-aligned-bars233';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=onboarding-bar-first234';
+import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=onboarding-bar-first234';
+import { applyWeatherAppearance } from './weather-background.js?v=onboarding-bar-first234';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=onboarding-bar-first234';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=onboarding-bar-first234';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=onboarding-bar-first234';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=onboarding-bar-first234';
+import { projectTimeline } from './timeline-model.js?v=onboarding-bar-first234';
+import { connectUpdatesScroll } from './updates-scroll.js?v=onboarding-bar-first234';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=onboarding-bar-first234';
+import { createTimelineRenderer } from './timeline-view.js?v=onboarding-bar-first234';
+import { escapeHtml } from './ui-utils.js?v=onboarding-bar-first234';
+import { workflowFor, workflowLabel, statusFor, outageState, etrText, etrRevision, etrRevisionMarkup, compactEta, etrAccessible, journey, cardEtr, outageProgress, mobilePinnedProgress, outageCardContents, card, estimateMinutes } from './outage-presentation.js?v=onboarding-bar-first234';
+import { createMapWorkspace } from './map-workspace.js?v=onboarding-bar-first234';
 import {
   incidents as incidentTemplates,
   responsePeople,
@@ -30,9 +30,9 @@ import {
   workflowColumns,
   messages,
   incidentBriefs,
-} from './mock-data.js?v=onboarding-aligned-bars233';
+} from './mock-data.js?v=onboarding-bar-first234';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=onboarding-aligned-bars233';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=onboarding-bar-first234';
 function readEnrichmentStore() { try { return JSON.parse(localStorage.getItem('outage-enrichment-v3') || '{}'); } catch { return {}; } }
 const enrichmentStore = readEnrichmentStore();
 const prototypeTesting = ['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('prototypeTesting');
