@@ -8,7 +8,6 @@ export function normalizeAppearance(value = {}) {
 export function applyAppearance(preference) {
   const dark = preference.theme === 'dark';
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#171b20' : '#fafaf9');
 }
 export function appearanceSettings(preference) {

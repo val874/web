@@ -1,4 +1,5 @@
-import {escapeHtml} from './ui-utils.js?v=onboarding-bar-first234';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-core-type235';
+import {escapeHtml} from './ui-utils.js?v=prototype-core-type235';
 export function messageActionIcon(name){
  const paths={copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',edit:'<path d="m15 4 5 5M4 20l4-1L20 7a2 2 0 0 0-4-4L4 15z"/>',good:'<path d="M7 10h-4v11h4zM7 10l5-8h2v6h5a2 2 0 0 1 2 2l-2 9a2 2 0 0 1-2 2H7"/>',bad:'<path d="M7 14H3V3h4zM7 14l5 8h2v-6h5a2 2 0 0 0 2-2l-2-9a2 2 0 0 0-2-2H7"/>'};
  return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||''}</svg>`;
@@ -14,6 +15,6 @@ export function renderMessage({id,className='',attributes='',label='Message',aut
 export function positionMessageSources(panel){
  const trigger=[...document.querySelectorAll('[popovertarget]')].find(el=>el.getAttribute('popovertarget')===panel.id&&!el.hasAttribute('popovertargetaction'));
  if(!trigger)return;const anchor=trigger.getBoundingClientRect(),r=panel.getBoundingClientRect();
- panel.style.left=`${Math.max(12,Math.min(innerWidth-r.width-12,anchor.left))}px`;
- panel.style.top=`${Math.max(12,Math.min(innerHeight-r.height-12,anchor.bottom+r.height+8>innerHeight?anchor.top-r.height-8:anchor.bottom+8))}px`;
+ setLayoutValues(panel,{left:`${Math.max(12,Math.min(innerWidth-r.width-12,anchor.left))}px`});
+ setLayoutValues(panel,{top:`${Math.max(12,Math.min(innerHeight-r.height-12,anchor.bottom+r.height+8>innerHeight?anchor.top-r.height-8:anchor.bottom+8))}px`});
 }

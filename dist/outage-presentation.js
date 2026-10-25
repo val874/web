@@ -1,6 +1,7 @@
-import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory, etrClockLabel } from './etr-model.js?v=onboarding-bar-first234';
-import { workflowColumns } from './mock-data.js?v=onboarding-bar-first234';
-import { escapeHtml } from './ui-utils.js?v=onboarding-bar-first234';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-core-type235';
+import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory, etrClockLabel } from './etr-model.js?v=prototype-core-type235';
+import { workflowColumns } from './mock-data.js?v=prototype-core-type235';
+import { escapeHtml } from './ui-utils.js?v=prototype-core-type235';
 
 // Stateless, shared outage labels, ETR formatting, cards, and progress markup.
 const workflowFor = item => item.restored ? 'restored' : item.workflow;
@@ -29,8 +30,8 @@ function journey(item, compact = false) {
  const timeline=deriveEtrTimeline({outageStart:item.outageStartedAt||item.detectedAt,clock:item.asOf||'15:00',estimate:estimateFor(item)});
  if(!timeline.visible)return '';
  const widths=[35,50,15];let offset=0;
- const segments=widths.map(width=>{const fill=timeline.percent===null?0:Math.max(0,Math.min(100,(timeline.percent-offset)/width*100));offset+=width;return `<span class="phase" style="flex:${width};--elapsed:${fill}%"></span>`;}).join('');
- return `<div class="journey etr-timeline ${compact?'journey-compact':''} ${timeline.pending?'is-pending':''} ${timeline.historical?'is-historical':''} ${timeline.expired?'is-overdue':''}" role="img" aria-label="${escapeHtml(timeline.label)}" title="${escapeHtml(timeline.label)}"><div class="phase-bar">${segments}${timeline.percent===null?'':`<span class="current" style="left:${Math.min(99.5,timeline.percent)}%"></span>`}</div></div>`;
+ const segments=widths.map(width=>{const fill=timeline.percent===null?0:Math.max(0,Math.min(100,(timeline.percent-offset)/width*100));offset+=width;return `<span class="phase phase-${width}" data-elapsed="${fill}"></span>`;}).join('');
+ return `<div class="journey etr-timeline ${compact?'journey-compact':''} ${timeline.pending?'is-pending':''} ${timeline.historical?'is-historical':''} ${timeline.expired?'is-overdue':''}" role="img" aria-label="${escapeHtml(timeline.label)}" title="${escapeHtml(timeline.label)}"><div class="phase-bar">${segments}${timeline.percent===null?'':`<span class="current" data-timeline-offset="${Math.min(99.5,timeline.percent)}"></span>`}</div></div>`;
 }
 
 function cardEtr(item) {
@@ -65,3 +66,14 @@ function estimateMinutes(etr) {
 }
 
 export { workflowFor, workflowLabel, statusFor, outageState, etrText, etrRevision, etrRevisionMarkup, compactEta, etrAccessible, journey, cardEtr, outageProgress, mobilePinnedProgress, outageCardContents, card, estimateMinutes };
+
+// One summary shell for Overview and the same outage in a private chat context.
+export function renderOutageSummary(item,{headline,narrative,clockControl='',actions='',map=''}={}){
+ if(item.caseType==='service')return `<section class="detail-summary outage-summary-block" aria-label="Service case summary"><div class="outage-summary-heading"><h2>No network outage confirmed</h2></div><div class="outage-summary-facts"><span><strong>1</strong> member report</span></div><p>One member reports no power. The meter signal and nearby reports need review before this is classified as a network outage.</p></section>`;
+ return `<section class="detail-summary outage-summary-block" aria-label="Outage summary">${clockControl}<div class="summary-layout"><div class="summary-copy"><p class="summary-operational-status">${escapeHtml(headline)}</p><p class="summary-narrative">${escapeHtml(narrative)}</p>${item.followUp?`<p class="summary-follow-up">${escapeHtml(item.followUp)}</p>`:''}${actions}</div><div class="summary-map-column">${map}</div></div><div class="summary-progress">${outageProgress(item,{showStatus:true})}</div></section>`;
+}
+
+export function mountOutageProgress(root){
+ for(const phase of root.querySelectorAll('[data-elapsed]'))setLayoutValues(phase,{'--elapsed':`${Number(phase.dataset.elapsed)||0}%`});
+ for(const marker of root.querySelectorAll('[data-timeline-offset]'))setLayoutValues(marker,{left:`${Number(marker.dataset.timelineOffset)||0}%`});
+}

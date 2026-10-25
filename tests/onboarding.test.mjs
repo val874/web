@@ -87,14 +87,17 @@ assert.ok(!lastStory.includes('asset-location-map'));assert.ok(lastStory.include
 
 assert.ok(!firstStory.includes('card-etr-tooltip'));assert.ok(!firstStory.includes(' title='));
 for(let step=0;step<4;step++)assert.ok(!renderOnboarding({productName:'Accio',step}).includes('Workspace preview'));
-const element=()=>({classes:[],delay:null,style:{setProperty(key,value){this.owner.delay=parseInt(value);}},classList:{add(name){this.owner.classes.push(name);}}});
+const geometrySheet={href:'http://localhost/theme/runtime-layout.css',cssRules:[],insertRule(selector,index){this.cssRules.splice(index,0,{selector,style:{values:{},setProperty(name,value){this.values[name]=value;}}});return index;}};
+const geometryDoc={styleSheets:[geometrySheet]};
+const element=()=>({ownerDocument:geometryDoc,dataset:{},classes:[],classList:{add(name){this.owner.classes.push(name);}}});
 const cards=Array.from({length:5},element),navigation=Array.from({length:4},element),frame=element();
-for(const node of [...cards,...navigation,frame]){node.style.owner=node;node.classList.owner=node;}
+for(const node of [...cards,...navigation,frame]){node.classList.owner=node;}
 const root={querySelectorAll:selector=>selector==='.quiet-outage'?cards:navigation,querySelector:()=>frame};
 revealWorkspace(root,{environment:{matchMedia:()=>({matches:false})}});
-assert.ok(cards.every(card=>card.delay<frame.delay));assert.ok(navigation.every(item=>item.delay>frame.delay));
-const previous=JSON.stringify([...cards,...navigation,frame].map(node=>[node.delay,node.classes]));
-revealWorkspace(root,{environment:{matchMedia:()=>({matches:true})}});assert.equal(JSON.stringify([...cards,...navigation,frame].map(node=>[node.delay,node.classes])),previous);
+const delay=node=>parseInt(geometrySheet.cssRules.find(rule=>rule.selector.includes(node.dataset.layoutKey)).style.values['--reveal-delay']);
+assert.ok(cards.every(card=>delay(card)<delay(frame)));assert.ok(navigation.every(item=>delay(item)>delay(frame)));
+const previous=JSON.stringify([...cards,...navigation,frame].map(node=>[delay(node),node.classes]));
+revealWorkspace(root,{environment:{matchMedia:()=>({matches:true})}});assert.equal(JSON.stringify([...cards,...navigation,frame].map(node=>[delay(node),node.classes])),previous);
 console.log('Passed: actual Awaiting Materials status, annotation-free cards, Finish, staged workspace reveal and reduced-motion bypass.');
 
-for(const story of [firstStory,lastStory]){assert.ok(!story.includes('class="current"'));assert.ok(story.includes('flex:35;--elapsed:100%'));assert.ok(story.includes('flex:50;--elapsed:0%'));assert.ok(story.includes('onboarding-story-card'));assert.ok(story.includes('35m remaining'));}
+for(const story of [firstStory,lastStory]){assert.ok(!story.includes('class="current"'));assert.ok(story.includes('phase-35 demo-first-phase'));assert.ok(story.includes('phase-50 demo-second-phase'));assert.ok(story.includes('onboarding-story-card'));assert.ok(story.includes('35m remaining'));}

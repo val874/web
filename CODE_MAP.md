@@ -14,6 +14,7 @@ This is a buildless static prototype. Edit `dist/`; no framework or build instal
 | Daily outage grid, status groups and quiet states | `dist/queue-view.js` |
 | ETR labels, member-count formatting, cards, shared progress bar | `dist/outage-presentation.js` |
 | Deterministic electrical paths, operational labels, work report projection | `dist/map-content.js` |
+| Pinned map-provider loading (only on first map use) | `dist/map-library.js` |
 | Shared map entry, tree/member selection and return routing | `dist/map-interactions.js` |
 | Expandable map network schematic and utility device symbols | `dist/network-view.js` |
 | Map preview/full screen, labels, geometry, persistent selection, member service card, Leaflet lifecycle | `dist/map-workspace.js` |
@@ -24,15 +25,25 @@ This is a buildless static prototype. Edit `dist/`; no framework or build instal
 | Shared composer form, surface, action markup and sizing | `dist/composer-view.js` |
 | Shared message bubbles, action icons and source popovers | `dist/message-view.js`, `dist/theme/messages.css` |
 | HTML escaping | `dist/ui-utils.js` |
-| Access plus one outage across three story screens, field/office examples, isolated draft and deterministic summary effect | `dist/onboarding-view.js`, `dist/theme/onboarding.css` |
-| App state, navigation, chat/composer, voice, members/team pages, event routing | `dist/main.js` |
+| Access plus one outage across three story screens, field/office examples, isolated draft and deterministic summary effect | `dist/onboarding-model.js`, `dist/onboarding-view.js`, `dist/theme/onboarding.css` |
+| App-owned state, route/action wiring and feature composition | `dist/main.js` |
+| Browser storage adapter and existing legacy migrations | `dist/browser-storage.js`, `dist/storage-migrations.js` |
+| Navigation/session projection and validation | `dist/navigation-state.js` |
+| Workspace/mobile shell markup | `dist/app-shell-view.js` |
+| Account/help, projects, and connectors | `dist/account-view.js`, `dist/project-view.js`, `dist/connector-view.js`; composed by `dist/workspace-pages.js` |
+| Date picker presentation | `dist/calendar-view.js` |
+| Workspace voice session and media/timer cleanup | `dist/voice-controller.js` |
+| Focus, scroll and retained-map identity | `dist/render-lifecycle.js` |
+| Measured geometry via owned external stylesheet rules | `dist/runtime-layout.js`, `dist/theme/runtime-layout.css` |
+| Typeface, size and weight tokens | `dist/theme/typography.css` |
 
-The map and timeline factories receive explicit state/callback dependencies. They do not create a second app state or copy the canonical outage model. Map resources are disposed before each page render.
+The map and timeline factories receive explicit state/callback dependencies. They do not create a second app state or copy the canonical outage model. Map DOM/Leaflet instances are retained when their data and preview/full-screen identity are unchanged; they are disposed when the map context changes or the page closes.
 
 ## Styles
 
 `dist/theme.css` is the ordered entry point. Its imports preserve the existing cascade:
 
+0. `theme/typography.css` — one font face and the shared type scale.
 1. `theme/foundation.css` — font, theme tokens, base components, navigation and early page styles.
 2. `theme/account-responsive.css` — account/onboarding and baseline responsive rules.
 3. `theme/workspace.css` — outage, chat, map and project refinements.
@@ -48,3 +59,7 @@ Run `node scripts/check.mjs` from this folder. It checks all JS syntax, local mo
 Browser-local storage keys and data formats should remain stable during structural refactors. Production uses the latest summary; localhost `?prototypeTesting=1` exposes lifecycle time testing.
 
 Before publishing changes, run `node scripts/revision.mjs <release-label>` to update all module/style cache revisions together, then run the checks. This avoids manually changing several import URLs.
+
+## Component contracts
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for ownership, lifecycle and styling rules. Do not emit `style` attributes or style tags from renderers. Fixed styles belong in CSS; measured values go through `runtime-layout.js`. The check suite enforces those boundaries and shared typography tokens.

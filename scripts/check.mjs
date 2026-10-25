@@ -17,5 +17,10 @@ execFileSync(process.execPath,['--experimental-default-type=module','tests/timel
 execFileSync(process.execPath,['--experimental-default-type=module','tests/members.test.mjs'],{cwd:root,stdio:'inherit'});
 execFileSync(process.execPath,['--experimental-default-type=module','tests/map-content.test.mjs'],{cwd:root,stdio:'inherit'});
 execFileSync(process.execPath,['--experimental-default-type=module','tests/onboarding.test.mjs'],{cwd:root,stdio:'inherit'});
+execFileSync(process.execPath,['--experimental-default-type=module','tests/app-architecture.test.mjs'],{cwd:root,stdio:'inherit'});
+execFileSync(process.execPath,['tests/typography.test.mjs'],{cwd:root,stdio:'inherit'});
+execFileSync(process.execPath,['tests/runtime-layout.test.mjs'],{cwd:root,stdio:'inherit'});
+execFileSync(process.execPath,['tests/component-boundaries.test.mjs'],{cwd:root,stdio:'inherit'});
+execFileSync(process.execPath,['tests/map-library.test.mjs'],{cwd:root,stdio:'inherit'});
 execFileSync('git',['diff','--check'],{cwd:root,stdio:'inherit'});
 console.log('Passed: JavaScript syntax and local module/style/asset references.');

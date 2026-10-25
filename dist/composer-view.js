@@ -1,4 +1,5 @@
-import { escapeHtml } from './ui-utils.js?v=onboarding-bar-first234';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-core-type235';
+import { escapeHtml } from './ui-utils.js?v=prototype-core-type235';
 
 // One surface and form renderer for chat, outage updates, prepared messages and panels.
 export const composerSurface=(content,className='')=>`<div class="composer-box ${className}">${content}</div>`;
@@ -11,13 +12,13 @@ export function renderComposer({id='composer',placeholder='',label='Message',dra
 }
 export function sizeComposers(){
  for(const input of document.querySelectorAll('.composer [data-composer-input],.composer #member-inline-text')){
-  input.style.height='auto';
+  setLayoutValues(input,{height:'auto'});
   const form=input.closest('.composer');
   const limit=Number(getComputedStyle(form).getPropertyValue(input.id==='member-inline-text'?'--composer-draft-max':'--composer-input-max'))||24;
-  input.style.height=`${Math.min(input.scrollHeight,limit)}px`;
-  input.style.overflowY=input.scrollHeight>limit?'auto':'hidden';
+  setLayoutValues(input,{height:`${Math.min(input.scrollHeight,limit)}px`});
+  setLayoutValues(input,{'overflow-y':input.scrollHeight>limit?'auto':'hidden'});
   const card=input.closest('.composer-box');
-  card?.closest('.detail-main')?.style.setProperty('--member-composer-height',`${card.offsetHeight}px`);
-  card?.closest('.main-content,.conversation-panel')?.style.setProperty('--composer-height',`${card.offsetHeight}px`);
+  setLayoutValues(card?.closest('.detail-main'),{'--member-composer-height':`${card?.offsetHeight||0}px`});
+  setLayoutValues(card?.closest('.main-content,.conversation-panel'),{'--composer-height':`${card?.offsetHeight||0}px`});
  }
 }
