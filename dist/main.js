@@ -1,17 +1,17 @@
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingCards, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=onboarding-weather-reveal232';
-import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=onboarding-weather-reveal232';
-import { applyWeatherAppearance } from './weather-background.js?v=onboarding-weather-reveal232';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=onboarding-weather-reveal232';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=onboarding-weather-reveal232';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=onboarding-weather-reveal232';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=onboarding-weather-reveal232';
-import { projectTimeline } from './timeline-model.js?v=onboarding-weather-reveal232';
-import { connectUpdatesScroll } from './updates-scroll.js?v=onboarding-weather-reveal232';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=onboarding-weather-reveal232';
-import { createTimelineRenderer } from './timeline-view.js?v=onboarding-weather-reveal232';
-import { escapeHtml } from './ui-utils.js?v=onboarding-weather-reveal232';
-import { workflowFor, workflowLabel, statusFor, outageState, etrText, etrRevision, etrRevisionMarkup, compactEta, etrAccessible, journey, cardEtr, outageProgress, mobilePinnedProgress, outageCardContents, card, estimateMinutes } from './outage-presentation.js?v=onboarding-weather-reveal232';
-import { createMapWorkspace } from './map-workspace.js?v=onboarding-weather-reveal232';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=onboarding-aligned-bars233';
+import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=onboarding-aligned-bars233';
+import { applyWeatherAppearance } from './weather-background.js?v=onboarding-aligned-bars233';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=onboarding-aligned-bars233';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=onboarding-aligned-bars233';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=onboarding-aligned-bars233';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=onboarding-aligned-bars233';
+import { projectTimeline } from './timeline-model.js?v=onboarding-aligned-bars233';
+import { connectUpdatesScroll } from './updates-scroll.js?v=onboarding-aligned-bars233';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=onboarding-aligned-bars233';
+import { createTimelineRenderer } from './timeline-view.js?v=onboarding-aligned-bars233';
+import { escapeHtml } from './ui-utils.js?v=onboarding-aligned-bars233';
+import { workflowFor, workflowLabel, statusFor, outageState, etrText, etrRevision, etrRevisionMarkup, compactEta, etrAccessible, journey, cardEtr, outageProgress, mobilePinnedProgress, outageCardContents, card, estimateMinutes } from './outage-presentation.js?v=onboarding-aligned-bars233';
+import { createMapWorkspace } from './map-workspace.js?v=onboarding-aligned-bars233';
 import {
   incidents as incidentTemplates,
   responsePeople,
@@ -30,9 +30,9 @@ import {
   workflowColumns,
   messages,
   incidentBriefs,
-} from './mock-data.js?v=onboarding-weather-reveal232';
+} from './mock-data.js?v=onboarding-aligned-bars233';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=onboarding-weather-reveal232';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=onboarding-aligned-bars233';
 function readEnrichmentStore() { try { return JSON.parse(localStorage.getItem('outage-enrichment-v3') || '{}'); } catch { return {}; } }
 const enrichmentStore = readEnrichmentStore();
 const prototypeTesting = ['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('prototypeTesting');
@@ -923,7 +923,6 @@ function render() {
     document.querySelector('#app').innerHTML = onboardingPage();
     applyWeatherAppearance(document.querySelector('#app'), activeAppearance);
     sizeComposers();
-    if(state.onboardingIndex===1)disconnectOnboardingPreview=connectOnboardingCards(document.querySelector('.onboarding-card-stack'));
     if(state.onboardingIndex===2)disconnectOnboardingPreview=connectOnboardingPreview(document.querySelector('[data-onboarding-preview]'),{example:onboardingExample(state.role)});
     if(state.onboardingIndex===3)disconnectOnboardingPreview=connectOnboardingEffect(document.querySelector('.onboarding-effect-scene'));
     return;
