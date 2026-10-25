@@ -1,27 +1,24 @@
-import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory } from './etr-model.js?v=onboarding-shared-story229';
-import { escapeHtml } from './ui-utils.js?v=onboarding-shared-story229';
-import { renderMessage } from './message-view.js?v=onboarding-shared-story229';
-import { renderComposer } from './composer-view.js?v=onboarding-shared-story229';
-import { outageCardContents } from './outage-presentation.js?v=onboarding-shared-story229';
+import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory } from './etr-model.js?v=onboarding-summary-map230';
+import { escapeHtml } from './ui-utils.js?v=onboarding-summary-map230';
+import { renderMessage } from './message-view.js?v=onboarding-summary-map230';
+import { renderComposer } from './composer-view.js?v=onboarding-summary-map230';
+import { outageCardContents, outageProgress } from './outage-presentation.js?v=onboarding-summary-map230';
 
 export const ONBOARDING_EXAMPLE='We found a broken insulator near Rogers Road. The replacement is on Truck 357.';
 export const ONBOARDING_OFFICE_EXAMPLE='Truck 357 is bringing the replacement to Rogers Road.';
 export const onboardingExample=role=>role==='field'?ONBOARDING_EXAMPLE:ONBOARDING_OFFICE_EXAMPLE;
 export function onboardingEffect(role,message=onboardingExample(role)){
  const field=role==='field';
- return {key:field?'cause':'next',label:field?'Cause':'Next step',before:field?'Unknown':'Waiting for replacement',after:field?'Broken insulator found':'Replacement on the way',supported:message.trim()===onboardingExample(role)};
+ return {key:field?'cause':'next',before:field?'Crews are investigating the cause near Rogers Road.':'Repairs near Rogers Road are waiting for a replacement.',after:field?'Crews found a broken insulator near Rogers Road.':'A replacement is on the way to Rogers Road on Truck 357.',supported:message.trim()===onboardingExample(role)};
 }
 export const ONBOARDING_HEADINGS=['Set up your access.','See what’s going on with outages.','Say or type outage updates','Keep each other up to date.'];
 // Deliberately separate from accepted outage records and the workspace clock.
 const exampleOutage={id:'onboarding-example',title:'Tree on line',workflow:'repairing',meters:850,metersStillOut:850,status:'Repair underway near Rogers Road',etr:'10:40',etrType:'confirmed',etrUpdatedAt:'09:45',asOf:'10:05',outageStartedAt:'08:50'};
-function storyFacts(){
- return '<dl class="onboarding-story-facts"><div data-story-fact="cause"><dt>Cause:</dt><dd>Unknown</dd></div><div data-story-fact="next"><dt>Next step:</dt><dd>Waiting for replacement</dd></div></dl>';
-}
-function previewCard(item,{facts=false}={}){
+function previewCard(item){
  // One interactive card, without the workspace's nested ETR tooltip control.
- return outageCardContents(item,'h2').replace(/ tabindex="0" role="button"/g,'').replace(/ data-etr-[\w-]+="[^"]*"/g,'').replace(/ aria-expanded="false"/g,'').replace('<div class="outage-card-progress">',(facts?storyFacts():'')+'<div class="outage-card-progress">');
+ return outageCardContents(item,'h2').replace(/ tabindex="0" role="button"/g,'').replace(/ data-etr-[\w-]+="[^"]*"/g,'').replace(/ aria-expanded="false"/g,'');
 }
-export function renderOnboarding({productName,step=0,fullName='',email='',role=null,roles=[],draft,kind='example',voiceAvailable=false,voiceIcon=''}) {
+export function renderOnboarding({productName,step=0,fullName='',email='',role=null,roles=[],draft,kind='example',voiceAvailable=false,voiceIcon='',mapHtml=''}) {
  const heading=ONBOARDING_HEADINGS[step];
  const example=onboardingExample(role);draft=draft??example;
  const next=step===0?'<button type="submit" form="onboarding-access" class="auth-primary onboarding-next">Next <span aria-hidden="true">→</span></button>':`<button type="button" class="auth-primary onboarding-next" data-action="onboard-next">${step===3?'Open workspace':'Next'} <span aria-hidden="true">→</span></button>`;
@@ -30,13 +27,13 @@ export function renderOnboarding({productName,step=0,fullName='',email='',role=n
  if(step===0){
   content=`<form id="onboarding-access" class="onboarding-access"><div class="auth-fields"><label for="access-name">Name<input id="access-name" name="fullName" autocomplete="name" maxlength="80" value="${escapeHtml(fullName)}" placeholder="Your name" required></label><label for="access-email">Work email<input id="access-email" name="email" type="email" inputmode="email" autocomplete="email" value="${escapeHtml(email)}" placeholder="you@company.com" required></label><label for="access-role">Role<select id="access-role" name="role" required aria-describedby="role-preview-note"><option value="" ${role?'':'selected'} disabled>Choose your role</option>${roles.map(item=>`<option value="${item.id}" ${role===item.id?'selected':''}>${escapeHtml(item.name)}</option>`).join('')}</select></label><small id="role-preview-note">Workspace preview · permissions not enforced</small></div></form>`;
  }else if(step===1){
-  content=`<div class="onboarding-card-stack"><button type="button" class="incident-card outage-summary-card onboarding-focus-card" data-action="onboard-open" aria-label="Open Tree on line and continue">${previewCard(exampleOutage,{facts:true})}</button><div class="onboarding-stack-rest" aria-hidden="true" inert><div class="incident-card outage-summary-card">${previewCard({...exampleOutage,title:'Wire across driveway',meters:12,metersStillOut:12,workflow:'en_route',status:'Crew traveling'})}</div><div class="incident-card outage-summary-card">${previewCard({...exampleOutage,title:'Broken pole',meters:260,metersStillOut:260})}</div></div></div>`;
+  content=`<div class="onboarding-card-stack"><button type="button" class="incident-card outage-summary-card onboarding-focus-card" data-action="onboard-open" aria-label="Open Tree on line and continue">${previewCard(exampleOutage)}</button><div class="onboarding-stack-rest" aria-hidden="true" inert><div class="incident-card outage-summary-card">${previewCard({...exampleOutage,title:'Wire across driveway',meters:12,metersStillOut:12,workflow:'en_route',status:'Crew traveling'})}</div><div class="incident-card outage-summary-card">${previewCard({...exampleOutage,title:'Broken pole',meters:260,metersStillOut:260})}</div></div></div>`;
  }else if(step===2){
   content=`<div class="onboarding-compose-scene" data-onboarding-preview><div class="onboarding-muted-events" aria-hidden="true"><span>Tree reported</span><span>Crew on site</span></div><div class="onboarding-sent-preview" hidden>${renderMessage({id:'onboarding-example-message',className:'onboarding-demo-bubble chat-turn-user',label:'Example outage update preview',bodyHtml:escapeHtml(example)})}</div><div class="onboarding-composer-focus">${renderComposer({id:'onboarding-composer',label:'Practice draft',draft,placeholder:'Type your update…',voiceIcon:voiceIcon+'<span class="voice-waveform onboarding-button-waveform" aria-hidden="true">'+Array.from({length:16},(_,index)=>'<i style="--n:'+index+'"></i>').join('')+'</span><small class="onboarding-wave-example" aria-hidden="true">Voice example</small>', voiceAction:voiceAvailable?'onboard-mic':'onboard-example',voiceLabel:voiceAvailable?'Use voice':'Play example',showSubmit:false})}<span id="onboarding-voice-status" class="sr-only" role="status" aria-live="polite"></span></div></div>`;
  }else{
   const message=draft.trim()||example,effect=onboardingEffect(role,message),roleName=roles.find(item=>item.id===role)?.name||(role==='field'?'Field operations':'Dispatch');
   const author=fullName.trim()||(role==='field'?'Alex Morgan':'Morgan Ellis');
-  content=`<div class="onboarding-effect-scene" data-effect-key="${effect.key}" data-effect-value="${escapeHtml(effect.after)}" data-effect-supported="${effect.supported}"><section class="incident-card outage-summary-card onboarding-effect-card" aria-label="Tree on line current summary">${previewCard(exampleOutage,{facts:true})}</section><div class="onboarding-story-source">${renderMessage({id:'onboarding-source-update',className:'onboarding-attributed-update',label:'Original outage update',authorHtml:`<strong>${escapeHtml(author)}</strong><span> · ${escapeHtml(roleName)}</span>`,bodyHtml:escapeHtml(message),time:'10:05 AM'})}</div></div>`;
+  content=`<div class="onboarding-effect-scene" data-effect-key="${effect.key}" data-effect-value="${escapeHtml(effect.after)}" data-effect-supported="${effect.supported}"><section class="detail-summary outage-summary-block onboarding-effect-card" aria-label="Tree on line current summary"><div class="summary-layout"><div class="summary-copy"><h2 class="summary-operational-status">Tree on line</h2><p class="summary-narrative" data-story-sentence>${escapeHtml(effect.before)}</p></div><div class="summary-map-column">${mapHtml}</div></div><div class="summary-progress">${outageProgress(exampleOutage,{showStatus:true})}</div></section><div class="onboarding-story-source">${renderMessage({id:'onboarding-source-update',className:'onboarding-attributed-update',label:'Original outage update',authorHtml:`<strong>${escapeHtml(author)}</strong><span> · ${escapeHtml(roleName)}</span>`,bodyHtml:escapeHtml(message),time:'10:05 AM'})}</div></div>`;
  }
  return `<div class="auth-shell onboarding-flow"><header class="auth-topbar"><strong>${escapeHtml(productName)}</strong><span>Workspace preview</span></header><main class="onboarding-main"><div class="onboarding-frame onboarding-screen-${step}"><h1 tabindex="-1">${heading}</h1><div class="onboarding-content-area">${content}</div>${footer}</div></main></div>`;
 }
@@ -138,7 +135,7 @@ export function connectOnboardingCards(scene,{environment=window}={}){
 // wording remains attributed evidence without inventing an interpretation.
 export function connectOnboardingEffect(scene,{environment=window}={}){
  if(!scene)return ()=>{};
- const row=scene.querySelector(`[data-story-fact="${scene.dataset.effectKey}"]`),value=row?.querySelector('dd');
+ const row=scene.querySelector('[data-story-sentence]'),value=row;
  let cancelled=false;const timers=[];
  const arrive=()=>{scene.classList.add('has-source-update');scene.dataset.effectState='arrived';};
  const change=()=>{if(cancelled)return;if(value&&scene.dataset.effectSupported==='true'){value.textContent=scene.dataset.effectValue;row.classList.add('is-changed');}scene.dataset.effectState='complete';};

@@ -71,7 +71,7 @@ for(const role of roles){
  assert.equal(effect.key,role.id==='field'?'cause':'next');assert.ok(effect.supported);
  const html=renderOnboarding({productName:'Accio',roles,role:role.id,step:3,fullName:'Alex Morgan'});
  assert.ok(html.includes(example));assert.ok(html.includes('Alex Morgan'));assert.ok(html.includes(effect.after));
- const value={textContent:effect.before},row={querySelector:()=>value,classList:{add:()=>{}}},classes=new Set(),timers=[];
+ const value={textContent:effect.before,classList:{add:()=>{}}},row=value,classes=new Set(),timers=[];
  const scene={dataset:{effectKey:effect.key,effectValue:effect.after,effectSupported:'true'},querySelector:()=>row,classList:{add:name=>classes.add(name)}};
  connectOnboardingEffect(scene,{environment:{matchMedia:()=>({matches:false}),setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout:()=>{}}});
  assert.equal(value.textContent,effect.before);timers.shift()();assert.ok(classes.has('has-source-update'));assert.equal(value.textContent,effect.before);
@@ -80,3 +80,8 @@ for(const role of roles){
  assert.equal(onboardingEffect(role.id,'Different unsent words').supported,false);
 }
 console.log('Passed: one outage story, field/office examples, original attributed evidence, and source arrival before the supported summary change.');
+
+const firstStory=renderOnboarding({productName:'Accio',step:1});
+assert.ok(!firstStory.includes('Cause:'));assert.ok(!firstStory.includes('Next step:'));
+const lastStory=renderOnboarding({productName:'Accio',step:3,mapHtml:'<div id="asset-location-map"></div>'});
+assert.ok(lastStory.includes('asset-location-map'));assert.ok(lastStory.includes('summary-progress'));assert.ok(lastStory.includes('data-story-sentence'));

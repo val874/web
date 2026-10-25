@@ -1,9 +1,9 @@
-import { networkPanel, utilitySymbol } from './network-view.js?v=onboarding-shared-story229';
-import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=onboarding-shared-story229';
-import { currentDate } from './mock-data.js?v=onboarding-shared-story229';
-import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=onboarding-shared-story229';
-import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=onboarding-shared-story229';
-import { escapeHtml } from './ui-utils.js?v=onboarding-shared-story229';
+import { networkPanel, utilitySymbol } from './network-view.js?v=onboarding-summary-map230';
+import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=onboarding-summary-map230';
+import { currentDate } from './mock-data.js?v=onboarding-summary-map230';
+import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=onboarding-summary-map230';
+import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=onboarding-summary-map230';
+import { escapeHtml } from './ui-utils.js?v=onboarding-summary-map230';
 
 // One Leaflet lifecycle shared by queue, summary preview, map tab, and chat panel.
 // Callbacks read current app state; the module owns its map and playback resources.
@@ -355,7 +355,8 @@ function memberLocationDetails(item) {
 }
 
 function networkPanelMarkup(item){return networkPanel(item,crewMapContent(item),{selectedId:state.mapSelectedAsset,expanded:state.mapNetworkExpanded===true,inspected:state.mapAssetInspected===true,branchState:state.mapNetworkBranches||{},detailsHtml:memberLocationDetails(item)});}
-function assetContent(item = selected(), compact = false) {
+function assetContent(item = selected(), compact = false, {presentationOnly=false}={}) {
+  if(presentationOnly)return `<section class="asset-view summary-location-map" aria-label="Outage location"><div class="asset-map-shell"><div class="asset-map" id="asset-location-map" inert role="img" aria-label="Outage location near Rogers Road"></div></div></section>`;
   const search = faultSearchExample[item.id];
   if(!compact){const content=crewMapContent(item);if(!content.nodes.some(node=>node.id===state.mapSelectedAsset&&node.type!=='Access location'))state.mapSelectedAsset=content.defaultAssetId;}
   const choices = search?.candidates.map((candidate) => `<button type="button" class="fault-candidate ${state.focusedFaultCandidate === candidate.id ? 'selected' : ''}" data-fault-candidate="${candidate.id}" aria-pressed="${state.focusedFaultCandidate === candidate.id}"><span class="fault-candidate-letter">${candidate.id}</span><span class="fault-candidate-content"><strong>${escapeHtml(candidate.name)}${candidate.id === (item.primaryCandidate || 'A') ? ' · Primary area' : item.primaryCandidate ? ' · Initial candidate' : ''}</strong><small>${escapeHtml(item.primaryCandidate === 'B' ? candidate.id === 'B' ? 'Field observation now favors the southern lateral. Equipment failure remains unconfirmed.' : item.restoredCount ? `${item.restoredCount} northern services restored; retained as an initial candidate. No confirmed equipment failure.` : 'Initially supported by AMI clustering; no longer the primary investigation area.' : candidate.evidence + ' ' + candidate.gap)}</small></span></button>`).join('') || '';

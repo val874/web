@@ -1,6 +1,6 @@
-import { renderMessage, messageAction } from './message-view.js?v=onboarding-shared-story229';
-import { escapeHtml } from './ui-utils.js?v=onboarding-shared-story229';
-import { displayTime, minutes } from './outage-model.js?v=onboarding-shared-story229';
+import { renderMessage, messageAction } from './message-view.js?v=onboarding-summary-map230';
+import { escapeHtml } from './ui-utils.js?v=onboarding-summary-map230';
+import { displayTime, minutes } from './outage-model.js?v=onboarding-summary-map230';
 
 export const canViewMedical=role=>['dispatch','support'].includes(role);
 export function latestObservation(member){
