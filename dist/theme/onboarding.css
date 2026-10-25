@@ -70,15 +70,25 @@
 @keyframes onboarding-card-arrive { from {opacity:0;transform:translateY(14px);} to {opacity:var(--entry-opacity);transform:translateY(0);} }
 @keyframes onboarding-message-arrive { from {opacity:0;transform:translateY(20px);} to {opacity:1;transform:translateY(0);} }
 
-.onboarding-destinations { display:flex; gap:4px; padding:4px; border:1px solid var(--stone-200); border-radius:99px; width:fit-content; margin:18px 0; background:var(--white); }
-.onboarding-destinations button { min-height:44px; padding:0 18px; border:0; background:transparent; color:var(--stone-500); border-radius:99px; font-size:13px; }
-.onboarding-destinations [aria-pressed=true] { background:var(--stone-100); color:var(--stone-900); font-weight:650; }
-.onboarding-message-preview { padding:18px; border:1px solid var(--stone-200); border-radius:20px 20px 20px 5px; background:var(--stone-100); }
-.onboarding-message-preview.is-private { border-radius:22px; background:var(--white); box-shadow:0 12px 35px #1c191709; }
-.onboarding-message-preview > header { display:grid; gap:5px; margin:0 2px 16px; }
-.onboarding-message-preview strong { font-size:13px; }
-.onboarding-message-preview small { color:var(--stone-500); font-size:11px; }
-.onboarding-message-preview .composer-box { box-shadow:none; }
+.onboarding-story-facts { display:grid; gap:3px; margin:12px 0 0; font-size:11px; line-height:1.4; }
+.onboarding-story-facts > div { display:flex; flex-wrap:wrap; gap:5px; border-radius:5px; }
+.onboarding-story-facts dt { color:var(--stone-500); }
+.onboarding-story-facts dd { margin:0; font-weight:600; }
+.onboarding-card-stack .onboarding-focus-card .outage-card-progress { margin-top:16px; }
+.onboarding-effect-card { width:calc(100% - 16px); margin:0 auto; height:auto; min-height:0; padding:18px; background:var(--white); border-radius:22px; }
+.onboarding-effect-card h2 { margin:16px 0 6px; font-size:24px; line-height:1.15; }
+.onboarding-effect-card .outage-card-summary { margin:0; min-height:0; font-size:12px; }
+.onboarding-effect-card .outage-card-progress { margin-top:16px; }
+.onboarding-effect-card .journey { display:block; }
+.onboarding-story-source { margin:14px 8px 0; opacity:0; transform:translateY(12px); transition:opacity 350ms ease,transform 350ms ease; }
+.has-source-update .onboarding-story-source { opacity:1; transform:none; }
+.onboarding-attributed-update { width:100%; margin:0; }
+.onboarding-attributed-update .message-actions { display:none; }
+.onboarding-attributed-update .message-author { font-size:11px; }
+.onboarding-attributed-update .message-author > span { color:var(--stone-500); font-weight:400; }
+.onboarding-attributed-update .message-bubble { font-size:12px; padding:12px 14px; }
+.onboarding-story-facts .is-changed { animation:onboarding-summary-change 1800ms ease-out; }
+@keyframes onboarding-summary-change { 0%,25% {background:rgba(205,166,40,.2);} 100% {background:transparent;} }
 .onboarding-flow :is(input,select,textarea,button):focus-visible { outline:2px solid var(--stone-700); outline-offset:3px; }
 @media(max-width:700px){
  .onboarding-main { padding:24px 20px max(12px,env(safe-area-inset-bottom)); align-items:center; }
@@ -88,15 +98,14 @@
  .onboarding-access .auth-fields input { height:44px; font-size:16px; }
  .onboarding-access select { font-size:16px; }
  .onboarding-frame { height:calc(100dvh - 108px); grid-template-rows:84px minmax(0,1fr) 64px; }
- .onboarding-card-stack { height:370px; }
+ .onboarding-card-stack { height:100%; }
  .onboarding-card-stack .incident-card { padding:20px; }
  .onboarding-card-stack .incident-card h2 { font-size:27px; }
  .onboarding-card-stack .outage-card-etr { flex-wrap:wrap; row-gap:8px; }
  .onboarding-card-stack .card-etr-info { margin-left:auto; }
  .onboarding-flow .composer:not(.voice-composer) .composer-box { padding:16px; min-height:196px; }
- .onboarding-message-preview { padding:14px; }
- .onboarding-destinations { width:100%; box-sizing:border-box; }
- .onboarding-destinations button { flex:1; padding-inline:10px; }
+ .onboarding-effect-card { padding:16px; }
+ .onboarding-effect-card h2 { font-size:24px; }
  .onboarding-flow .auth-topbar span { font-size:10px; }
 }
 @media(max-height:650px){.onboarding-main { align-items:start; padding-top:18px; }.onboarding-frame h1{font-size:27px;}.onboarding-access{padding:18px;}.onboarding-access .auth-fields{gap:10px;}.onboarding-card-stack{height:340px;}}

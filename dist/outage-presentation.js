@@ -1,6 +1,6 @@
-import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory, etrClockLabel } from './etr-model.js?v=onboarding-voice-button228';
-import { workflowColumns } from './mock-data.js?v=onboarding-voice-button228';
-import { escapeHtml } from './ui-utils.js?v=onboarding-voice-button228';
+import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory, etrClockLabel } from './etr-model.js?v=onboarding-shared-story229';
+import { workflowColumns } from './mock-data.js?v=onboarding-shared-story229';
+import { escapeHtml } from './ui-utils.js?v=onboarding-shared-story229';
 
 // Stateless, shared outage labels, ETR formatting, cards, and progress markup.
 const workflowFor = item => item.restored ? 'restored' : item.workflow;

@@ -1,5 +1,5 @@
-import { relevantNetworkNodes } from './map-content.js?v=onboarding-voice-button228';
-import {escapeHtml} from './ui-utils.js?v=onboarding-voice-button228';
+import { relevantNetworkNodes } from './map-content.js?v=onboarding-shared-story229';
+import {escapeHtml} from './ui-utils.js?v=onboarding-shared-story229';
 // Familiar one-line device symbols. These indicate device type, not switching state.
 export function utilitySymbol(type){
  const shape={'Service location':'<path d="m3 11 9-8 9 8M5 10v11h14V10M10 21v-7h4v7"/>',Crew:'<circle cx="12" cy="7" r="3"/><path d="M6 21v-5a6 6 0 0 1 12 0v5M9 21v-5m6 5v-5"/>','Access location':'<path d="m7 2-3 20M17 2l3 20M12 3v3m0 4v4m0 4v3"/>',Feeder:'<path d="M2 12h20M17 8l5 4-5 4"/>',Substation:'<path d="M4 21V8h16v13M2 21h20M7 8V4h4v4m3 0V4h3v4M8 12v5m8-5v5M8 14h8"/>',Recloser:'<path d="M1 12h5m12 0h5"/><rect x="6" y="5" width="12" height="14" rx="1"/><path d="M10 16V8h3a2 2 0 0 1 0 4h-3m3 0 2 4"/>',Transformer:'<path d="M1 12h3m16 0h3"/><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',Fuse:'<path d="M1 12h6m10 0h6"/><rect x="7" y="7" width="10" height="10"/><path d="m9 15 6-6"/>',Switch:'<path d="M1 12h5m12 0h5"/><rect x="6" y="5" width="12" height="14"/><path d="M9 9h6m-6 6h6"/>',Pole:'<path d="M12 3v18M5 7h14M7 5v4m10-4v4"/>',Insulator:'<path d="M12 2v20M6 7h12M5 12h14M6 17h12"/>'}[type]||'<path d="M1 12h22"/><circle cx="12" cy="12" r="2"/>';

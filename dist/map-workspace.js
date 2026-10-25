@@ -1,9 +1,9 @@
-import { networkPanel, utilitySymbol } from './network-view.js?v=onboarding-voice-button228';
-import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=onboarding-voice-button228';
-import { currentDate } from './mock-data.js?v=onboarding-voice-button228';
-import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=onboarding-voice-button228';
-import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=onboarding-voice-button228';
-import { escapeHtml } from './ui-utils.js?v=onboarding-voice-button228';
+import { networkPanel, utilitySymbol } from './network-view.js?v=onboarding-shared-story229';
+import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=onboarding-shared-story229';
+import { currentDate } from './mock-data.js?v=onboarding-shared-story229';
+import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=onboarding-shared-story229';
+import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=onboarding-shared-story229';
+import { escapeHtml } from './ui-utils.js?v=onboarding-shared-story229';
 
 // One Leaflet lifecycle shared by queue, summary preview, map tab, and chat panel.
 // Callbacks read current app state; the module owns its map and playback resources.

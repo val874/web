@@ -1,17 +1,17 @@
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingCards, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=onboarding-voice-button228';
-import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=onboarding-voice-button228';
-import { applyWeatherAppearance } from './weather-background.js?v=onboarding-voice-button228';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=onboarding-voice-button228';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=onboarding-voice-button228';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=onboarding-voice-button228';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=onboarding-voice-button228';
-import { projectTimeline } from './timeline-model.js?v=onboarding-voice-button228';
-import { connectUpdatesScroll } from './updates-scroll.js?v=onboarding-voice-button228';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=onboarding-voice-button228';
-import { createTimelineRenderer } from './timeline-view.js?v=onboarding-voice-button228';
-import { escapeHtml } from './ui-utils.js?v=onboarding-voice-button228';
-import { workflowFor, workflowLabel, statusFor, outageState, etrText, etrRevision, etrRevisionMarkup, compactEta, etrAccessible, journey, cardEtr, outageProgress, mobilePinnedProgress, outageCardContents, card, estimateMinutes } from './outage-presentation.js?v=onboarding-voice-button228';
-import { createMapWorkspace } from './map-workspace.js?v=onboarding-voice-button228';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingCards, connectOnboardingEffect, onboardingExample, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=onboarding-shared-story229';
+import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=onboarding-shared-story229';
+import { applyWeatherAppearance } from './weather-background.js?v=onboarding-shared-story229';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=onboarding-shared-story229';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=onboarding-shared-story229';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=onboarding-shared-story229';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=onboarding-shared-story229';
+import { projectTimeline } from './timeline-model.js?v=onboarding-shared-story229';
+import { connectUpdatesScroll } from './updates-scroll.js?v=onboarding-shared-story229';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=onboarding-shared-story229';
+import { createTimelineRenderer } from './timeline-view.js?v=onboarding-shared-story229';
+import { escapeHtml } from './ui-utils.js?v=onboarding-shared-story229';
+import { workflowFor, workflowLabel, statusFor, outageState, etrText, etrRevision, etrRevisionMarkup, compactEta, etrAccessible, journey, cardEtr, outageProgress, mobilePinnedProgress, outageCardContents, card, estimateMinutes } from './outage-presentation.js?v=onboarding-shared-story229';
+import { createMapWorkspace } from './map-workspace.js?v=onboarding-shared-story229';
 import {
   incidents as incidentTemplates,
   responsePeople,
@@ -30,9 +30,9 @@ import {
   workflowColumns,
   messages,
   incidentBriefs,
-} from './mock-data.js?v=onboarding-voice-button228';
+} from './mock-data.js?v=onboarding-shared-story229';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=onboarding-voice-button228';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=onboarding-shared-story229';
 function readEnrichmentStore() { try { return JSON.parse(localStorage.getItem('outage-enrichment-v3') || '{}'); } catch { return {}; } }
 const enrichmentStore = readEnrichmentStore();
 const prototypeTesting = ['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('prototypeTesting');
@@ -182,7 +182,7 @@ function readProjects() {
   try { const value = JSON.parse(window.localStorage.getItem('outage-intelligence-projects') || '[]'); return Array.isArray(value) ? value.filter((item) => item && typeof item.id === 'string' && typeof item.name === 'string') : []; }
   catch { return []; }
 }
-const state = { fullName:typeof savedAccount.name==='string'?savedAccount.name:'', profileEmail:savedAccount.email||'', profileCompleted:savedAccount.profileCompleted===true, onboardingIndex:0, onboardingDraft:ONBOARDING_EXAMPLE, onboardingDraftKind:'example', onboardingDestination:'team', appearance: normalizeAppearance(savedAccount.appearance), page: savedAccount.signedIn === true ? (savedAccount.role ? 'home' : 'onboarding') : 'onboarding', rangeStart: currentDate, day: currentDate, view: 'cards', viewOverride: false, calendarOpen: false, calendarMode: 'day', calendarMonth: currentDate.slice(0, 7), calendarStart: null, outageNavOpen: true, stormStep: 0, mapPanel: window.innerWidth > 700, mapLayers: { outages: true, trucks: true, feeders: true, weather: true }, pageIndex: 0, query: '', statusFilter: 'all', sort: 'impact', selected: 'tree', focusedFaultCandidate: 'A', lastOutageView: 'detail', sidebar: false, navPeek: false, mobileNav: false, panel: false, chatContextExpanded: false, workspaceArtifact: null, workspaceContextVisible: true, chatContextTab: 'timeline', tab: 'internal', teamAction: null, personProfile: null, signedIn: savedAccount.signedIn === true, email: savedAccount.email || '', role: savedAccount.role || null, outageDrafts: savedChats.outageDrafts || {}, outageChats: savedChats.outageChats || {}, chatContexts: savedChats.chatContexts || {}, chatDrafts: savedChats.chatDrafts || [], workspaceChats: savedWorkspaceChats, activeWorkspaceChatId: savedChats.activeWorkspaceChatId || null, chatMeta: savedChats.meta || {}, summaryUpdates: savedChats.summaryUpdates || {}, memberMessages: savedMemberMessages, projects: readProjects(), activeProjectId: null, createProjectOpen: false, feedback: readFeedbackStore(), chatMenu: null, expanded: new Set(), toast: '' };
+const state = { fullName:typeof savedAccount.name==='string'?savedAccount.name:'', profileEmail:savedAccount.email||'', profileCompleted:savedAccount.profileCompleted===true, onboardingIndex:0, onboardingDraft:onboardingExample(savedAccount.role), onboardingDraftKind:'example', appearance: normalizeAppearance(savedAccount.appearance), page: savedAccount.signedIn === true ? (savedAccount.role ? 'home' : 'onboarding') : 'onboarding', rangeStart: currentDate, day: currentDate, view: 'cards', viewOverride: false, calendarOpen: false, calendarMode: 'day', calendarMonth: currentDate.slice(0, 7), calendarStart: null, outageNavOpen: true, stormStep: 0, mapPanel: window.innerWidth > 700, mapLayers: { outages: true, trucks: true, feeders: true, weather: true }, pageIndex: 0, query: '', statusFilter: 'all', sort: 'impact', selected: 'tree', focusedFaultCandidate: 'A', lastOutageView: 'detail', sidebar: false, navPeek: false, mobileNav: false, panel: false, chatContextExpanded: false, workspaceArtifact: null, workspaceContextVisible: true, chatContextTab: 'timeline', tab: 'internal', teamAction: null, personProfile: null, signedIn: savedAccount.signedIn === true, email: savedAccount.email || '', role: savedAccount.role || null, outageDrafts: savedChats.outageDrafts || {}, outageChats: savedChats.outageChats || {}, chatContexts: savedChats.chatContexts || {}, chatDrafts: savedChats.chatDrafts || [], workspaceChats: savedWorkspaceChats, activeWorkspaceChatId: savedChats.activeWorkspaceChatId || null, chatMeta: savedChats.meta || {}, summaryUpdates: savedChats.summaryUpdates || {}, memberMessages: savedMemberMessages, projects: readProjects(), activeProjectId: null, createProjectOpen: false, feedback: readFeedbackStore(), chatMenu: null, expanded: new Set(), toast: '' };
 for (const record of Object.values(state.memberMessages)) {
  if (record.schemaVersion !== MODEL_VERSION) {
   for (const message of record.sent || []) { message.status = 'Copied'; message.published = false; message.legacy = true; }
@@ -199,11 +199,11 @@ if(practice && typeof practice==='object') {
  state.onboardingIndex=Number.isInteger(practice.step)?Math.max(0,Math.min(3,practice.step)):0;
  state.onboardingDraft=typeof practice.draft==='string'?practice.draft:ONBOARDING_EXAMPLE;
  state.onboardingDraftKind=['speech','typed'].includes(practice.kind)?practice.kind:'example';
- state.onboardingDestination=practice.destination==='private'?'private':'team';
  if(typeof practice.fullName==='string')state.fullName=practice.fullName;
  if(typeof practice.email==='string')state.profileEmail=practice.email;
  if(rolesForOnboarding(practice.role))state.role=practice.role;
 }
+if(state.onboardingDraftKind==='example')state.onboardingDraft=onboardingExample(state.role);
 function rolesForOnboarding(role){return ['dispatch','field','support','leadership'].includes(role);}
 
 if (state.signedIn) {
@@ -230,7 +230,7 @@ if (state.signedIn) {
 }
 function saveNavigation() {
   try {
-    window.sessionStorage.setItem('outage-intelligence-navigation', JSON.stringify({ page: state.page, onboardingPractice:{step:state.onboardingIndex,draft:state.onboardingDraft,kind:state.onboardingDraftKind,destination:state.onboardingDestination,fullName:state.fullName,email:state.profileEmail,role:state.role}, day: state.day, rangeStart: state.rangeStart, view: state.view, viewOverride: state.viewOverride, outageNavOpen: state.outageNavOpen, selected: state.selected, lastOutageView: state.lastOutageView, chatContextExpanded: state.chatContextExpanded, chatContextTab: state.chatContextTab, chatContextWidth: state.chatContextWidth, composerDrafts: state.composerDrafts, query: state.query, statusFilter: state.statusFilter, sort: state.sort, pageIndex: state.pageIndex, activeProjectId: state.activeProjectId }));
+    window.sessionStorage.setItem('outage-intelligence-navigation', JSON.stringify({ page: state.page, onboardingPractice:{step:state.onboardingIndex,draft:state.onboardingDraft,kind:state.onboardingDraftKind,fullName:state.fullName,email:state.profileEmail,role:state.role}, day: state.day, rangeStart: state.rangeStart, view: state.view, viewOverride: state.viewOverride, outageNavOpen: state.outageNavOpen, selected: state.selected, lastOutageView: state.lastOutageView, chatContextExpanded: state.chatContextExpanded, chatContextTab: state.chatContextTab, chatContextWidth: state.chatContextWidth, composerDrafts: state.composerDrafts, query: state.query, statusFilter: state.statusFilter, sort: state.sort, pageIndex: state.pageIndex, activeProjectId: state.activeProjectId }));
   } catch { /* Navigation still works if session storage is unavailable. */ }
 }
 function saveProjects() {
@@ -678,7 +678,7 @@ function panel() {
 }
 
 function onboardingPage() {
- return renderOnboarding({productName,step:state.onboardingIndex,fullName:state.fullName,email:state.profileEmail||state.email,role:state.role,roles,draft:state.onboardingDraft,kind:state.onboardingDraftKind,destination:state.onboardingDestination,voiceAvailable:!!(window.SpeechRecognition||window.webkitSpeechRecognition),voiceIcon:icon('mic')});
+ return renderOnboarding({productName,step:state.onboardingIndex,fullName:state.fullName,email:state.profileEmail||state.email,role:state.role,roles,draft:state.onboardingDraft,kind:state.onboardingDraftKind,voiceAvailable:!!(window.SpeechRecognition||window.webkitSpeechRecognition),voiceIcon:icon('mic')});
 }
 function moveOnboarding(step,{history=true}={}) {
  state.page='onboarding';state.onboardingIndex=Math.max(0,Math.min(3,step));
@@ -922,7 +922,8 @@ function render() {
     applyWeatherAppearance(document.querySelector('#app'), state.appearance);
     sizeComposers();
     if(state.onboardingIndex===1)disconnectOnboardingPreview=connectOnboardingCards(document.querySelector('.onboarding-card-stack'));
-    if(state.onboardingIndex===2)disconnectOnboardingPreview=connectOnboardingPreview(document.querySelector('[data-onboarding-preview]'));
+    if(state.onboardingIndex===2)disconnectOnboardingPreview=connectOnboardingPreview(document.querySelector('[data-onboarding-preview]'),{example:onboardingExample(state.role)});
+    if(state.onboardingIndex===3)disconnectOnboardingPreview=connectOnboardingEffect(document.querySelector('.onboarding-effect-scene'));
     return;
   }
   const scrollLeft = document.querySelector('.main-scroll')?.scrollLeft || 0;
@@ -1251,7 +1252,7 @@ document.addEventListener('click', async (event) => {
       if (input) { input.dataset.kind = target.dataset.action === 'project-upload-chart' ? 'chart' : 'file'; input.accept = input.dataset.kind === 'chart' ? '.svg,.png,.jpg,.jpeg,.webp,.csv,image/*,text/csv' : '.pdf,.txt,.md,.csv,.svg,.png,.jpg,.jpeg,.webp,application/pdf,text/plain,text/markdown,text/csv,image/*'; input.click(); }
       break;
     }
-    case 'demo-signout': onboardingVoice.stop(); state.signedIn=false;state.email='';state.fullName='';state.profileEmail='';state.profileCompleted=false;state.role=null;state.onboardingIndex=0;state.onboardingDraft=ONBOARDING_EXAMPLE;state.onboardingDraftKind='example';state.onboardingDestination='team';state.page='onboarding';state.mobileNav=false;state.panel=false;saveDemoAccount();window.history.replaceState({accioOnboarding:0},'');render();break;
+    case 'demo-signout': onboardingVoice.stop(); state.signedIn=false;state.email='';state.fullName='';state.profileEmail='';state.profileCompleted=false;state.role=null;state.onboardingIndex=0;state.onboardingDraft=ONBOARDING_EXAMPLE;state.onboardingDraftKind='example';state.page='onboarding';state.mobileNav=false;state.panel=false;saveDemoAccount();window.history.replaceState({accioOnboarding:0},'');render();break;
     case 'change-role': state.onboardingIndex=0;state.page='onboarding';state.mobileNav=false;window.history.pushState({accioOnboarding:0},'');render();break;
     case 'onboard-next': if(state.page==='onboarding'){
       onboardingVoice.stop();
@@ -1260,8 +1261,7 @@ document.addEventListener('click', async (event) => {
     }break;
     case 'onboard-open': if(state.page==='onboarding'&&state.onboardingIndex===1)moveOnboarding(2);break;
     case 'onboard-back': if(state.page==='onboarding'&&state.onboardingIndex>0)window.history.back();break;
-    case 'onboard-team': case 'onboard-private': if(state.page==='onboarding'&&state.onboardingIndex===3){state.onboardingDestination=target.dataset.action==='onboard-private'?'private':'team';render();document.querySelector(`[data-action="${target.dataset.action}"]`)?.focus();}break;
-    case 'onboard-example': if(state.page==='onboarding'&&state.onboardingIndex===2){disconnectOnboardingPreview();onboardingVoice.example();}break;
+    case 'onboard-example': if(state.page==='onboarding'&&state.onboardingIndex===2){disconnectOnboardingPreview();onboardingVoice.example(onboardingExample(state.role));}break;
     case 'onboard-mic': if(state.page==='onboarding'&&state.onboardingIndex===2){disconnectOnboardingPreview();onboardingVoice.listen(state.onboardingDraft);}break;
     case 'panel': state.panel = true; render(); break;
     case 'panel-close': state.panel = false; render(); break;
@@ -1343,6 +1343,7 @@ document.addEventListener('submit', async (event) => {
     if(!fullName){form.elements.fullName.setCustomValidity('Enter your full name.');form.elements.fullName.reportValidity();return;}
     if(!email||!form.reportValidity()||!rolesForOnboarding(role))return;
     state.fullName=fullName;state.email=email;state.profileEmail=email;state.role=role;state.profileCompleted=true;state.signedIn=true;
+    if(state.onboardingDraftKind==='example')state.onboardingDraft=onboardingExample(role);
     saveDemoAccount();moveOnboarding(1);return;
   }
   if(event.target.id==='onboarding-composer'){

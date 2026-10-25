@@ -1,4 +1,4 @@
-import { escapeHtml } from './ui-utils.js?v=onboarding-voice-button228';
+import { escapeHtml } from './ui-utils.js?v=onboarding-shared-story229';
 
 // One surface and form renderer for chat, outage updates, prepared messages and panels.
 export const composerSurface=(content,className='')=>`<div class="composer-box ${className}">${content}</div>`;

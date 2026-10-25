@@ -1,4 +1,4 @@
-import { scenarioTemplates } from './outage-model.js?v=onboarding-voice-button228';
+import { scenarioTemplates } from './outage-model.js?v=onboarding-shared-story229';
 // Fictional outage scenarios and content used by the prototype.
 // Edit sample facts and messages here; UI behavior lives in main.js.
 
