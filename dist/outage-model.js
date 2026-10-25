@@ -1,5 +1,5 @@
-import { normalizeEtrHistory, deriveEtr } from './etr-model.js?v=prototype-core-type235';
-import { scenarios } from './scenarios/november9.js?v=prototype-core-type235';
+import { normalizeEtrHistory, deriveEtr } from './etr-model.js?v=prototype-spacing236';
+import { scenarios } from './scenarios/november9.js?v=prototype-spacing236';
 
 // Accepted synthetic records shared by every view. Scope reductions are not restorations.
 export const MODEL_VERSION = 3;

@@ -1,47 +1,29 @@
-import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-core-type235';
-import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-core-type235';
-import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-core-type235';
-import {createBrowserStorage} from './browser-storage.js?v=prototype-core-type235';
-import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-core-type235';
-import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-core-type235';
-import { createWorkspacePages } from './workspace-pages.js?v=prototype-core-type235';
-import { createCalendarViews } from './calendar-view.js?v=prototype-core-type235';
-import { createVoiceController } from './voice-controller.js?v=prototype-core-type235';
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-core-type235';
-import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-core-type235';
-import { applyWeatherAppearance } from './weather-background.js?v=prototype-core-type235';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-core-type235';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-core-type235';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-core-type235';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-core-type235';
-import { projectTimeline } from './timeline-model.js?v=prototype-core-type235';
-import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-core-type235';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-core-type235';
-import { createTimelineRenderer } from './timeline-view.js?v=prototype-core-type235';
-import { escapeHtml } from './ui-utils.js?v=prototype-core-type235';
-import { renderOutageSummary, mountOutageProgress, workflowFor, workflowLabel, statusFor, outageState, etrText, etrRevision, etrRevisionMarkup, compactEta, etrAccessible, journey, cardEtr, outageProgress, mobilePinnedProgress, outageCardContents, card, estimateMinutes } from './outage-presentation.js?v=prototype-core-type235';
-import { createMapWorkspace } from './map-workspace.js?v=prototype-core-type235';
-import {
-  incidents as incidentTemplates,
-  responsePeople,
-  currentDate,
-  serviceCaseDate,
-  serviceCase,
-  serviceMessages,
-  faultSearchMessages,
-  memberActivity,
-  memberSmsUpdates,
-  memberMessageSuggestions,
-  sampleMembers,
-  serviceMember,
-  scenarioCounts,
-  hourlyPeaks,
-  workflowColumns,
-  messages,
-  incidentBriefs,
-} from './mock-data.js?v=prototype-core-type235';
+import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-spacing236';
+import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-spacing236';
+import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-spacing236';
+import {createBrowserStorage} from './browser-storage.js?v=prototype-spacing236';
+import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-spacing236';
+import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-spacing236';
+import { createWorkspacePages } from './workspace-pages.js?v=prototype-spacing236';
+import { createCalendarViews } from './calendar-view.js?v=prototype-spacing236';
+import { createVoiceController } from './voice-controller.js?v=prototype-spacing236';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-spacing236';
+import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-spacing236';
+import { applyWeatherAppearance } from './weather-background.js?v=prototype-spacing236';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-spacing236';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-spacing236';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-spacing236';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-spacing236';
+import { projectTimeline } from './timeline-model.js?v=prototype-spacing236';
+import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-spacing236';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-spacing236';
+import { createTimelineRenderer } from './timeline-view.js?v=prototype-spacing236';
+import { escapeHtml } from './ui-utils.js?v=prototype-spacing236';
+import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-spacing236';
+import { createMapWorkspace } from './map-workspace.js?v=prototype-spacing236';
+import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-spacing236';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-core-type235';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-spacing236';
 const storage=createBrowserStorage(window);
 function readEnrichmentStore() { return storage.read('enrichment'); }
 const enrichmentStore = readEnrichmentStore();
@@ -498,9 +480,6 @@ function workspaceChat() {
   return `<main class="main-content outage-chat-main workspace-chat-main ${artifact ? 'workspace-artifact-open' : ''} ${state.workspaceContextVisible ? '' : 'workspace-summary-hidden'}"><header class="page-header chat-page-header"><button type="button" class="header-back" data-page="${project ? 'project' : 'home'}" aria-label="Back">←</button><h1>${escapeHtml(state.chatMeta[`workspace-${state.activeWorkspaceChatId}`]?.name || chat.title)}</h1>${chatNavigationActions(`workspace-${state.activeWorkspaceChatId}`)}</header><div class="outage-chat-layout workspace-chat-layout"><section class="outage-chat-thread workspace-chat-thread" aria-label="Conversation about all outages"><div class="outage-chat-scroll">${messages}</div>${composer()}</section>${state.workspaceContextVisible ? artifact || `<aside class="workspace-context-rail" aria-label="Chat context">${context}</aside>` : ''}</div></main>`;
 }
 
-function memberPendingActions(index) {
-  return `<div class="member-pending-actions"><button type="button" data-member-message-action="edit" data-member-update-index="${index}">Edit</button><button type="button" data-member-message-action="publish" data-member-update-index="${index}">Record publication confirmation</button></div>`;
-}
 function timelineNarrative(item = selected()) {
   return `<section class="timeline-updates" aria-label="Updates"><h2>Updates</h2>${messagesMarkup(item)}</section>`;
 }

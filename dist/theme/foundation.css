@@ -336,10 +336,7 @@ button:focus-visible, input:focus-visible {
 .conversation-tabs { border-color: var(--stone-200); }
 .conversation-tabs button { color: var(--stone-500); }
 .conversation-tabs button.selected { color: var(--stone-900); border-color: var(--stone-900); }
-.day-label, .message time, .message-source, .message-body small { color: var(--stone-500); }
-.message-body { border: 1px solid var(--stone-200); border-radius: 12px; background: var(--stone-100); }
-.message.member-message .message-body { border-color: var(--stone-300); background: var(--white); }
-.message.member-message .message-source { color: var(--stone-900); font-weight: var(--weight-semibold); }
+.day-label, .message time{ color: var(--stone-500); }
 .context-row { padding: 8px 10px; border: 1px solid var(--stone-200); border-radius: 999px; background: var(--white); }
 .context-row:hover { background: var(--stone-100); }
 .context-row small { color: var(--stone-500); }
@@ -417,7 +414,6 @@ button:focus-visible, input:focus-visible {
 .pinned { border: 1px solid var(--stone-200); border-radius: 16px; background: var(--stone-100); }
 .pinned h2 { letter-spacing: -.04em; }
 .pinned>small, .pinned p { color: var(--stone-500); }
-.conversation-panel .message-body { border-radius: 12px; }
 .in-panel .context-row { border: 0; border-bottom: 1px solid var(--stone-200); border-radius: 0; background: transparent; }
 .in-panel .context-row:hover { background: var(--stone-100); }
 .panel-composer { background: var(--stone-50); border-color: var(--stone-200); }

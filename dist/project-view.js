@@ -1,4 +1,4 @@
-import {escapeHtml} from './ui-utils.js?v=prototype-core-type235';
+import {escapeHtml} from './ui-utils.js?v=prototype-spacing236';
 export function createProjectPages({state,icon,activeProject}){
 const projectChartCatalog = [
   { id: 'impact', name: 'Member impact distribution', values: [56, 38, 24, 16, 10], labels: ['1', '2–5', '6–10', '11–50', '51+'] },

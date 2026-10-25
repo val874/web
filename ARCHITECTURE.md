@@ -31,6 +31,7 @@ Components must not import `main.js`. Factories receive their dependencies expli
 - Inter is declared once in `theme/typography.css`.
 - Sizes use semantic tokens: caption 12, body 14, input 16, subheading 18, title 20, heading 24, card title 28, display 32, hero 40.
 - Weights use regular/medium/semibold/bold/display tokens.
+- Content margins, padding and gaps use the shared scale in `theme/spacing.css` where applicable. Keep map coordinates, icon geometry, compact control insets and minimum touch-target dimensions distinct from content spacing.
 - Existing component styles own static layout, responsive behavior and state classes. No renderer emits custom inline CSS or `<style>` tags.
 - Runtime measurements use `setLayoutValues` with an allowlist of numeric geometry/animation values. These write scoped rules into `theme/runtime-layout.css`, not element style attributes. Detached component rules are released after renders.
 - Third-party Leaflet owns its own map positioning implementation; the app does not fork or replace it.

@@ -13,6 +13,16 @@
 | Active input and scroll state could be lost | Captured/restored text selection, unsent drafts and chat scroll position | Unit tests; unsent private draft survived rerender and refresh |
 | Component boundaries could drift | Checks for cyclic imports, entry-point dependencies, direct storage access, inline styling and typography drift | Full repository check suite |
 
+## Spacing and deletion pass
+
+- Shared spacing tokens now cover 4/8/12/16/20/24/32/40px content spacing. Existing page gutters remain 40px desktop, 28px tablet and 16px mobile. Map coordinates, icon geometry and touch-target dimensions remain explicit.
+- Removed the retired role-grid, permissions-table, old practice/onboarding and old message-stack styles after checking their class names against every application JS/HTML file. Current role selection, practice isolation and source records remain intact.
+- Removed the old timeline timestamp padding that overrode the shared bubble. A one-line desktop update went from 93px to 85px high. The 32px desktop gap still reserves room for hover actions; touch devices retain the separate 44px action targets.
+- Removed twelve unused entry-point imports and one unreachable markup helper. The check runner discovers every test module automatically.
+- Found and corrected three font shorthands that bypassed the previous longhand-only typography guard. The guard now covers shorthands too.
+- Before cache revision: CSS decreased from 266,806 to 249,924 bytes (6.3%); application JS decreased by 555 bytes. These are source bytes, not network/compression benchmarks.
+- Browser verification: desktop queue/Overview/Members/account, mobile Overview/Updates/composer/Members search and locate, Map/Connections, all current onboarding screens. No horizontal overflow at 374px; source checks cover the unchanged domain scenarios and record rules.
+
 ## Preserved
 
 - Existing browser storage keys and record formats.
@@ -25,7 +35,7 @@
 ## Remaining maintenance targets
 
 1. Split feature action branches from the central router when those features next change; keep app state ownership explicit.
-2. Retire legacy CSS only after checking every retained responsive screen. The base stylesheet is still intentionally loaded.
+2. Continue retiring legacy CSS by component with source reachability and responsive browser evidence. This pass removed the retired onboarding/message families; the retained base stylesheet still contains active queue, chat and navigation rules.
 3. Continue replacing full rerenders with local updates where a measured interaction needs it, using the retained map/member filtering patterns.
 
 See ARCHITECTURE.md and CODE_MAP.md for current ownership and contributor rules. These changes improve structure and regression protection; they do not claim that the prototype has production authentication or authorization.

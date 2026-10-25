@@ -36,6 +36,7 @@ This is a buildless static prototype. Edit `dist/`; no framework or build instal
 | Focus, scroll and retained-map identity | `dist/render-lifecycle.js` |
 | Measured geometry via owned external stylesheet rules | `dist/runtime-layout.js`, `dist/theme/runtime-layout.css` |
 | Typeface, size and weight tokens | `dist/theme/typography.css` |
+| Shared content spacing scale | `dist/theme/spacing.css` |
 
 The map and timeline factories receive explicit state/callback dependencies. They do not create a second app state or copy the canonical outage model. Map DOM/Leaflet instances are retained when their data and preview/full-screen identity are unchanged; they are disposed when the map context changes or the page closes.
 
@@ -43,7 +44,7 @@ The map and timeline factories receive explicit state/callback dependencies. The
 
 `dist/theme.css` is the ordered entry point. Its imports preserve the existing cascade:
 
-0. `theme/typography.css` — one font face and the shared type scale.
+0. `theme/typography.css`, `theme/spacing.css` — shared type and content-spacing scales.
 1. `theme/foundation.css` — font, theme tokens, base components, navigation and early page styles.
 2. `theme/account-responsive.css` — account/onboarding and baseline responsive rules.
 3. `theme/workspace.css` — outage, chat, map and project refinements.
