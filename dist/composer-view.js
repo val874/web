@@ -1,5 +1,5 @@
-import {setLayoutValues} from './runtime-layout.js?v=prototype-spacing236';
-import { escapeHtml } from './ui-utils.js?v=prototype-spacing236';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-controls237';
+import { escapeHtml } from './ui-utils.js?v=prototype-controls237';
 
 // One surface and form renderer for chat, outage updates, prepared messages and panels.
 export const composerSurface=(content,className='')=>`<div class="composer-box ${className}">${content}</div>`;

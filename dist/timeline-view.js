@@ -1,8 +1,8 @@
-import { renderMessage, updateMessageActions } from './message-view.js?v=prototype-spacing236';
-import { lifecycles, communicationsFor, equipmentFor, stamp, displayTime } from './outage-model.js?v=prototype-spacing236';
-import { serviceMessages } from './mock-data.js?v=prototype-spacing236';
-import { escapeHtml } from './ui-utils.js?v=prototype-spacing236';
-import { projectTimeline } from './timeline-model.js?v=prototype-spacing236';
+import { renderMessage, updateMessageActions } from './message-view.js?v=prototype-controls237';
+import { lifecycles, communicationsFor, equipmentFor, stamp, displayTime } from './outage-model.js?v=prototype-controls237';
+import { serviceMessages } from './mock-data.js?v=prototype-controls237';
+import { escapeHtml } from './ui-utils.js?v=prototype-controls237';
+import { projectTimeline } from './timeline-model.js?v=prototype-controls237';
 
 export function createTimelineRenderer({state, selected, modelEvents, memberMessageState, briefFor, getClock}) {
  function assetText(text,assets){

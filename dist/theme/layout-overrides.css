@@ -8,7 +8,7 @@
 
 /* View choices share the subdued selected state used by outage tabs. */
 .view-switch button.on, .mobile-view-switch button.on { background: var(--stone-100); color: var(--stone-700); font-weight: var(--weight-semibold); }
-.conversation-tabs button.selected, .context-view-tabs button.active { border-color: var(--stone-300); color: var(--stone-900); }
+.conversation-tabs button.selected{ border-color: var(--stone-300); color: var(--stone-900); }
 
 /* An open outage is a second chat column, unlike the temporary navigation overlay. */
 .outage-chat-main .outage-context { box-shadow: none; }
@@ -206,10 +206,6 @@ button { border-radius: var(--control-radius); }
 /* Full-screen overlays must not inherit the shared button shape. */
 .mobile-nav-scrim, .desktop-nav-scrim, .panel-scrim { border-radius: 0; }
 
-@media (max-width: 700px) {
-  .fault-search-brief .fault-candidate-list { grid-template-columns: 1fr; }
-}
-
 /* Keep the essential outage facts in view after the summary progress scrolls away. */
 .mobile-pinned-summary { display: none; }
 @media (max-width: 700px) {
@@ -402,8 +398,6 @@ button { border-radius: var(--control-radius); }
 
 /* Give the outage panel one consistent gutter around tabs and content. */
 .outage-context { container-type: inline-size; }
-.outage-context .context-tabs { width: calc(100% - 24px); margin: var(--space-3) var(--space-3) 0; padding: 3px; gap: 2px; }
-.outage-context .context-tabs button { min-height: 30px; padding: 0 var(--space-2); }
 .outage-context .context-view { padding: var(--space-3) var(--space-3) var(--space-5); }
 .outage-context .context-view:has(> .full-outage-map) { padding: 0; }
 .outage-context .context-view .outage-summary-block { padding: 14px; }

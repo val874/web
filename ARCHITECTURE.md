@@ -19,6 +19,7 @@ Components must not import `main.js`. Factories receive their dependencies expli
 | Migrations | `storage-migrations.js` | Existing targeted migration rules; idempotent fixture seeding |
 | Session/navigation restoration | `navigation-state.js` | Validates saved values and projects a snapshot of app state |
 | Shared card/summary/ETR | `outage-presentation.js` | Derives view data from the shared model; escapes text |
+| Member controls | `member-controller.js` | Receives shared state/render/document; owns no global listeners or record copies |
 | Messages/composer | `message-view.js`, `composer-view.js` | Shared surfaces across chat, Updates, and communications |
 | Voice | `voice-controller.js` | Owns capture, recognition, animation and example timers; stop releases resources |
 | Map provider loading | `map-library.js` | One lazy load, shared in-flight request, retry after failure |

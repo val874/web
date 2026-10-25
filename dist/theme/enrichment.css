@@ -3,12 +3,11 @@
 .example-clock select, .member-list-heading select, .map-asset-selector select { padding:6px 10px; border:1px solid var(--stone-200); border-radius:18px; background:var(--white); color:var(--stone-700); font:inherit; }
 .queue-clock { flex:none; padding:var(--space-2) var(--space-8) 0; }
 .queue-clock .example-clock { justify-content:flex-end; margin:0; border:0; padding:0; }
-.event-title { margin:0 0 5px; font-size:var(--text-body); line-height:1.4; }
 .event-consequences { display:grid; gap:var(--space-1); margin-top:var(--space-2); font-size:var(--text-caption); color:var(--stone-700); }
 .event-communication-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-top:var(--space-2); font-size:var(--text-caption); color:var(--stone-500); }
 .event-status { display:inline-flex; padding:2px 7px; border:1px solid var(--stone-300); border-radius:20px; color:var(--stone-700); background:var(--white); }
 .event-details { margin-top:10px; font-size:var(--text-caption); }
-.event-details summary, .member-sms summary { cursor:pointer; color:var(--stone-500); font-size:var(--text-caption); }
+.event-details summary{ cursor:pointer; color:var(--stone-500); font-size:var(--text-caption); }
 .event-details[open] { padding-top:10px; border-top:1px solid var(--stone-200); }
 .event-details blockquote { margin:var(--space-2) 0; padding:var(--space-2) var(--space-3); border-left:2px solid var(--stone-300); white-space:pre-wrap; color:var(--stone-900); }
 .event-details h4 { margin:var(--space-3) 0 5px; font-size:var(--text-caption); }
@@ -23,7 +22,6 @@
 .summary-correction-form input, .summary-correction-form textarea { width:100%; box-sizing:border-box; padding:var(--space-2); border:1px solid var(--stone-300); border-radius:12px; background:var(--white); font:inherit; }
 .member-communications { margin-top:18px; }
 .member-communications .member-sms-list{margin-top:10px;}
-.member-communications .member-sms small{display:block;font-size:var(--text-caption);color:var(--stone-500);line-height:1.5;}
 .member-list-heading { flex-wrap:wrap; gap:10px; }
 .member-paging { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:var(--space-4); font-size:var(--text-caption); color:var(--stone-500); }
 .member-record .quiet-action { margin-top:10px; }
@@ -54,21 +52,10 @@
 .map-device-symbol.is-affected{color:#1c1917;}.map-device-symbol.is-restored{color:#52775e;}.map-device-symbol.is-suspected{color:#9a6b32;}
 .map-device-symbol.is-selected .device-symbol-surface{background:#eceae5;color:#292524;box-shadow:none;}
 .summary-location-map .map-device-symbol .utility-symbol{width:18px;height:18px;}
-.network-asset-label { background:none; border:0; }
-.network-asset-label span { display:inline-block; padding:5px var(--space-2); border:1px solid #d6d3d1; border-radius:8px; background:#fffffff5; color:#44403c; font:var(--weight-semibold) var(--text-caption)/1.3 var(--font-sans); white-space:normal; width:100%; box-sizing:border-box; box-shadow:0 2px 5px #1c19170c; }
-.network-asset-label b,.network-asset-label small,.crew-work-label b,.crew-work-label small{display:block;}
-.network-asset-label small{font-size:var(--text-caption);line-height:1.35;font-weight:var(--weight-regular);margin-top:2px;}
-.network-asset-label.is-affected span{border-color:#78716c;}
-.network-asset-label.is-suspected span{border-color:#b89a71;border-style:dashed;}
-.crew-work-label span{display:block;background:#1c1917;color:white;padding:7px 9px;border-radius:9px;font:var(--weight-semibold) var(--text-caption)/1.3 var(--font-sans);}
-.crew-work-label small{font-size:var(--text-caption);font-weight:var(--weight-regular);margin-top:3px;}
-.network-asset-label.is-restored span { border-color:#a8b8aa; color:#42604a; }
-.asset-circuit,.asset-detail-card small { color:var(--stone-500); font-size:var(--text-caption); }
-.asset-condition { font-size:var(--text-body); line-height:1.5; margin:10px 0; }
-.asset-detail-card .asset-related-update { display:block; border-radius:999px; padding:var(--space-2) 0; color:var(--stone-900); font-size:var(--text-caption); text-align:left; }
+.asset-detail-card small{ color:var(--stone-500); font-size:var(--text-caption); }
 .full-outage-map .fault-map-options { top:66px; max-height:30%; }
 
-@media(max-width:700px) { .network-asset-label span {font-size:var(--text-caption);} .full-outage-map .fault-map-options {max-height:25%;} }
+@media(max-width:700px) { .full-outage-map .fault-map-options {max-height:25%;} }
 
 /* Operational conversation headers share one timestamp across screen sizes. */
 .update-author {display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);margin-bottom:7px;font-size:var(--text-caption);line-height:1.4;}
@@ -143,20 +130,10 @@
 .network-tree,.network-tree ul{list-style:none;padding:0;margin:0;}
 .network-tree ul{margin-left:7px;padding-left:var(--space-2);border-left:1px solid var(--stone-300);}
 .network-node{position:relative;}.network-tree ul>.network-node:before{content:"";position:absolute;top:19px;left:-8px;width:8px;border-top:1px solid var(--stone-300);}
-.network-branch-summary{display:flex;align-items:center;list-style:none;cursor:pointer;}
-.network-branch-summary::-webkit-details-marker{display:none;}
-.network-branch-summary>.network-node-row{flex:1;min-width:0;width:auto;}
-.network-branch-chevron{flex:none;width:16px;margin-right:var(--space-1);color:var(--stone-500);font-size:var(--text-input);transform:rotate(-90deg);}
-[data-network-branch][open]>.network-branch-summary>.network-branch-chevron{transform:none;}
-.network-branch-summary:focus-visible{outline:2px solid var(--stone-500);outline-offset:2px;border-radius:8px;}
 .network-node-row{display:flex;align-items:center;gap:var(--space-2);width:100%;min-height:38px;padding:var(--space-2) 0;box-sizing:border-box;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;}
 .network-node-row>span{min-width:0;flex:1;}.network-node-row strong{font-size:var(--text-caption);font-weight:var(--weight-semibold);line-height:1.4;display:block;}.network-node-row small .network-fault-condition{color:var(--stone-700);font-weight:var(--weight-semibold);}.network-node-row small{display:block;font-size:var(--text-caption);color:var(--stone-500);line-height:1.4;margin-top:3px;}.network-node-row em{font-size:var(--text-caption);font-style:normal;white-space:normal;max-width:125px;text-align:right;margin-top:2px;}
 .network-node-row:hover:not([aria-pressed="true"]){background:transparent;color:var(--stone-900);}.network-node-row[aria-pressed="true"]{background:var(--stone-100);}.network-node-row[aria-pressed="true"]{box-shadow:none;}
 .network-node.is-restored>.network-node-row em,.network-node.is-restored>details>summary>.network-node-row em{color:var(--restored-ink);}.network-node.is-suspected>.network-node-row>.utility-symbol,.network-node.is-suspected>details>summary>.network-node-row>.utility-symbol{color:#9a6b32;}
-.network-route-note{display:block;font-size:var(--text-caption);line-height:1.4;color:var(--stone-500);margin:6px 0 0 30px;}
-.map-network-panel[open] .network-route-note{display:none;}
-.network-provenance{display:block;font-size:var(--text-caption);line-height:1.4;color:var(--stone-500);margin:5px 0 0;}
-.network-current .network-asset-context{margin:3px 0 7px;font-size:var(--text-caption);}.network-evidence{margin-top:var(--space-2);font-size:var(--text-caption);}.network-evidence>summary{cursor:pointer;color:var(--stone-500);}
 
 .map-network-panel .asset-detail-card dd button{border-radius:4px;text-decoration:underline;text-underline-offset:2px;font-size:var(--text-caption);padding:2px;}
 @container mapCanvas (max-width:700px){
@@ -173,5 +150,4 @@
 
 /* Geographic callouts identify operations only; equipment detail stays in the tree. */
 .map-operational-label span{display:block;width:max-content;max-width:200px;box-sizing:border-box;padding:6px 9px;border:1px solid #d6d3d1;border-radius:999px;background:#fffffff5;color:#44403c;font:var(--weight-semibold) var(--text-caption)/1.4 var(--font-sans);white-space:nowrap;box-shadow:0 1px 5px #1c191714;}
-.map-operational-label.crew-work-label span{background:#1c1917;color:white;border-color:#1c1917;}
 .map-device-symbol.is-restored{opacity:.55;}.map-device-symbol.is-selected{opacity:1;}

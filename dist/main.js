@@ -1,29 +1,30 @@
-import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-spacing236';
-import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-spacing236';
-import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-spacing236';
-import {createBrowserStorage} from './browser-storage.js?v=prototype-spacing236';
-import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-spacing236';
-import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-spacing236';
-import { createWorkspacePages } from './workspace-pages.js?v=prototype-spacing236';
-import { createCalendarViews } from './calendar-view.js?v=prototype-spacing236';
-import { createVoiceController } from './voice-controller.js?v=prototype-spacing236';
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-spacing236';
-import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-spacing236';
-import { applyWeatherAppearance } from './weather-background.js?v=prototype-spacing236';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-spacing236';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-spacing236';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-spacing236';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-spacing236';
-import { projectTimeline } from './timeline-model.js?v=prototype-spacing236';
-import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-spacing236';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-spacing236';
-import { createTimelineRenderer } from './timeline-view.js?v=prototype-spacing236';
-import { escapeHtml } from './ui-utils.js?v=prototype-spacing236';
-import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-spacing236';
-import { createMapWorkspace } from './map-workspace.js?v=prototype-spacing236';
-import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-spacing236';
+import {createMemberControls} from './member-controller.js?v=prototype-controls237';
+import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-controls237';
+import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-controls237';
+import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-controls237';
+import {createBrowserStorage} from './browser-storage.js?v=prototype-controls237';
+import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-controls237';
+import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-controls237';
+import { createWorkspacePages } from './workspace-pages.js?v=prototype-controls237';
+import { createCalendarViews } from './calendar-view.js?v=prototype-controls237';
+import { createVoiceController } from './voice-controller.js?v=prototype-controls237';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-controls237';
+import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-controls237';
+import { applyWeatherAppearance } from './weather-background.js?v=prototype-controls237';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-controls237';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-controls237';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-controls237';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-controls237';
+import { projectTimeline } from './timeline-model.js?v=prototype-controls237';
+import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-controls237';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-controls237';
+import { createTimelineRenderer } from './timeline-view.js?v=prototype-controls237';
+import { escapeHtml } from './ui-utils.js?v=prototype-controls237';
+import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-controls237';
+import { createMapWorkspace } from './map-workspace.js?v=prototype-controls237';
+import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-controls237';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-spacing236';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-controls237';
 const storage=createBrowserStorage(window);
 function readEnrichmentStore() { return storage.read('enrichment'); }
 const enrichmentStore = readEnrichmentStore();
@@ -778,6 +779,7 @@ document.addEventListener('keydown', (event) => {
   const expandedMap = document.querySelector('.asset-map-shell.is-maximized');
   if (event.key === 'Escape' && expandedMap) { expandedMap.querySelector('.map-maximize')?.click(); expandedMap.querySelector('.map-maximize')?.focus(); }
 });
+const memberControls=createMemberControls({state,render,document});
 state.updateRatings=storage.read('ratings');
 document.addEventListener('toggle',event=>{if(event.target.matches?.('.message-source-popover')&&event.newState==='open')positionMessageSources(event.target);},true);
 document.addEventListener('click', async (event) => {
@@ -804,12 +806,7 @@ document.addEventListener('click', async (event) => {
    if(!member?.coordinates)return;
    inspectMapMember(state,member.id);if(!mapWorkspace.updateSelection({focusMember:true}))render();return;
   }
-  if(target.dataset.memberFilterOpen){state.memberFilterOpen=state.memberFilterOpen===target.dataset.memberFilterOpen?null:target.dataset.memberFilterOpen;render();document.querySelector('#member-filter-popover input')?.focus();return;}
-  if(target.hasAttribute('data-member-filter-close')){state.memberFilterOpen=null;render();return;}
-  if(target.hasAttribute('data-member-clear')){state.memberFilters={};state.memberQuery='';state.memberFilterOpen=null;state.memberPage=0;render();return;}
-  if(target.dataset.memberFilterRemove){const key=target.dataset.memberFilterRemove;state.memberFilters[key]=state.memberFilters[key].filter(v=>v!==target.dataset.filterValue);state.memberPage=0;render();return;}
-  if(target.dataset.memberSort||target.hasAttribute('data-member-sort-direction')){const current=state.memberSort||{key:'name',direction:'asc'};const key=target.dataset.memberSort||current.key;state.memberSort={key,direction:current.key===key&&current.direction==='asc'?'desc':'asc'};state.memberPage=0;render();return;}
-  if(target.dataset.memberPage!==undefined) {state.memberPage=Math.max(0,Number(target.dataset.memberPage));render();return;}
+  if(memberControls.click(target))return;
   if (target.dataset.memberMessageAction) {
     if (state.role !== 'dispatch') return;
     const item = selected();
@@ -1127,14 +1124,7 @@ document.addEventListener('change', (event) => {
    if(selected().detected===false) {state.selected=incidents.find(item=>item.detected!==false)?.id || 'tree';state.chatContextTab='timeline';}
    state.focusedFaultCandidate=selected().primaryCandidate || 'A';saveEnrichment();render();return;
   }
-  if(event.target.matches('[data-member-filter]')) {
-   const key=event.target.dataset.memberFilter,value=event.target.value;
-   if(key==='medical'&&!['dispatch','support'].includes(state.role))return;
-   const filters=state.memberFilters||={},values=new Set(filters[key]||[]);
-   event.target.checked?values.add(value):values.delete(value);filters[key]=[...values];state.memberPage=0;render();
-   [...document.querySelectorAll('[data-member-filter]')].find(el=>el.value===value)?.focus();return;
-  }
-  if(event.target.matches('[data-member-sort-select]')){state.memberSort={key:event.target.value,direction:state.memberSort?.direction||'asc'};state.memberPage=0;render();return;}
+  if(memberControls.change(event.target))return;
   if (event.target.id === 'project-file-input') {
     const file = event.target.files?.[0];
     const project = activeProject();
@@ -1163,7 +1153,7 @@ document.addEventListener('change', (event) => {
   }
 });
 document.addEventListener('keydown', (event) => {
-  if(event.key==='Escape'&&state.memberFilterOpen){state.memberFilterOpen=null;render();return;}
+  if(memberControls.keydown(event))return;
   if (event.key === 'Escape' && state.calendarOpen) { state.calendarOpen = false; state.calendarStart = null; render(); document.querySelector(window.matchMedia('(max-width:700px)').matches ? '.mobile-date-picker .home-date-trigger' : '.home-date-picker .home-date-trigger')?.focus(); }
   if (event.target.id === 'message-input' && event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
     event.preventDefault();
@@ -1173,7 +1163,7 @@ document.addEventListener('keydown', (event) => {
 document.addEventListener('input', (event) => {
   if(event.target.closest('#onboarding-access')){event.target.setCustomValidity?.('');if(event.target.name==='fullName')state.fullName=event.target.value;if(event.target.name==='email')state.profileEmail=event.target.value;if(event.target.name==='role')state.role=event.target.value;saveNavigation();return;}
   if(event.target.id==='onboarding-composer-input'){onboardingVoice.stop();const status=document.querySelector('#onboarding-voice-status');if(status)status.textContent='Draft edited · ready to continue';state.onboardingDraft=event.target.value;state.onboardingDraftKind='typed';const label=document.querySelector('.onboarding-example-label');if(label)label.textContent='Your draft · Tree on line';saveNavigation();sizeComposers();return;}
-  if(event.target.matches('[data-enriched-member-search]')) {const cursor=event.target.selectionStart;state.memberQuery=event.target.value;state.memberPage=0;render();const next=document.querySelector('[data-enriched-member-search]');next?.focus();return;}
+  if(memberControls.input(event.target))return;
   if (event.target.id === 'voice-transcript') {
     if (voiceController.session?.demoTimer) { clearInterval(voiceController.session.demoTimer); voiceController.session.demoTimer = null; voiceController.session.form.classList.remove('is-demo'); voiceStatus('Edited transcript · ready to send.', 'ready'); }
     updateVoiceSend(); return;

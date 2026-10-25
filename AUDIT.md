@@ -23,6 +23,15 @@
 - Before cache revision: CSS decreased from 266,806 to 249,924 bytes (6.3%); application JS decreased by 555 bytes. These are source bytes, not network/compression benchmarks.
 - Browser verification: desktop queue/Overview/Members/account, mobile Overview/Updates/composer/Members search and locate, Map/Connections, all current onboarding screens. No horizontal overflow at 374px; source checks cover the unchanged domain scenarios and record rules.
 
+## Member controller and map/context CSS pass
+
+- Member search, filter popovers/chips, sort controls, paging and Escape handling now live in `member-controller.js`, with explicit state/render/document dependencies. The app still owns state and delegated listeners. Data selection remains in the existing member model.
+- Fixed a fresh-state filter bug: the first checkbox could mutate a temporary fallback object instead of assigning `state.memberFilters`. Added a regression check that verifies the first selection actually filters the member records.
+- Preserved OR within a filter, AND across filters, priority visibility, page resets, desktop/mobile sort direction and focus after renders. Popover focus restoration now matches both the filter key and value.
+- Removed 193 obsolete selector branches covering 48 retired map labels, old asset summaries, chat context sections and member communication controls. Verified absent class names against all application JS/HTML and inspected dynamic map class construction before deleting.
+- Before cache revision, CSS decreased by 17,869 bytes (7.2%); the explicit member controller adds a net 636 JS bytes. Combined application CSS/JS is about 17.2 KB smaller. These are source-size figures.
+- Browser checks: fresh desktop status filter = 100 matching members; adding Restored = 420; Clear all restores 420. Mobile filter, Escape, sort and search combine to locate Member 420 without changing outage-wide totals. Locate on map, member-to-network return, expanded hierarchy and desktop private summary retain their layouts. No horizontal overflow at 374px.
+
 ## Preserved
 
 - Existing browser storage keys and record formats.

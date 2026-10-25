@@ -19,6 +19,7 @@ This is a buildless static prototype. Edit `dist/`; no framework or build instal
 | Expandable map network schematic and utility device symbols | `dist/network-view.js` |
 | Map preview/full screen, labels, geometry, persistent selection, member service card, Leaflet lifecycle | `dist/map-workspace.js` |
 | Updates bubbles, source disclosures, original reports and correction forms | `dist/timeline-view.js` |
+| Member search/filter/sort/paging interactions | `dist/member-controller.js` |
 | Compact member cards, conditional evidence, search/status filtering | `dist/member-view.js` |
 | Chronological event projection, communication grouping, milestones and attribution | `dist/timeline-model.js` |
 | Updates viewport and jump-to-latest button lifecycle | `dist/updates-scroll.js` |
