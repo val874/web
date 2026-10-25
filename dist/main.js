@@ -1,17 +1,17 @@
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingCards, connectOnboardingEffect, onboardingExample, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=onboarding-replacement231';
-import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=onboarding-replacement231';
-import { applyWeatherAppearance } from './weather-background.js?v=onboarding-replacement231';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=onboarding-replacement231';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=onboarding-replacement231';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=onboarding-replacement231';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=onboarding-replacement231';
-import { projectTimeline } from './timeline-model.js?v=onboarding-replacement231';
-import { connectUpdatesScroll } from './updates-scroll.js?v=onboarding-replacement231';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=onboarding-replacement231';
-import { createTimelineRenderer } from './timeline-view.js?v=onboarding-replacement231';
-import { escapeHtml } from './ui-utils.js?v=onboarding-replacement231';
-import { workflowFor, workflowLabel, statusFor, outageState, etrText, etrRevision, etrRevisionMarkup, compactEta, etrAccessible, journey, cardEtr, outageProgress, mobilePinnedProgress, outageCardContents, card, estimateMinutes } from './outage-presentation.js?v=onboarding-replacement231';
-import { createMapWorkspace } from './map-workspace.js?v=onboarding-replacement231';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingCards, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=onboarding-weather-reveal232';
+import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=onboarding-weather-reveal232';
+import { applyWeatherAppearance } from './weather-background.js?v=onboarding-weather-reveal232';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=onboarding-weather-reveal232';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=onboarding-weather-reveal232';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=onboarding-weather-reveal232';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=onboarding-weather-reveal232';
+import { projectTimeline } from './timeline-model.js?v=onboarding-weather-reveal232';
+import { connectUpdatesScroll } from './updates-scroll.js?v=onboarding-weather-reveal232';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=onboarding-weather-reveal232';
+import { createTimelineRenderer } from './timeline-view.js?v=onboarding-weather-reveal232';
+import { escapeHtml } from './ui-utils.js?v=onboarding-weather-reveal232';
+import { workflowFor, workflowLabel, statusFor, outageState, etrText, etrRevision, etrRevisionMarkup, compactEta, etrAccessible, journey, cardEtr, outageProgress, mobilePinnedProgress, outageCardContents, card, estimateMinutes } from './outage-presentation.js?v=onboarding-weather-reveal232';
+import { createMapWorkspace } from './map-workspace.js?v=onboarding-weather-reveal232';
 import {
   incidents as incidentTemplates,
   responsePeople,
@@ -30,9 +30,9 @@ import {
   workflowColumns,
   messages,
   incidentBriefs,
-} from './mock-data.js?v=onboarding-replacement231';
+} from './mock-data.js?v=onboarding-weather-reveal232';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=onboarding-replacement231';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=onboarding-weather-reveal232';
 function readEnrichmentStore() { try { return JSON.parse(localStorage.getItem('outage-enrichment-v3') || '{}'); } catch { return {}; } }
 const enrichmentStore = readEnrichmentStore();
 const prototypeTesting = ['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('prototypeTesting');
@@ -182,7 +182,7 @@ function readProjects() {
   try { const value = JSON.parse(window.localStorage.getItem('outage-intelligence-projects') || '[]'); return Array.isArray(value) ? value.filter((item) => item && typeof item.id === 'string' && typeof item.name === 'string') : []; }
   catch { return []; }
 }
-const state = { fullName:typeof savedAccount.name==='string'?savedAccount.name:'', profileEmail:savedAccount.email||'', profileCompleted:savedAccount.profileCompleted===true, onboardingIndex:0, onboardingDraft:onboardingExample(savedAccount.role), onboardingDraftKind:'example', appearance: normalizeAppearance(savedAccount.appearance), page: savedAccount.signedIn === true ? (savedAccount.role ? 'home' : 'onboarding') : 'onboarding', rangeStart: currentDate, day: currentDate, view: 'cards', viewOverride: false, calendarOpen: false, calendarMode: 'day', calendarMonth: currentDate.slice(0, 7), calendarStart: null, outageNavOpen: true, stormStep: 0, mapPanel: window.innerWidth > 700, mapLayers: { outages: true, trucks: true, feeders: true, weather: true }, pageIndex: 0, query: '', statusFilter: 'all', sort: 'impact', selected: 'tree', focusedFaultCandidate: 'A', lastOutageView: 'detail', sidebar: false, navPeek: false, mobileNav: false, panel: false, chatContextExpanded: false, workspaceArtifact: null, workspaceContextVisible: true, chatContextTab: 'timeline', tab: 'internal', teamAction: null, personProfile: null, signedIn: savedAccount.signedIn === true, email: savedAccount.email || '', role: savedAccount.role || null, outageDrafts: savedChats.outageDrafts || {}, outageChats: savedChats.outageChats || {}, chatContexts: savedChats.chatContexts || {}, chatDrafts: savedChats.chatDrafts || [], workspaceChats: savedWorkspaceChats, activeWorkspaceChatId: savedChats.activeWorkspaceChatId || null, chatMeta: savedChats.meta || {}, summaryUpdates: savedChats.summaryUpdates || {}, memberMessages: savedMemberMessages, projects: readProjects(), activeProjectId: null, createProjectOpen: false, feedback: readFeedbackStore(), chatMenu: null, expanded: new Set(), toast: '' };
+const state = { fullName:typeof savedAccount.name==='string'?savedAccount.name:'', profileEmail:savedAccount.email||'', profileCompleted:savedAccount.profileCompleted===true, onboardingIndex:0, onboardingDraft:onboardingExample(savedAccount.role), onboardingDraftKind:'example', appearance: normalizeAppearance(savedAccount.appearance||{theme:'weather'}), page: savedAccount.signedIn === true ? (savedAccount.role ? 'home' : 'onboarding') : 'onboarding', rangeStart: currentDate, day: currentDate, view: 'cards', viewOverride: false, calendarOpen: false, calendarMode: 'day', calendarMonth: currentDate.slice(0, 7), calendarStart: null, outageNavOpen: true, stormStep: 0, mapPanel: window.innerWidth > 700, mapLayers: { outages: true, trucks: true, feeders: true, weather: true }, pageIndex: 0, query: '', statusFilter: 'all', sort: 'impact', selected: 'tree', focusedFaultCandidate: 'A', lastOutageView: 'detail', sidebar: false, navPeek: false, mobileNav: false, panel: false, chatContextExpanded: false, workspaceArtifact: null, workspaceContextVisible: true, chatContextTab: 'timeline', tab: 'internal', teamAction: null, personProfile: null, signedIn: savedAccount.signedIn === true, email: savedAccount.email || '', role: savedAccount.role || null, outageDrafts: savedChats.outageDrafts || {}, outageChats: savedChats.outageChats || {}, chatContexts: savedChats.chatContexts || {}, chatDrafts: savedChats.chatDrafts || [], workspaceChats: savedWorkspaceChats, activeWorkspaceChatId: savedChats.activeWorkspaceChatId || null, chatMeta: savedChats.meta || {}, summaryUpdates: savedChats.summaryUpdates || {}, memberMessages: savedMemberMessages, projects: readProjects(), activeProjectId: null, createProjectOpen: false, feedback: readFeedbackStore(), chatMenu: null, expanded: new Set(), toast: '' };
 for (const record of Object.values(state.memberMessages)) {
  if (record.schemaVersion !== MODEL_VERSION) {
   for (const message of record.sent || []) { message.status = 'Copied'; message.published = false; message.legacy = true; }
@@ -904,7 +904,9 @@ function postComposerMessage(body, { panel = false, voice = false, contextUpdate
 
 let disconnectUpdatesScroll=()=>{};
 function render() {
-  applyAppearance(state.appearance);
+  const onboarding=['signin','onboarding','intro','setup'].includes(state.page);
+  const activeAppearance=onboarding?{...state.appearance,theme:'weather'}:state.appearance;
+  applyAppearance(activeAppearance);
   const oldUpdates=document.querySelector('[data-updates-outage]');
   const oldScroller=oldUpdates?.querySelector(':scope > .detail-content');
   const savedUpdateScroll=state.page==='detail'&&oldUpdates?.dataset.updatesOutage===state.selected&&oldScroller?{top:oldScroller.scrollTop,bottom:oldScroller.scrollHeight-oldScroller.clientHeight-oldScroller.scrollTop<80}:null;
@@ -919,7 +921,7 @@ function render() {
   mapWorkspace.dispose();
   if (state.page === 'signin' || state.page === 'onboarding' || state.page === 'intro' || state.page === 'setup') {
     document.querySelector('#app').innerHTML = onboardingPage();
-    applyWeatherAppearance(document.querySelector('#app'), state.appearance);
+    applyWeatherAppearance(document.querySelector('#app'), activeAppearance);
     sizeComposers();
     if(state.onboardingIndex===1)disconnectOnboardingPreview=connectOnboardingCards(document.querySelector('.onboarding-card-stack'));
     if(state.onboardingIndex===2)disconnectOnboardingPreview=connectOnboardingPreview(document.querySelector('[data-onboarding-preview]'),{example:onboardingExample(state.role)});
@@ -950,7 +952,8 @@ function render() {
     }
   }
   document.querySelector('#app').replaceChildren(next.content);
-  applyWeatherAppearance(document.querySelector('#app'), state.appearance);
+  applyWeatherAppearance(document.querySelector('#app'), activeAppearance);
+  if(state.workspaceEntrance){state.workspaceEntrance=false;revealWorkspace(document.querySelector('#app'));document.querySelector('.page-header h1')?.focus({preventScroll:true});}
   sizeMobileDateHeader();
   if (state.navPeek) document.querySelector('#app-sidebar')?.addEventListener('mouseleave', () => {
     if (state.navPeek && !state.sidebar) { state.navPeek = false; render(); }

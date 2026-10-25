@@ -1,8 +1,8 @@
-import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory } from './etr-model.js?v=onboarding-replacement231';
-import { escapeHtml } from './ui-utils.js?v=onboarding-replacement231';
-import { renderMessage } from './message-view.js?v=onboarding-replacement231';
-import { renderComposer } from './composer-view.js?v=onboarding-replacement231';
-import { outageCardContents, outageProgress } from './outage-presentation.js?v=onboarding-replacement231';
+import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory } from './etr-model.js?v=onboarding-weather-reveal232';
+import { escapeHtml } from './ui-utils.js?v=onboarding-weather-reveal232';
+import { renderMessage } from './message-view.js?v=onboarding-weather-reveal232';
+import { renderComposer } from './composer-view.js?v=onboarding-weather-reveal232';
+import { outageCardContents, outageProgress } from './outage-presentation.js?v=onboarding-weather-reveal232';
 
 export const ONBOARDING_EXAMPLE='We found a broken insulator near Rogers Road. The replacement is on Truck 357.';
 export const ONBOARDING_OFFICE_EXAMPLE='Truck 357 is bringing the replacement to Rogers Road.';
@@ -15,21 +15,20 @@ export const ONBOARDING_HEADINGS=['Set up your access.','See what’s going on w
 const exampleOutage={id:'onboarding-example',title:'Tree on line',workflow:'repairing',meters:850,metersStillOut:850,status:'Repair underway near Rogers Road',etr:'10:40',etrType:'confirmed',etrUpdatedAt:'09:45',asOf:'10:05',outageStartedAt:'08:50'};
 function previewCard(item){
  // One interactive card, without the workspace's nested ETR tooltip control.
- return outageCardContents(item,'h2').replace(/ tabindex="0" role="button"/g,'').replace(/ data-etr-[\w-]+="[^"]*"/g,'').replace(/ aria-expanded="false"/g,'');
+ return outageCardContents(item,'h2').replace(/ tabindex="0" role="button"/g,'').replace(/ data-etr-[\w-]+="[^"]*"/g,'').replace(/ aria-expanded="false"/g,'').replace(/ title="[^"]*"/g,'').replace(/<span class="card-etr-tooltip"[^>]*>[\s\S]*?<\/span>/g,'');
 }
-// This isolated demo is operational progress, not an accelerated ETR clock.
+// A materials delivery changes the narrative, not the outage stage or ETR.
 function replacementProgress(){
- const bar='<div class="journey onboarding-stage-timeline" role="img" aria-label="Waiting for materials" data-story-bar><div class="phase-bar"><span class="phase" style="flex:1;--elapsed:100%"></span><span class="phase" data-story-stage-fill style="flex:1;--elapsed:0%"></span><span class="phase" style="flex:1;--elapsed:0%"></span></div></div>';
- return outageProgress(exampleOutage).replace('<span class="outage-progress-identity">','<span class="outage-progress-identity"><span class="outage-state" data-story-stage>Waiting for materials</span>').replace(/<div class="journey[\s\S]*$/,bar+'</div>');
+ return outageProgress({...exampleOutage,workflow:'awaiting',awaitingReason:'materials'},{showStatus:true});
 }
 export function renderOnboarding({productName,step=0,fullName='',email='',role=null,roles=[],draft,kind='example',voiceAvailable=false,voiceIcon=''}) {
  const heading=ONBOARDING_HEADINGS[step];
  const example=onboardingExample(role);draft=draft??example;
- const next=step===0?'<button type="submit" form="onboarding-access" class="auth-primary onboarding-next">Next <span aria-hidden="true">→</span></button>':`<button type="button" class="auth-primary onboarding-next" data-action="onboard-next">${step===3?'Open workspace':'Next'} <span aria-hidden="true">→</span></button>`;
+ const next=step===0?'<button type="submit" form="onboarding-access" class="auth-primary onboarding-next">Next <span aria-hidden="true">→</span></button>':`<button type="button" class="auth-primary onboarding-next" data-action="onboard-next">${step===3?'Finish':'Next'} <span aria-hidden="true">→</span></button>`;
  const footer=`<footer class="onboarding-footer">${step?'<button type="button" class="intro-back" data-action="onboard-back">← Back</button>':'<span></span>'}<ol class="onboarding-progress" aria-label="Onboarding progress">${ONBOARDING_HEADINGS.map((title,index)=>`<li ${index===step?'aria-current="step"':''}><span class="sr-only">${index+1}. ${escapeHtml(title)}</span></li>`).join('')}</ol>${next}</footer>`;
  let content;
  if(step===0){
-  content=`<form id="onboarding-access" class="onboarding-access"><div class="auth-fields"><label for="access-name">Name<input id="access-name" name="fullName" autocomplete="name" maxlength="80" value="${escapeHtml(fullName)}" placeholder="Your name" required></label><label for="access-email">Work email<input id="access-email" name="email" type="email" inputmode="email" autocomplete="email" value="${escapeHtml(email)}" placeholder="you@company.com" required></label><label for="access-role">Role<select id="access-role" name="role" required aria-describedby="role-preview-note"><option value="" ${role?'':'selected'} disabled>Choose your role</option>${roles.map(item=>`<option value="${item.id}" ${role===item.id?'selected':''}>${escapeHtml(item.name)}</option>`).join('')}</select></label><small id="role-preview-note">Workspace preview · permissions not enforced</small></div></form>`;
+  content=`<form id="onboarding-access" class="onboarding-access"><div class="auth-fields"><label for="access-name">Name<input id="access-name" name="fullName" autocomplete="name" maxlength="80" value="${escapeHtml(fullName)}" placeholder="Your name" required></label><label for="access-email">Work email<input id="access-email" name="email" type="email" inputmode="email" autocomplete="email" value="${escapeHtml(email)}" placeholder="you@company.com" required></label><label for="access-role">Role<select id="access-role" name="role" required aria-describedby="role-preview-note"><option value="" ${role?'':'selected'} disabled>Choose your role</option>${roles.map(item=>`<option value="${item.id}" ${role===item.id?'selected':''}>${escapeHtml(item.name)}</option>`).join('')}</select></label><small id="role-preview-note">Role previews available actions; permissions are not enforced.</small></div></form>`;
  }else if(step===1){
   content=`<div class="onboarding-card-stack"><button type="button" class="incident-card outage-summary-card onboarding-focus-card" data-action="onboard-open" aria-label="Open Tree on line and continue">${previewCard(exampleOutage)}</button><div class="onboarding-stack-rest" aria-hidden="true" inert><div class="incident-card outage-summary-card">${previewCard({...exampleOutage,title:'Wire across driveway',meters:12,metersStillOut:12,workflow:'en_route',status:'Crew traveling'})}</div><div class="incident-card outage-summary-card">${previewCard({...exampleOutage,title:'Broken pole',meters:260,metersStillOut:260})}</div></div></div>`;
  }else if(step===2){
@@ -39,13 +38,13 @@ export function renderOnboarding({productName,step=0,fullName='',email='',role=n
   const author=fullName.trim()||(role==='field'?'Alex Morgan':'Morgan Ellis');
   content=`<div class="onboarding-effect-scene" data-effect-key="${effect.key}" data-effect-value="${escapeHtml(effect.after)}" data-effect-supported="${effect.supported}"><section class="detail-summary outage-summary-block onboarding-effect-card" aria-label="Tree on line current summary"><div class="summary-layout"><div class="summary-copy"><h2 class="summary-operational-status">Tree on line</h2><p class="summary-narrative" data-story-sentence>${escapeHtml(effect.before)}</p></div></div><div class="summary-progress">${replacementProgress()}</div></section><div class="onboarding-story-source">${renderMessage({id:'onboarding-source-update',className:'onboarding-attributed-update',label:'Original outage update',authorHtml:`<strong>${escapeHtml(author)}</strong><span> · ${escapeHtml(roleName)}</span>`,bodyHtml:escapeHtml(message),time:'10:05 AM'})}</div></div>`;
  }
- return `<div class="auth-shell onboarding-flow"><header class="auth-topbar"><strong>${escapeHtml(productName)}</strong><span>Workspace preview</span></header><main class="onboarding-main"><div class="onboarding-frame onboarding-screen-${step}"><h1 tabindex="-1">${heading}</h1><div class="onboarding-content-area">${content}</div>${footer}</div></main></div>`;
+ return `<div class="auth-shell onboarding-flow"><header class="auth-topbar"><strong>${escapeHtml(productName)}</strong></header><main class="onboarding-main"><div class="onboarding-frame onboarding-screen-${step}"><h1 tabindex="-1">${heading}</h1><div class="onboarding-content-area">${content}</div>${footer}</div></main></div>`;
 }
 
 // Practice completion changes navigation/profile state only, never workspace data.
 export function completeOnboarding(state){
  state.onboardingIndex=0;state.onboardingDraft=onboardingExample(state.role);state.onboardingDraftKind='example';
-state.page='home';state.sidebar=false;
+state.page='home';state.sidebar=false;state.workspaceEntrance=true;
 }
 
 // Speech is used only if actual browser transcription is available. Examples never
@@ -118,7 +117,7 @@ export function connectOnboardingCards(scene,{environment=window}={}){
  const paint=progress=>{
   const {estimate,timeline}=onboardingTimelineFrame(progress);label.textContent=estimate.label;
   etr?.setAttribute('aria-label',`${estimate.label}. Crew-reported ETR 10:40 AM`);
-  bar.setAttribute('aria-label',timeline.label);bar.setAttribute('title',timeline.label);
+  bar.setAttribute('aria-label',timeline.label);
   marker.style.left=`${Math.min(99.5,timeline.percent)}%`;
   const weights=phases.map(phase=>parseFloat(phase.style.flexGrow||phase.style.flex)),total=weights.reduce((a,b)=>a+b,0);let offset=0;
   phases.forEach((phase,index)=>{const width=weights[index]/total*100;phase.style.setProperty('--elapsed',`${Math.max(0,Math.min(100,(timeline.percent-offset)/width*100))}%`);offset+=width;});
@@ -139,16 +138,11 @@ export function connectOnboardingCards(scene,{environment=window}={}){
 // wording remains attributed evidence without inventing an interpretation.
 export function connectOnboardingEffect(scene,{environment=window}={}){
  if(!scene)return ()=>{};
- const sentence=scene.querySelector('[data-story-sentence]'),stage=scene.querySelector('[data-story-stage]'),fill=scene.querySelector('[data-story-stage-fill]'),bar=scene.querySelector('[data-story-bar]');
+ const sentence=scene.querySelector('[data-story-sentence]');
  let cancelled=false;const timers=[];
  const schedule=(fn,delay)=>timers.push(environment.setTimeout(()=>{if(!cancelled)fn();},delay));
  const arrive=()=>{scene.classList.add('has-source-update');scene.dataset.effectState='arrived';};
- const advance=()=>{
-  scene.classList.add('has-materials-update');
-  if(stage)stage.textContent='Materials on the way';
-  fill?.style.setProperty('--elapsed','100%');bar?.setAttribute('aria-label','Materials on the way');
-  scene.dataset.effectState='complete';
- };
+ const advance=()=>{scene.dataset.effectState='complete';};
  const final=()=>{arrive();if(scene.dataset.effectSupported==='true'){if(sentence)sentence.textContent=scene.dataset.effectValue;advance();}else scene.dataset.effectState='complete';};
  if(environment.matchMedia('(prefers-reduced-motion: reduce)').matches){final();return ()=>{};}
  scene.dataset.effectState='waiting';
@@ -169,4 +163,15 @@ export function connectOnboardingEffect(scene,{environment=window}={}){
   },650);
  },350);
  return ()=>{cancelled=true;timers.forEach(id=>environment.clearTimeout(id));};
+}
+
+// Reveal actual rendered content once after Finish. Reserved layout stays fixed.
+export function revealWorkspace(root,{environment=window}={}){
+ if(!root||environment.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const cards=[...root.querySelectorAll('.quiet-outage')];
+ cards.forEach((card,index)=>{card.style.setProperty('--reveal-delay',`${Math.min(index,5)*65}ms`);card.classList.add('workspace-reveal-item');});
+ const navigationDelay=cards.length?Math.min(cards.length-1,5)*65+180:180;
+ const frame=root.querySelector('.sidebar');frame?.style.setProperty('--reveal-delay',`${navigationDelay}ms`);frame?.classList.add('workspace-reveal-frame');
+ const navigation=[...root.querySelectorAll('.brand-row, .nav-primary > .nav-item, .chat-section, .nav-bottom, .mobile-appbar > *')];
+ navigation.forEach((item,index)=>{item.style.setProperty('--reveal-delay',`${navigationDelay+100+Math.min(index,5)*55}ms`);item.classList.add('workspace-reveal-item');});
 }

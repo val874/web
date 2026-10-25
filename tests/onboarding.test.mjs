@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {renderOnboarding,createOnboardingVoice,connectOnboardingPreview,onboardingTimelineFrame,onboardingExample,onboardingEffect,connectOnboardingEffect,completeOnboarding,ONBOARDING_EXAMPLE,ONBOARDING_HEADINGS} from '../dist/onboarding-view.js';
+import {renderOnboarding,createOnboardingVoice,connectOnboardingPreview,onboardingTimelineFrame,onboardingExample,onboardingEffect,connectOnboardingEffect,revealWorkspace,completeOnboarding,ONBOARDING_EXAMPLE,ONBOARDING_HEADINGS} from '../dist/onboarding-view.js';
 const roles=['dispatch','field','support','leadership'].map(id=>({id,name:id}));
 for(const role of roles){
  for(let step=0;step<4;step++){
@@ -10,7 +10,7 @@ for(const role of roles){
   assert.ok(html.includes('class="auth-primary onboarding-next"'));
   if(step<3)assert.ok(html.includes('>Next '));
   if(step>1)assert.ok(html.includes('My edited draft &lt;safe&gt;'));
-  if(step===3){assert.ok(html.includes('Share what you know with everyone.'));assert.ok(!html.includes('Private chat'));assert.ok(!html.includes('Outage team'));assert.ok(html.includes('Open workspace'));assert.equal((html.match(/<textarea\b/g)||[]).length,0);assert.ok(html.includes('10:05 AM'));assert.ok(html.includes('Original outage update'));}
+  if(step===3){assert.ok(html.includes('Share what you know with everyone.'));assert.ok(!html.includes('Private chat'));assert.ok(!html.includes('Outage team'));assert.ok(html.includes('Finish'));assert.equal((html.match(/<textarea\b/g)||[]).length,0);assert.ok(html.includes('10:05 AM'));assert.ok(html.includes('Original outage update'));}
  }
 }
 const workspace={outageDrafts:{tree:[{body:'existing'}]},memberMessages:{tree:{sent:[{text:'accepted SMS'}]}},workspaceChats:{existing:{messages:[{body:'existing chat'}]}},outageChats:{tree:[{body:'private'}]}};
@@ -71,17 +71,17 @@ for(const role of roles){
  assert.equal(effect.key,'replacement');assert.ok(effect.supported);
  const html=renderOnboarding({productName:'Accio',roles,role:role.id,step:3,fullName:'Alex Morgan'});
  assert.ok(html.includes(example));assert.ok(html.includes('Alex Morgan'));assert.ok(html.includes(effect.after));
- const value={textContent:effect.before},stage={textContent:'Waiting for materials'},fill={style:{setProperty:(key,value)=>{fill.value=value;}}},bar={setAttribute:(key,value)=>{bar.label=value;}},classes=new Set(),timers=[],frames=[];
- const scene={dataset:{effectValue:effect.after,effectSupported:'true'},querySelector:selector=>({'[data-story-sentence]':value,'[data-story-stage]':stage,'[data-story-stage-fill]':fill,'[data-story-bar]':bar}[selector]),classList:{add:name=>classes.add(name)}};
- const stop=connectOnboardingEffect(scene,{environment:{matchMedia:()=>({matches:false}),setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout:()=>{}}});
+ const value={textContent:effect.before},classes=new Set(),timers=[],frames=[];
+ const scene={dataset:{effectValue:effect.after,effectSupported:'true'},querySelector:selector=>selector==='[data-story-sentence]'?value:null,classList:{add:name=>classes.add(name)}};
+ connectOnboardingEffect(scene,{environment:{matchMedia:()=>({matches:false}),setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout:()=>{}}});
  assert.equal(value.textContent,effect.before);timers.shift()();assert.ok(classes.has('has-source-update'));assert.equal(value.textContent,effect.before);
- while(timers.length){timers.shift()();frames.push(value.textContent);if(value.textContent!==effect.after)assert.equal(stage.textContent,'Waiting for materials');}
+ while(timers.length){timers.shift()();frames.push(value.textContent);}
  assert.ok(frames.includes('Waiting for a replacemen'));assert.ok(frames.includes(''));assert.ok(frames.includes('R'));assert.ok(frames.includes('Replacement is on the way'));
- assert.equal(value.textContent,effect.after);assert.equal(stage.textContent,'Materials on the way');assert.equal(fill.value,'100%');assert.equal(bar.label,'Materials on the way');assert.equal(scene.dataset.effectState,'complete');
- value.textContent=effect.before;stage.textContent='Waiting for materials';
- connectOnboardingEffect(scene,{environment:{matchMedia:()=>({matches:true}),setTimeout:()=>{throw Error('Reduced motion must not schedule animation');},clearTimeout:()=>{}}});assert.equal(value.textContent,effect.after);assert.equal(stage.textContent,'Materials on the way');
- value.textContent=effect.before;stage.textContent='Waiting for materials';
- const cancel=connectOnboardingEffect(scene,{environment:{matchMedia:()=>({matches:false}),setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout:()=>{}}});cancel();while(timers.length)timers.shift()();assert.equal(value.textContent,effect.before);assert.equal(stage.textContent,'Waiting for materials');
+ assert.equal(value.textContent,effect.after);assert.equal(scene.dataset.effectState,'complete');
+ value.textContent=effect.before;
+ connectOnboardingEffect(scene,{environment:{matchMedia:()=>({matches:true}),setTimeout:()=>{throw Error('Reduced motion must not schedule animation');},clearTimeout:()=>{}}});assert.equal(value.textContent,effect.after);
+ value.textContent=effect.before;
+ const cancel=connectOnboardingEffect(scene,{environment:{matchMedia:()=>({matches:false}),setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout:()=>{}}});cancel();while(timers.length)timers.shift()();assert.equal(value.textContent,effect.before);
  assert.equal(onboardingEffect(role.id,'Different unsent words').supported,false);
 }
 console.log('Passed: one outage story, field/office examples, original attributed evidence, and source arrival before the supported summary change.');
@@ -89,4 +89,16 @@ console.log('Passed: one outage story, field/office examples, original attribute
 const firstStory=renderOnboarding({productName:'Accio',step:1});
 assert.ok(!firstStory.includes('Cause:'));assert.ok(!firstStory.includes('Next step:'));
 const lastStory=renderOnboarding({productName:'Accio',step:3,mapHtml:'<div id="asset-location-map"></div>'});
-assert.ok(!lastStory.includes('asset-location-map'));assert.ok(!lastStory.includes('Repairing'));assert.ok(!lastStory.includes('Repair underway'));assert.ok(lastStory.includes('Waiting for a replacement'));assert.ok(lastStory.includes('data-story-stage-fill'));assert.ok(lastStory.includes('summary-progress'));assert.ok(lastStory.includes('data-story-sentence'));
+assert.ok(!lastStory.includes('asset-location-map'));assert.ok(!lastStory.includes('Repairing'));assert.ok(!lastStory.includes('Repair underway'));assert.ok(lastStory.includes('Waiting for a replacement'));assert.ok(lastStory.includes('Awaiting Materials'));assert.ok(!lastStory.includes('Materials on the way'));assert.ok(!lastStory.includes('Waiting for materials'));assert.ok(lastStory.includes('etr-timeline'));assert.ok(lastStory.includes('summary-progress'));assert.ok(lastStory.includes('data-story-sentence'));
+
+assert.ok(!firstStory.includes('card-etr-tooltip'));assert.ok(!firstStory.includes(' title='));
+for(let step=0;step<4;step++)assert.ok(!renderOnboarding({productName:'Accio',step}).includes('Workspace preview'));
+const element=()=>({classes:[],delay:null,style:{setProperty(key,value){this.owner.delay=parseInt(value);}},classList:{add(name){this.owner.classes.push(name);}}});
+const cards=Array.from({length:5},element),navigation=Array.from({length:4},element),frame=element();
+for(const node of [...cards,...navigation,frame]){node.style.owner=node;node.classList.owner=node;}
+const root={querySelectorAll:selector=>selector==='.quiet-outage'?cards:navigation,querySelector:()=>frame};
+revealWorkspace(root,{environment:{matchMedia:()=>({matches:false})}});
+assert.ok(cards.every(card=>card.delay<frame.delay));assert.ok(navigation.every(item=>item.delay>frame.delay));
+const previous=JSON.stringify([...cards,...navigation,frame].map(node=>[node.delay,node.classes]));
+revealWorkspace(root,{environment:{matchMedia:()=>({matches:true})}});assert.equal(JSON.stringify([...cards,...navigation,frame].map(node=>[node.delay,node.classes])),previous);
+console.log('Passed: actual Awaiting Materials status, annotation-free cards, Finish, staged workspace reveal and reduced-motion bypass.');

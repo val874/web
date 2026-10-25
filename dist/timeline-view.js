@@ -1,8 +1,8 @@
-import { renderMessage, updateMessageActions } from './message-view.js?v=onboarding-replacement231';
-import { lifecycles, communicationsFor, equipmentFor, stamp, displayTime } from './outage-model.js?v=onboarding-replacement231';
-import { serviceMessages } from './mock-data.js?v=onboarding-replacement231';
-import { escapeHtml } from './ui-utils.js?v=onboarding-replacement231';
-import { projectTimeline } from './timeline-model.js?v=onboarding-replacement231';
+import { renderMessage, updateMessageActions } from './message-view.js?v=onboarding-weather-reveal232';
+import { lifecycles, communicationsFor, equipmentFor, stamp, displayTime } from './outage-model.js?v=onboarding-weather-reveal232';
+import { serviceMessages } from './mock-data.js?v=onboarding-weather-reveal232';
+import { escapeHtml } from './ui-utils.js?v=onboarding-weather-reveal232';
+import { projectTimeline } from './timeline-model.js?v=onboarding-weather-reveal232';
 
 export function createTimelineRenderer({state, selected, modelEvents, memberMessageState, briefFor, getClock}) {
  function assetText(text,assets){
