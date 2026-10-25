@@ -10,7 +10,7 @@ for(const role of roles){
   assert.ok(html.includes('class="auth-primary onboarding-next"'));
   if(step<3)assert.ok(html.includes('>Next '));
   if(step>1)assert.ok(html.includes('My edited draft &lt;safe&gt;'));
-  if(step===3){assert.ok(html.includes('Keep each other up to date.'));assert.ok(!html.includes('Private chat'));assert.ok(!html.includes('Outage team'));assert.ok(html.includes('Open workspace'));assert.equal((html.match(/<textarea\b/g)||[]).length,0);assert.ok(html.includes('10:05 AM'));assert.ok(html.includes('Original outage update'));}
+  if(step===3){assert.ok(html.includes('Share what you know with everyone.'));assert.ok(!html.includes('Private chat'));assert.ok(!html.includes('Outage team'));assert.ok(html.includes('Open workspace'));assert.equal((html.match(/<textarea\b/g)||[]).length,0);assert.ok(html.includes('10:05 AM'));assert.ok(html.includes('Original outage update'));}
  }
 }
 const workspace={outageDrafts:{tree:[{body:'existing'}]},memberMessages:{tree:{sent:[{text:'accepted SMS'}]}},workspaceChats:{existing:{messages:[{body:'existing chat'}]}},outageChats:{tree:[{body:'private'}]}};
@@ -68,15 +68,20 @@ console.log('Passed: voice example reveals words in order before moving into the
 for(const role of roles){
  const example=onboardingExample(role.id),effect=onboardingEffect(role.id);
  assert.equal(example,role.id==='field'?ONBOARDING_EXAMPLE:'Truck 357 is bringing the replacement to Rogers Road.');
- assert.equal(effect.key,role.id==='field'?'cause':'next');assert.ok(effect.supported);
+ assert.equal(effect.key,'replacement');assert.ok(effect.supported);
  const html=renderOnboarding({productName:'Accio',roles,role:role.id,step:3,fullName:'Alex Morgan'});
  assert.ok(html.includes(example));assert.ok(html.includes('Alex Morgan'));assert.ok(html.includes(effect.after));
- const value={textContent:effect.before,classList:{add:()=>{}}},row=value,classes=new Set(),timers=[];
- const scene={dataset:{effectKey:effect.key,effectValue:effect.after,effectSupported:'true'},querySelector:()=>row,classList:{add:name=>classes.add(name)}};
- connectOnboardingEffect(scene,{environment:{matchMedia:()=>({matches:false}),setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout:()=>{}}});
+ const value={textContent:effect.before},stage={textContent:'Waiting for materials'},fill={style:{setProperty:(key,value)=>{fill.value=value;}}},bar={setAttribute:(key,value)=>{bar.label=value;}},classes=new Set(),timers=[],frames=[];
+ const scene={dataset:{effectValue:effect.after,effectSupported:'true'},querySelector:selector=>({'[data-story-sentence]':value,'[data-story-stage]':stage,'[data-story-stage-fill]':fill,'[data-story-bar]':bar}[selector]),classList:{add:name=>classes.add(name)}};
+ const stop=connectOnboardingEffect(scene,{environment:{matchMedia:()=>({matches:false}),setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout:()=>{}}});
  assert.equal(value.textContent,effect.before);timers.shift()();assert.ok(classes.has('has-source-update'));assert.equal(value.textContent,effect.before);
- timers.shift()();assert.equal(value.textContent,effect.after);assert.equal(scene.dataset.effectState,'complete');
- value.textContent=effect.before;connectOnboardingEffect(scene,{environment:{matchMedia:()=>({matches:true}),setTimeout:()=>{throw Error('Reduced motion must not schedule animation');},clearTimeout:()=>{}}});assert.equal(value.textContent,effect.after);
+ while(timers.length){timers.shift()();frames.push(value.textContent);if(value.textContent!==effect.after)assert.equal(stage.textContent,'Waiting for materials');}
+ assert.ok(frames.includes('Waiting for a replacemen'));assert.ok(frames.includes(''));assert.ok(frames.includes('R'));assert.ok(frames.includes('Replacement is on the way'));
+ assert.equal(value.textContent,effect.after);assert.equal(stage.textContent,'Materials on the way');assert.equal(fill.value,'100%');assert.equal(bar.label,'Materials on the way');assert.equal(scene.dataset.effectState,'complete');
+ value.textContent=effect.before;stage.textContent='Waiting for materials';
+ connectOnboardingEffect(scene,{environment:{matchMedia:()=>({matches:true}),setTimeout:()=>{throw Error('Reduced motion must not schedule animation');},clearTimeout:()=>{}}});assert.equal(value.textContent,effect.after);assert.equal(stage.textContent,'Materials on the way');
+ value.textContent=effect.before;stage.textContent='Waiting for materials';
+ const cancel=connectOnboardingEffect(scene,{environment:{matchMedia:()=>({matches:false}),setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout:()=>{}}});cancel();while(timers.length)timers.shift()();assert.equal(value.textContent,effect.before);assert.equal(stage.textContent,'Waiting for materials');
  assert.equal(onboardingEffect(role.id,'Different unsent words').supported,false);
 }
 console.log('Passed: one outage story, field/office examples, original attributed evidence, and source arrival before the supported summary change.');
@@ -84,4 +89,4 @@ console.log('Passed: one outage story, field/office examples, original attribute
 const firstStory=renderOnboarding({productName:'Accio',step:1});
 assert.ok(!firstStory.includes('Cause:'));assert.ok(!firstStory.includes('Next step:'));
 const lastStory=renderOnboarding({productName:'Accio',step:3,mapHtml:'<div id="asset-location-map"></div>'});
-assert.ok(lastStory.includes('asset-location-map'));assert.ok(lastStory.includes('summary-progress'));assert.ok(lastStory.includes('data-story-sentence'));
+assert.ok(!lastStory.includes('asset-location-map'));assert.ok(!lastStory.includes('Repairing'));assert.ok(!lastStory.includes('Repair underway'));assert.ok(lastStory.includes('Waiting for a replacement'));assert.ok(lastStory.includes('data-story-stage-fill'));assert.ok(lastStory.includes('summary-progress'));assert.ok(lastStory.includes('data-story-sentence'));

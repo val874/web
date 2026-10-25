@@ -1,17 +1,17 @@
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingCards, connectOnboardingEffect, onboardingExample, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=onboarding-summary-map230';
-import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=onboarding-summary-map230';
-import { applyWeatherAppearance } from './weather-background.js?v=onboarding-summary-map230';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=onboarding-summary-map230';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=onboarding-summary-map230';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=onboarding-summary-map230';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=onboarding-summary-map230';
-import { projectTimeline } from './timeline-model.js?v=onboarding-summary-map230';
-import { connectUpdatesScroll } from './updates-scroll.js?v=onboarding-summary-map230';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=onboarding-summary-map230';
-import { createTimelineRenderer } from './timeline-view.js?v=onboarding-summary-map230';
-import { escapeHtml } from './ui-utils.js?v=onboarding-summary-map230';
-import { workflowFor, workflowLabel, statusFor, outageState, etrText, etrRevision, etrRevisionMarkup, compactEta, etrAccessible, journey, cardEtr, outageProgress, mobilePinnedProgress, outageCardContents, card, estimateMinutes } from './outage-presentation.js?v=onboarding-summary-map230';
-import { createMapWorkspace } from './map-workspace.js?v=onboarding-summary-map230';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingCards, connectOnboardingEffect, onboardingExample, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=onboarding-replacement231';
+import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=onboarding-replacement231';
+import { applyWeatherAppearance } from './weather-background.js?v=onboarding-replacement231';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=onboarding-replacement231';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=onboarding-replacement231';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=onboarding-replacement231';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=onboarding-replacement231';
+import { projectTimeline } from './timeline-model.js?v=onboarding-replacement231';
+import { connectUpdatesScroll } from './updates-scroll.js?v=onboarding-replacement231';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=onboarding-replacement231';
+import { createTimelineRenderer } from './timeline-view.js?v=onboarding-replacement231';
+import { escapeHtml } from './ui-utils.js?v=onboarding-replacement231';
+import { workflowFor, workflowLabel, statusFor, outageState, etrText, etrRevision, etrRevisionMarkup, compactEta, etrAccessible, journey, cardEtr, outageProgress, mobilePinnedProgress, outageCardContents, card, estimateMinutes } from './outage-presentation.js?v=onboarding-replacement231';
+import { createMapWorkspace } from './map-workspace.js?v=onboarding-replacement231';
 import {
   incidents as incidentTemplates,
   responsePeople,
@@ -30,9 +30,9 @@ import {
   workflowColumns,
   messages,
   incidentBriefs,
-} from './mock-data.js?v=onboarding-summary-map230';
+} from './mock-data.js?v=onboarding-replacement231';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=onboarding-summary-map230';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=onboarding-replacement231';
 function readEnrichmentStore() { try { return JSON.parse(localStorage.getItem('outage-enrichment-v3') || '{}'); } catch { return {}; } }
 const enrichmentStore = readEnrichmentStore();
 const prototypeTesting = ['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('prototypeTesting');
@@ -677,10 +677,8 @@ function panel() {
   return `<div class="panel-scrim" data-action="panel-close"></div><aside class="conversation-panel" aria-label="${escapeHtml(item.title)} conversation"><header><span>${escapeHtml(item.title)} · Conversation</span><button data-action="panel-close">Close ×</button></header><div class="panel-scroll"><div class="pinned"><small>Current understanding</small><h2>${item.title}</h2><strong>${statusFor(item)}</strong><div><strong>${item.meters} members</strong><span class="pinned-etr ${item.etrType}">${etrText(item)}${etrRevisionMarkup(item)}</span></div>${item.id === 'tree' ? '<small>Previous predicted ETR 9:55 · part need reported at 9:10</small><p>Delivery, repair completion, switching and service restoration not confirmed.</p>' : ''}</div>${messagesMarkup()}</div>${renderComposer({id:'panel-composer',placeholder:`Post to ${item.title} internal conversation…`,label:'Post to internal conversation',voice:false})}</aside>`;
 }
 
-const onboardingMapItem={...snapshot(incidentTemplates.find(item=>item.id==='tree'),'10:05'),title:'Tree on line'};
-const onboardingMap=createMapWorkspace({state:{},incidents,selected:()=>onboardingMapItem,dayIncidents:()=>[],render:()=>{},header:()=>'',formatRange:()=>'',modelEvents,selectEquipment:()=>{}});
 function onboardingPage() {
- return renderOnboarding({productName,step:state.onboardingIndex,fullName:state.fullName,email:state.profileEmail||state.email,role:state.role,roles,draft:state.onboardingDraft,kind:state.onboardingDraftKind,voiceAvailable:!!(window.SpeechRecognition||window.webkitSpeechRecognition),voiceIcon:icon('mic'),mapHtml:state.onboardingIndex===3?onboardingMap.assetContent(onboardingMapItem,true,{presentationOnly:true}):''});
+ return renderOnboarding({productName,step:state.onboardingIndex,fullName:state.fullName,email:state.profileEmail||state.email,role:state.role,roles,draft:state.onboardingDraft,kind:state.onboardingDraftKind,voiceAvailable:!!(window.SpeechRecognition||window.webkitSpeechRecognition),voiceIcon:icon('mic')});
 }
 function moveOnboarding(step,{history=true}={}) {
  state.page='onboarding';state.onboardingIndex=Math.max(0,Math.min(3,step));
@@ -919,14 +917,13 @@ function render() {
   stopWeatherPlayback();
   window.speechSynthesis?.cancel();
   mapWorkspace.dispose();
-  onboardingMap.dispose();
   if (state.page === 'signin' || state.page === 'onboarding' || state.page === 'intro' || state.page === 'setup') {
     document.querySelector('#app').innerHTML = onboardingPage();
     applyWeatherAppearance(document.querySelector('#app'), state.appearance);
     sizeComposers();
     if(state.onboardingIndex===1)disconnectOnboardingPreview=connectOnboardingCards(document.querySelector('.onboarding-card-stack'));
     if(state.onboardingIndex===2)disconnectOnboardingPreview=connectOnboardingPreview(document.querySelector('[data-onboarding-preview]'),{example:onboardingExample(state.role)});
-    if(state.onboardingIndex===3){onboardingMap.initializeMap();disconnectOnboardingPreview=connectOnboardingEffect(document.querySelector('.onboarding-effect-scene'));}
+    if(state.onboardingIndex===3)disconnectOnboardingPreview=connectOnboardingEffect(document.querySelector('.onboarding-effect-scene'));
     return;
   }
   const scrollLeft = document.querySelector('.main-scroll')?.scrollLeft || 0;

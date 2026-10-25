@@ -1,24 +1,28 @@
-import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory } from './etr-model.js?v=onboarding-summary-map230';
-import { escapeHtml } from './ui-utils.js?v=onboarding-summary-map230';
-import { renderMessage } from './message-view.js?v=onboarding-summary-map230';
-import { renderComposer } from './composer-view.js?v=onboarding-summary-map230';
-import { outageCardContents, outageProgress } from './outage-presentation.js?v=onboarding-summary-map230';
+import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory } from './etr-model.js?v=onboarding-replacement231';
+import { escapeHtml } from './ui-utils.js?v=onboarding-replacement231';
+import { renderMessage } from './message-view.js?v=onboarding-replacement231';
+import { renderComposer } from './composer-view.js?v=onboarding-replacement231';
+import { outageCardContents, outageProgress } from './outage-presentation.js?v=onboarding-replacement231';
 
 export const ONBOARDING_EXAMPLE='We found a broken insulator near Rogers Road. The replacement is on Truck 357.';
 export const ONBOARDING_OFFICE_EXAMPLE='Truck 357 is bringing the replacement to Rogers Road.';
 export const onboardingExample=role=>role==='field'?ONBOARDING_EXAMPLE:ONBOARDING_OFFICE_EXAMPLE;
 export function onboardingEffect(role,message=onboardingExample(role)){
- const field=role==='field';
- return {key:field?'cause':'next',before:field?'Crews are investigating the cause near Rogers Road.':'Repairs near Rogers Road are waiting for a replacement.',after:field?'Crews found a broken insulator near Rogers Road.':'A replacement is on the way to Rogers Road on Truck 357.',supported:message.trim()===onboardingExample(role)};
+ return {key:'replacement',before:'Waiting for a replacement',after:'Replacement is on the way',supported:message.trim()===onboardingExample(role)};
 }
-export const ONBOARDING_HEADINGS=['Set up your access.','See what’s going on with outages.','Say or type outage updates','Keep each other up to date.'];
+export const ONBOARDING_HEADINGS=['Set up your access.','See what’s going on with outages.','Say or type outage updates','Share what you know with everyone.'];
 // Deliberately separate from accepted outage records and the workspace clock.
 const exampleOutage={id:'onboarding-example',title:'Tree on line',workflow:'repairing',meters:850,metersStillOut:850,status:'Repair underway near Rogers Road',etr:'10:40',etrType:'confirmed',etrUpdatedAt:'09:45',asOf:'10:05',outageStartedAt:'08:50'};
 function previewCard(item){
  // One interactive card, without the workspace's nested ETR tooltip control.
  return outageCardContents(item,'h2').replace(/ tabindex="0" role="button"/g,'').replace(/ data-etr-[\w-]+="[^"]*"/g,'').replace(/ aria-expanded="false"/g,'');
 }
-export function renderOnboarding({productName,step=0,fullName='',email='',role=null,roles=[],draft,kind='example',voiceAvailable=false,voiceIcon='',mapHtml=''}) {
+// This isolated demo is operational progress, not an accelerated ETR clock.
+function replacementProgress(){
+ const bar='<div class="journey onboarding-stage-timeline" role="img" aria-label="Waiting for materials" data-story-bar><div class="phase-bar"><span class="phase" style="flex:1;--elapsed:100%"></span><span class="phase" data-story-stage-fill style="flex:1;--elapsed:0%"></span><span class="phase" style="flex:1;--elapsed:0%"></span></div></div>';
+ return outageProgress(exampleOutage).replace('<span class="outage-progress-identity">','<span class="outage-progress-identity"><span class="outage-state" data-story-stage>Waiting for materials</span>').replace(/<div class="journey[\s\S]*$/,bar+'</div>');
+}
+export function renderOnboarding({productName,step=0,fullName='',email='',role=null,roles=[],draft,kind='example',voiceAvailable=false,voiceIcon=''}) {
  const heading=ONBOARDING_HEADINGS[step];
  const example=onboardingExample(role);draft=draft??example;
  const next=step===0?'<button type="submit" form="onboarding-access" class="auth-primary onboarding-next">Next <span aria-hidden="true">→</span></button>':`<button type="button" class="auth-primary onboarding-next" data-action="onboard-next">${step===3?'Open workspace':'Next'} <span aria-hidden="true">→</span></button>`;
@@ -33,7 +37,7 @@ export function renderOnboarding({productName,step=0,fullName='',email='',role=n
  }else{
   const message=draft.trim()||example,effect=onboardingEffect(role,message),roleName=roles.find(item=>item.id===role)?.name||(role==='field'?'Field operations':'Dispatch');
   const author=fullName.trim()||(role==='field'?'Alex Morgan':'Morgan Ellis');
-  content=`<div class="onboarding-effect-scene" data-effect-key="${effect.key}" data-effect-value="${escapeHtml(effect.after)}" data-effect-supported="${effect.supported}"><section class="detail-summary outage-summary-block onboarding-effect-card" aria-label="Tree on line current summary"><div class="summary-layout"><div class="summary-copy"><h2 class="summary-operational-status">Tree on line</h2><p class="summary-narrative" data-story-sentence>${escapeHtml(effect.before)}</p></div><div class="summary-map-column">${mapHtml}</div></div><div class="summary-progress">${outageProgress(exampleOutage,{showStatus:true})}</div></section><div class="onboarding-story-source">${renderMessage({id:'onboarding-source-update',className:'onboarding-attributed-update',label:'Original outage update',authorHtml:`<strong>${escapeHtml(author)}</strong><span> · ${escapeHtml(roleName)}</span>`,bodyHtml:escapeHtml(message),time:'10:05 AM'})}</div></div>`;
+  content=`<div class="onboarding-effect-scene" data-effect-key="${effect.key}" data-effect-value="${escapeHtml(effect.after)}" data-effect-supported="${effect.supported}"><section class="detail-summary outage-summary-block onboarding-effect-card" aria-label="Tree on line current summary"><div class="summary-layout"><div class="summary-copy"><h2 class="summary-operational-status">Tree on line</h2><p class="summary-narrative" data-story-sentence>${escapeHtml(effect.before)}</p></div></div><div class="summary-progress">${replacementProgress()}</div></section><div class="onboarding-story-source">${renderMessage({id:'onboarding-source-update',className:'onboarding-attributed-update',label:'Original outage update',authorHtml:`<strong>${escapeHtml(author)}</strong><span> · ${escapeHtml(roleName)}</span>`,bodyHtml:escapeHtml(message),time:'10:05 AM'})}</div></div>`;
  }
  return `<div class="auth-shell onboarding-flow"><header class="auth-topbar"><strong>${escapeHtml(productName)}</strong><span>Workspace preview</span></header><main class="onboarding-main"><div class="onboarding-frame onboarding-screen-${step}"><h1 tabindex="-1">${heading}</h1><div class="onboarding-content-area">${content}</div>${footer}</div></main></div>`;
 }
@@ -135,12 +139,34 @@ export function connectOnboardingCards(scene,{environment=window}={}){
 // wording remains attributed evidence without inventing an interpretation.
 export function connectOnboardingEffect(scene,{environment=window}={}){
  if(!scene)return ()=>{};
- const row=scene.querySelector('[data-story-sentence]'),value=row;
+ const sentence=scene.querySelector('[data-story-sentence]'),stage=scene.querySelector('[data-story-stage]'),fill=scene.querySelector('[data-story-stage-fill]'),bar=scene.querySelector('[data-story-bar]');
  let cancelled=false;const timers=[];
+ const schedule=(fn,delay)=>timers.push(environment.setTimeout(()=>{if(!cancelled)fn();},delay));
  const arrive=()=>{scene.classList.add('has-source-update');scene.dataset.effectState='arrived';};
- const change=()=>{if(cancelled)return;if(value&&scene.dataset.effectSupported==='true'){value.textContent=scene.dataset.effectValue;row.classList.add('is-changed');}scene.dataset.effectState='complete';};
- if(environment.matchMedia('(prefers-reduced-motion: reduce)').matches){arrive();change();return ()=>{};}
+ const advance=()=>{
+  scene.classList.add('has-materials-update');
+  if(stage)stage.textContent='Materials on the way';
+  fill?.style.setProperty('--elapsed','100%');bar?.setAttribute('aria-label','Materials on the way');
+  scene.dataset.effectState='complete';
+ };
+ const final=()=>{arrive();if(scene.dataset.effectSupported==='true'){if(sentence)sentence.textContent=scene.dataset.effectValue;advance();}else scene.dataset.effectState='complete';};
+ if(environment.matchMedia('(prefers-reduced-motion: reduce)').matches){final();return ()=>{};}
  scene.dataset.effectState='waiting';
- timers.push(environment.setTimeout(()=>{if(cancelled)return;arrive();timers.push(environment.setTimeout(change,550));},350));
+ schedule(()=>{
+  arrive();
+  if(scene.dataset.effectSupported!=='true'||!sentence){scene.dataset.effectState='complete';return;}
+  schedule(()=>{
+   scene.dataset.effectState='erasing';
+   const erase=()=>{
+    sentence.textContent=sentence.textContent.slice(0,-1);
+    if(sentence.textContent.length)schedule(erase,32);
+    else schedule(()=>{
+     scene.dataset.effectState='typing';let length=0;
+     const type=()=>{sentence.textContent=scene.dataset.effectValue.slice(0,++length);if(length<scene.dataset.effectValue.length)schedule(type,48);else schedule(advance,350);};
+     type();
+    },180);
+   };erase();
+  },650);
+ },350);
  return ()=>{cancelled=true;timers.forEach(id=>environment.clearTimeout(id));};
 }
