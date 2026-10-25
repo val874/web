@@ -1,4 +1,4 @@
-import {canViewMedical} from './member-view.js?v=prototype-controls237';
+import {canViewMedical} from './member-view.js?v=prototype-features238';
 
 // The router owns state/listeners. Member controls share one page-reset path.
 export function createMemberControls({state,render,document}) {
@@ -31,7 +31,8 @@ export function createMemberControls({state,render,document}) {
  }
  function input(target){
   if(!target.matches('[data-enriched-member-search]'))return false;
-  update({memberQuery:target.value});focus('[data-enriched-member-search]');return true;
+  const start=target.selectionStart,end=target.selectionEnd;
+  update({memberQuery:target.value});const input=document.querySelector('[data-enriched-member-search]');input?.focus();if(typeof start==='number')input?.setSelectionRange(start,end);return true;
  }
  function keydown(event){
   if(event.key!=='Escape'||!state.memberFilterOpen)return false;

@@ -263,18 +263,11 @@
 @media (max-width: 950px) and (min-width: 701px) {
   .outage-header-title { max-width: 120px; }
   .outage-page-tabs { margin-left: 0; }
-  .range-popover { width: 360px; }
-  .calendar-months { grid-template-columns: 1fr; }
-  .calendar-month.second-month { display: none; }
 }
 
 @media (max-width: 700px) {
   .mobile-appbar { position: fixed; inset: 0 0 auto; z-index: 9; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 var(--space-4); border-bottom: 1px solid var(--stone-200); background: var(--mobile-header-background, var(--stone-50)); }
   .mobile-appbar strong { min-width: 0; overflow: hidden; font-size: var(--text-input); font-weight: var(--weight-semibold); letter-spacing: -.025em; text-overflow: ellipsis; white-space: nowrap; }
-  .mobile-date-picker { min-width: 0; }
-  .mobile-date-picker .home-date-trigger { overflow: hidden; font-size: var(--text-input); font-weight: var(--weight-semibold); letter-spacing: -.025em; }
-  .mobile-date-picker .home-date-trigger > span:first-child { overflow: hidden; text-overflow: ellipsis; }
-  .mobile-date-picker .range-popover { position: fixed; top: 54px; left: 12px; width: calc(100vw - 24px); max-height: calc(100dvh - 70px); overflow-y: auto; transform: none; }
   .mobile-view-switch { display: flex; flex: none; gap: 3px; margin-left: auto; padding: 3px; border: 1px solid var(--stone-200); border-radius: 12px; background: var(--white); }
   .mobile-view-switch button { display: grid; place-items: center; width: 34px; height: 32px; padding: 0; border: 0; border-radius: 9px; background: transparent; color: var(--stone-500); }
   .mobile-view-switch button.on { background: var(--stone-900); color: var(--white); }
@@ -310,10 +303,6 @@
   .date-bar { flex-direction: column; align-items: stretch; gap: 9px; margin-bottom: var(--space-3); }
   .date-controls { display: grid; flex: none; grid-template-columns: 36px minmax(0, 1fr) 36px; gap: var(--space-2); min-width: 0; width: 100%; }
   .date-controls > button { width: 36px; min-height: 36px; padding: 0; }
-  .range-trigger { width: 100%; }
-  .range-popover { left: 50%; width: min(344px, calc(100vw - 24px)); transform: translateX(-50%); padding: 14px; }
-  .calendar-months { grid-template-columns: 1fr; }
-  .calendar-month.second-month { display: none; }
   .outage-list-head { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .column-incident { grid-column: 1 / -1; }
   .outage-row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); min-height: 76px; }

@@ -1,11 +1,11 @@
-import {setLayoutValues} from './runtime-layout.js?v=prototype-controls237';
-import { escapeHtml } from './ui-utils.js?v=prototype-controls237';
-import { renderMessage } from './message-view.js?v=prototype-controls237';
-import { renderComposer } from './composer-view.js?v=prototype-controls237';
-import { outageCardContents, outageState } from './outage-presentation.js?v=prototype-controls237';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-features238';
+import { escapeHtml } from './ui-utils.js?v=prototype-features238';
+import { renderMessage } from './message-view.js?v=prototype-features238';
+import { renderComposer } from './composer-view.js?v=prototype-features238';
+import { outageCardContents, outageState } from './outage-presentation.js?v=prototype-features238';
 
-import {ONBOARDING_EXAMPLE,onboardingExample,onboardingEffect,ONBOARDING_HEADINGS,exampleOutage} from './onboarding-model.js?v=prototype-controls237';
-export {ONBOARDING_EXAMPLE,ONBOARDING_OFFICE_EXAMPLE,onboardingExample,onboardingEffect,ONBOARDING_HEADINGS,completeOnboarding} from './onboarding-model.js?v=prototype-controls237';
+import {ONBOARDING_EXAMPLE,onboardingExample,onboardingEffect,ONBOARDING_HEADINGS,exampleOutage} from './onboarding-model.js?v=prototype-features238';
+export {ONBOARDING_EXAMPLE,ONBOARDING_OFFICE_EXAMPLE,onboardingExample,onboardingEffect,ONBOARDING_HEADINGS,completeOnboarding} from './onboarding-model.js?v=prototype-features238';
 
 function previewCard(item,{effect=false}={}){
  // Both story cards share the same hierarchy and fixed demonstration segments.

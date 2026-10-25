@@ -31,8 +31,9 @@ This is a buildless static prototype. Edit `dist/`; no framework or build instal
 | Browser storage adapter and existing legacy migrations | `dist/browser-storage.js`, `dist/storage-migrations.js` |
 | Navigation/session projection and validation | `dist/navigation-state.js` |
 | Workspace/mobile shell markup | `dist/app-shell-view.js` |
+| Project actions, local files and persistence rollback | `dist/project-controller.js`, `dist/theme/projects.css` |
 | Account/help, projects, and connectors | `dist/account-view.js`, `dist/project-view.js`, `dist/connector-view.js`; composed by `dist/workspace-pages.js` |
-| Date picker presentation | `dist/calendar-view.js` |
+| Date picker presentation and local controls | `dist/calendar-view.js`, `dist/calendar-controller.js`, `dist/theme/calendar.css` |
 | Workspace voice session and media/timer cleanup | `dist/voice-controller.js` |
 | Focus, scroll and retained-map identity | `dist/render-lifecycle.js` |
 | Measured geometry via owned external stylesheet rules | `dist/runtime-layout.js`, `dist/theme/runtime-layout.css` |

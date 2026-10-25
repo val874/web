@@ -1,30 +1,32 @@
-import {createMemberControls} from './member-controller.js?v=prototype-controls237';
-import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-controls237';
-import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-controls237';
-import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-controls237';
-import {createBrowserStorage} from './browser-storage.js?v=prototype-controls237';
-import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-controls237';
-import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-controls237';
-import { createWorkspacePages } from './workspace-pages.js?v=prototype-controls237';
-import { createCalendarViews } from './calendar-view.js?v=prototype-controls237';
-import { createVoiceController } from './voice-controller.js?v=prototype-controls237';
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-controls237';
-import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-controls237';
-import { applyWeatherAppearance } from './weather-background.js?v=prototype-controls237';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-controls237';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-controls237';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-controls237';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-controls237';
-import { projectTimeline } from './timeline-model.js?v=prototype-controls237';
-import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-controls237';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-controls237';
-import { createTimelineRenderer } from './timeline-view.js?v=prototype-controls237';
-import { escapeHtml } from './ui-utils.js?v=prototype-controls237';
-import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-controls237';
-import { createMapWorkspace } from './map-workspace.js?v=prototype-controls237';
-import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-controls237';
+import {createCalendarControls} from './calendar-controller.js?v=prototype-features238';
+import {createProjectControls} from './project-controller.js?v=prototype-features238';
+import {createMemberControls} from './member-controller.js?v=prototype-features238';
+import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-features238';
+import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-features238';
+import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-features238';
+import {createBrowserStorage} from './browser-storage.js?v=prototype-features238';
+import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-features238';
+import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-features238';
+import { createWorkspacePages } from './workspace-pages.js?v=prototype-features238';
+import { createCalendarViews } from './calendar-view.js?v=prototype-features238';
+import { createVoiceController } from './voice-controller.js?v=prototype-features238';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-features238';
+import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-features238';
+import { applyWeatherAppearance } from './weather-background.js?v=prototype-features238';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-features238';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-features238';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-features238';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-features238';
+import { projectTimeline } from './timeline-model.js?v=prototype-features238';
+import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-features238';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-features238';
+import { createTimelineRenderer } from './timeline-view.js?v=prototype-features238';
+import { escapeHtml } from './ui-utils.js?v=prototype-features238';
+import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-features238';
+import { createMapWorkspace } from './map-workspace.js?v=prototype-features238';
+import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-features238';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-controls237';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-features238';
 const storage=createBrowserStorage(window);
 function readEnrichmentStore() { return storage.read('enrichment'); }
 const enrichmentStore = readEnrichmentStore();
@@ -242,7 +244,7 @@ function setRange(start, end) {
   state.calendarStart = null;
   render();
 }
-const {shiftMonth,calendarMonth,rangeCalendar}=createCalendarViews({state,dayInfo,hourlyPeaks,formatDate:date=>formatDate(date)});
+const {shiftMonth,rangeCalendar}=createCalendarViews({state,dayInfo,hourlyPeaks,formatDate:date=>formatDate(date)});
 
 function chatEntries() {
   return [
@@ -485,12 +487,19 @@ function timelineNarrative(item = selected()) {
   return `<section class="timeline-updates" aria-label="Updates"><h2>Updates</h2>${messagesMarkup(item)}</section>`;
 }
 
+function memberCollectionMarkup(item=selected()) {
+ return memberCollection(lifecycles[item.id]?membersFor(item):[],lifecycles[item.id]?.originalMembers??item.meters,state.role,equipmentFor(item),state);
+}
+function refreshMembers() {
+ const current=document.querySelector('.members-collection');
+ if(!current){render();return;}
+ const template=document.createElement('template');template.innerHTML=memberCollectionMarkup();
+ current.replaceWith(template.content.firstElementChild);
+}
 function memberMessagesContent(item = selected()) {
  if(item.caseType==='service')return `<section class="member-context"><h2>Member service report</h2><p>${escapeHtml(serviceMember.name)} · ${escapeHtml(serviceMember.account)}</p><p>Network outage not confirmed. Meter evidence unavailable for this example.</p></section>`;
- const supported=!!lifecycles[item.id];
- const records=supported?membersFor(item):[];
  const communications=projectTimeline(item,modelEvents(item),[...communicationsFor(item),...(memberMessageState(item).sent||[])],lifecycles[item.id]).filter(e=>e.communication).map(e=>e.communication);
- return `<section class="member-context" aria-label="Members and communications"><div class="member-overview"><h2>Member communications</h2><div class="member-overview-facts"><span><strong>${item.meters.toLocaleString()}</strong> ${item.initiallyPredicted?'initially predicted':'originally affected'}</span>${item.restored?`<span><strong>All ${(item.restoredCount ?? item.meters).toLocaleString()}</strong> members restored</span>`:`<span><strong>${(item.metersStillOut ?? item.meters).toLocaleString()}</strong> still out</span><span><strong>${(item.restoredCount || 0).toLocaleString()}</strong> restored</span>`}${item.scopeRemoved?`<span><strong>${item.scopeRemoved}</strong> removed from predicted scope · not restored</span>`:''}${item.uncertainCount?`<span><strong>${item.uncertainCount}</strong> out with inconclusive meter evidence</span>`:''}</div>${memberCommunicationHistory(communications,item.id,state.updateRatings)}</div>${memberCollection(records,lifecycles[item.id]?.originalMembers??item.meters,state.role,equipmentFor(item),state)}</section>`;
+ return `<section class="member-context" aria-label="Members and communications"><div class="member-overview"><h2>Member communications</h2><div class="member-overview-facts"><span><strong>${item.meters.toLocaleString()}</strong> ${item.initiallyPredicted?'initially predicted':'originally affected'}</span>${item.restored?`<span><strong>All ${(item.restoredCount ?? item.meters).toLocaleString()}</strong> members restored</span>`:`<span><strong>${(item.metersStillOut ?? item.meters).toLocaleString()}</strong> still out</span><span><strong>${(item.restoredCount || 0).toLocaleString()}</strong> restored</span>`}${item.scopeRemoved?`<span><strong>${item.scopeRemoved}</strong> removed from predicted scope · not restored</span>`:''}${item.uncertainCount?`<span><strong>${item.uncertainCount}</strong> out with inconclusive meter evidence</span>`:''}</div>${memberCommunicationHistory(communications,item.id,state.updateRatings)}</div>${memberCollectionMarkup(item)}</section>`;
 }
 function memberMessages() {
   return `<main class="main-content detail-main member-main">${header(true, true)}<div class="detail-content">${memberMessagesContent()}</div></main>`;
@@ -779,18 +788,16 @@ document.addEventListener('keydown', (event) => {
   const expandedMap = document.querySelector('.asset-map-shell.is-maximized');
   if (event.key === 'Escape' && expandedMap) { expandedMap.querySelector('.map-maximize')?.click(); expandedMap.querySelector('.map-maximize')?.focus(); }
 });
-const memberControls=createMemberControls({state,render,document});
+const memberControls=createMemberControls({state,render:refreshMembers,document});
+const calendarControls=createCalendarControls({state,setRange,shiftMonth,shiftDate,rangeCalendar,document,isMobile:()=>window.matchMedia('(max-width:700px)').matches});
+const projectControls=createProjectControls({state,activeProject,projectChartCatalog,saveProjects,render,toast,environment:window});
 state.updateRatings=storage.read('ratings');
 document.addEventListener('toggle',event=>{if(event.target.matches?.('.message-source-popover')&&event.newState==='open')positionMessageSources(event.target);},true);
 document.addEventListener('click', async (event) => {
   const mobilePicker = document.querySelector('.mobile-outage-picker[open]');
   if (mobilePicker && !mobilePicker.contains(event.target)) mobilePicker.open = false;
   if (state.chatMenu && !event.target.closest('.chat-actions-menu, [data-chat-command]')) { state.chatMenu = null; document.querySelector('.chat-actions-menu')?.remove(); }
-  if (state.calendarOpen && !event.target.closest('.range-picker-wrap') && !event.target.closest('[data-date-offset]')) {
-    state.calendarOpen = false;
-    state.calendarStart = null;
-    if (!event.target.closest('button, .panel-scrim')) { render(); return; }
-  }
+  calendarControls.outside(event.target);
   const target = event.target.closest('[data-etr-info], button, .panel-scrim, .person-profile-backdrop'); if (!target) return;
   if (target.dataset.mobileOutagePage) { state.page = target.dataset.mobileOutagePage; if(state.page==='outage-map')openOutageMap(state); render(); document.querySelector('.mobile-outage-picker summary')?.focus(); return; }
   if(target.dataset.correctSummary) { if(modelEvents(selected()).some(event=>event.id===target.dataset.correctSummary&&event.category==='analysis')){state.correctingEvent=target.dataset.correctSummary;render();requestAnimationFrame(()=>document.querySelector(`[data-event-id="${CSS.escape(state.correctingEvent)}"] .message-source-popover`)?.showPopover());}return; }
@@ -891,26 +898,13 @@ document.addEventListener('click', async (event) => {
   }
   if (target.dataset.mapLayer) { const layer = target.dataset.mapLayer; state.mapLayers[layer] = !state.mapLayers[layer]; target.classList.toggle('on', state.mapLayers[layer]); target.setAttribute('aria-pressed', String(state.mapLayers[layer])); if (mapWorkspace.map && mapWorkspace.overlays) { state.mapLayers[layer] ? mapWorkspace.map.addLayer(mapWorkspace.overlays[layer]) : mapWorkspace.map.removeLayer(mapWorkspace.overlays[layer]); } return; }
   if (target.dataset.faultCandidate) { focusFaultCandidate(target.dataset.faultCandidate); return; }
-  if (target.dataset.calendarShift) { state.calendarMonth = shiftMonth(state.calendarMonth, Number(target.dataset.calendarShift)); render(); return; }
-  if (target.dataset.calendarMode) { state.calendarMode = target.dataset.calendarMode; state.calendarStart = null; render(); return; }
-  if (target.dataset.calendarDate) {
-    const date = target.dataset.calendarDate;
-    if (state.calendarMode === 'day') { setRange(date, date); return; }
-    if (!state.calendarStart) { state.calendarStart = date; render(); }
-    else { setRange(date < state.calendarStart ? date : state.calendarStart, date < state.calendarStart ? state.calendarStart : date); }
-    return;
-  }
-  if (target.dataset.dateOffset) { const offset = Number(target.dataset.dateOffset); setRange(shiftDate(state.rangeStart, offset), shiftDate(state.day, offset)); return; }
+  if(calendarControls.click(target)||projectControls.click(target))return;
   if (target.dataset.sort) {
     state.sort = target.dataset.sort === 'impact' ? (state.sort === 'impact' ? 'low-impact' : 'impact')
       : target.dataset.sort === 'estimate' ? (state.sort === 'estimate' ? 'late-estimate' : 'estimate') : 'name';
     state.pageIndex = 0; render(); return;
   }
   if (target.dataset.pageStep) { state.pageIndex = Math.max(0, state.pageIndex + Number(target.dataset.pageStep)); render(); return; }
-  if (target.dataset.openProject) { if (state.projects.some((project) => project.id === target.dataset.openProject)) { state.activeProjectId = target.dataset.openProject; state.page = 'project'; state.mobileNav = false; render(); } return; }
-  if (target.dataset.addChart) { const project = activeProject(); if (project && projectChartCatalog.some((chart) => chart.id === target.dataset.addChart) && !(project.charts || []).includes(target.dataset.addChart)) { (project.charts ||= []).push(target.dataset.addChart); saveProjects(); render(); } return; }
-  if (target.dataset.removeChart) { const project = activeProject(); if (project) { project.charts = (project.charts || []).filter((id) => id !== target.dataset.removeChart); saveProjects(); render(); } return; }
-  if (target.dataset.removeFile) { const project = activeProject(); if (project) { project.files = (project.files || []).filter((file) => file.id !== target.dataset.removeFile); saveProjects(); render(); } return; }
   if (target.dataset.chatContextTab) { state.chatContextTab = target.dataset.chatContextTab; if (state.chatContextTab === 'map'){state.mapPanel=false;openOutageMap(state);} render(); return; }
   if (target.dataset.contextOutage) {
     state.day = target.dataset.contextDate; state.rangeStart = state.day;
@@ -984,20 +978,11 @@ document.addEventListener('click', async (event) => {
       break;
     }
     case 'map-panel': state.mapPanel = !state.mapPanel; render(); break;
-    case 'calendar-toggle': state.calendarOpen = !state.calendarOpen; state.calendarStart = null; state.calendarMode = state.rangeStart === state.day ? 'day' : 'range'; state.calendarMonth = state.rangeStart.slice(0, 7); render(); break;
+
     case 'sidebar': state.sidebar = state.navPeek ? true : !state.sidebar; state.navPeek = false; render(); break;
     case 'outage-nav-toggle': state.outageNavOpen = !state.outageNavOpen; render(); break;
     case 'mobile-nav': state.mobileNav = !state.mobileNav; render(); break;
     case 'new-chat': state.activeProjectId = null; state.page = 'new-chat'; state.mobileNav = false; render(); document.querySelector('#message-input')?.focus(); break;
-    case 'create-project': state.createProjectOpen = true; render(); document.querySelector('#project-name')?.focus(); break;
-    case 'cancel-project': state.createProjectOpen = false; render(); break;
-    case 'project-chat': if (activeProject()) { state.page = 'new-chat'; render(); document.querySelector('#message-input')?.focus(); } break;
-    case 'project-upload-chart':
-    case 'project-upload-file': {
-      const input = document.querySelector('#project-file-input');
-      if (input) { input.dataset.kind = target.dataset.action === 'project-upload-chart' ? 'chart' : 'file'; input.accept = input.dataset.kind === 'chart' ? '.svg,.png,.jpg,.jpeg,.webp,.csv,image/*,text/csv' : '.pdf,.txt,.md,.csv,.svg,.png,.jpg,.jpeg,.webp,application/pdf,text/plain,text/markdown,text/csv,image/*'; input.click(); }
-      break;
-    }
     case 'demo-signout': onboardingVoice.stop(); state.signedIn=false;state.email='';state.fullName='';state.profileEmail='';state.profileCompleted=false;state.role=null;state.onboardingIndex=0;state.onboardingDraft=ONBOARDING_EXAMPLE;state.onboardingDraftKind='example';state.page='onboarding';state.mobileNav=false;state.panel=false;saveDemoAccount();window.history.replaceState({accioOnboarding:0},'');render();break;
     case 'change-role': state.onboardingIndex=0;state.page='onboarding';state.mobileNav=false;window.history.pushState({accioOnboarding:0},'');render();break;
     case 'onboard-next': if(state.page==='onboarding'){
@@ -1046,16 +1031,7 @@ document.addEventListener('submit', async (event) => {
    localEvent(item,'correction','Operational interpretation corrected','A user accepted a corrected shared narrative. Original source evidence is unchanged.',{supersedes:event.target.dataset.correctionEvent,acceptedSummary:summary,acceptedHeadline:headline,changes:[['Headline',item.status,headline],['Summary',briefFor(item),summary]]});
    refreshSnapshots();state.correctingEvent=null;render();return;
   }
-  if (event.target.id === 'project-create-form') {
-    event.preventDefault();
-    const name = event.target.elements.name.value.trim().replace(/\s+/g, ' ').slice(0, 80);
-    if (!name) return;
-    const project = { id: `project-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, name, charts: [], files: [], reports: [], createdAt: Date.now() };
-    state.projects.unshift(project); state.activeProjectId = project.id;
-    if (!saveProjects()) { state.projects.shift(); state.activeProjectId = null; toast('Unable to save this project in this browser.'); return; }
-    state.createProjectOpen = false; state.page = 'project'; render();
-    return;
-  }
+  if(projectControls.submit(event))return;
   if (event.target.id === 'team-action-form') {
     event.preventDefault();
     const action = state.teamAction;
@@ -1125,36 +1101,14 @@ document.addEventListener('change', (event) => {
    state.focusedFaultCandidate=selected().primaryCandidate || 'A';saveEnrichment();render();return;
   }
   if(memberControls.change(event.target))return;
-  if (event.target.id === 'project-file-input') {
-    const file = event.target.files?.[0];
-    const project = activeProject();
-    const kind = event.target.dataset.kind === 'chart' ? 'chart' : 'file';
-    if (!file || !project) return;
-    if (file.size > 750_000) { toast('Choose a file under 750 KB for this browser-local prototype.'); return; }
-    if ((project.files || []).length >= 12) { toast('This prototype holds up to 12 files per project.'); return; }
-    const reader = new FileReader();
-    reader.onload = () => {
-      const item = { id: `file-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, name: file.name.slice(0, 120), type: file.type || 'application/octet-stream', size: file.size, data: String(reader.result), kind };
-      (project.files ||= []).push(item);
-      if (!saveProjects()) { project.files.pop(); toast('Browser storage is full. Remove a file and try again.'); return; }
-      render();
-    };
-    reader.onerror = () => toast('This file could not be read.');
-    reader.readAsDataURL(file);
-    return;
-  }
+  if(projectControls.change(event.target)||calendarControls.change(event.target))return;
   if (event.target.id === 'status-filter') { state.statusFilter = event.target.value; state.pageIndex = 0; render(); return; }
   if (event.target.id === 'team-person-role') { event.target.closest('form')?.querySelector('.team-crew-fields')?.toggleAttribute('hidden', event.target.value !== 'field'); return; }
-  if (event.target.id === 'calendar-month-select' || event.target.id === 'calendar-year-select') {
-    const month = event.target.id === 'calendar-month-select' ? event.target.value : state.calendarMonth.slice(5);
-    const year = event.target.id === 'calendar-year-select' ? event.target.value : state.calendarMonth.slice(0, 4);
-    state.calendarMonth = `${year}-${month}`;
-    render();
-  }
+
 });
 document.addEventListener('keydown', (event) => {
   if(memberControls.keydown(event))return;
-  if (event.key === 'Escape' && state.calendarOpen) { state.calendarOpen = false; state.calendarStart = null; render(); document.querySelector(window.matchMedia('(max-width:700px)').matches ? '.mobile-date-picker .home-date-trigger' : '.home-date-picker .home-date-trigger')?.focus(); }
+  if(calendarControls.keydown(event))return;
   if (event.target.id === 'message-input' && event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
     event.preventDefault();
     event.target.closest('form')?.requestSubmit();

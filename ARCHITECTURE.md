@@ -19,6 +19,8 @@ Components must not import `main.js`. Factories receive their dependencies expli
 | Migrations | `storage-migrations.js` | Existing targeted migration rules; idempotent fixture seeding |
 | Session/navigation restoration | `navigation-state.js` | Validates saved values and projects a snapshot of app state |
 | Shared card/summary/ETR | `outage-presentation.js` | Derives view data from the shared model; escapes text |
+| Calendar controls | `calendar-controller.js` | Updates the calendar slots locally; commits dates through the app callback |
+| Project controls | `project-controller.js` | Explicit state/storage callbacks; owns file reads, limits and rollback |
 | Member controls | `member-controller.js` | Receives shared state/render/document; owns no global listeners or record copies |
 | Messages/composer | `message-view.js`, `composer-view.js` | Shared surfaces across chat, Updates, and communications |
 | Voice | `voice-controller.js` | Owns capture, recognition, animation and example timers; stop releases resources |
@@ -36,6 +38,7 @@ Components must not import `main.js`. Factories receive their dependencies expli
 - Existing component styles own static layout, responsive behavior and state classes. No renderer emits custom inline CSS or `<style>` tags.
 - Runtime measurements use `setLayoutValues` with an allowlist of numeric geometry/animation values. These write scoped rules into `theme/runtime-layout.css`, not element style attributes. Detached component rules are released after renders.
 - Third-party Leaflet owns its own map positioning implementation; the app does not fork or replace it.
+- Calendar and project styles are owned by `theme/calendar.css` and `theme/projects.css`, retaining their internal responsive/cascade order.
 - Preserve the relative order of existing theme imports. Use existing component rules rather than accumulating late overrides.
 
 ## Lifecycle

@@ -32,6 +32,15 @@
 - Before cache revision, CSS decreased by 17,869 bytes (7.2%); the explicit member controller adds a net 636 JS bytes. Combined application CSS/JS is about 17.2 KB smaller. These are source-size figures.
 - Browser checks: fresh desktop status filter = 100 matching members; adding Restored = 420; Clear all restores 420. Mobile filter, Escape, sort and search combine to locate Member 420 without changing outage-wide totals. Locate on map, member-to-network return, expanded hierarchy and desktop private summary retain their layouts. No horizontal overflow at 374px.
 
+## Calendar/project boundaries and local updates
+
+- Moved calendar and project action branches out of the central router into explicit controllers. App state, storage formats and accepted outage data remain under their existing owners.
+- Calendar open/close, month/year, mode and first range selection replace only the active calendar slot; final date selection still uses the existing app range callback. Browser evidence: queue phase DOM keys remain unchanged when the calendar opens.
+- Member search/filter/sort/paging now replace only the member collection. Communications, navigation, parent scroll containers and other workspace components remain mounted. Verified that inserting a character at the start of a search preserves the caret at position 1 and focus in the search box.
+- Consolidated calendar and project selectors from the theme sections into their respective component stylesheets. Preserved selector specificity, internal cascade order and responsive rules; desktop and 374px mobile layouts checked.
+- Project creation, chart add/remove, reload persistence and browser-local file rules retain the same records. New tests cover file-size limits, failed-save rollback and late completion at the 12-file limit. A completed upload no longer rerenders an unrelated page.
+- Full repository checks pass, with regression coverage for reverse date ranges, Escape/outside close, project storage failure, duplicate charts and upload limits. Browser console is clean on the affected flows.
+
 ## Preserved
 
 - Existing browser storage keys and record formats.

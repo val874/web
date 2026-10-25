@@ -160,24 +160,7 @@
 
 /* Shared shape for compact actions and their hover/selected surfaces. */
 button { border-radius: var(--control-radius); }
-.nav-item,
-.sidebar.collapsed .nav-item,
-.chat-link,
-.outage-nav-heading,
-.outage-sidebar-item,
-.chat-row-actions button,
-.chat-actions-menu button,
-.home-date-trigger,
-.calendar-jump select,
-.calendar-navigation button,
-.column-sort button,
-.map-maximize,
-.map-directions,
-.outage-header-tab button,
-.chat-scope-item,
-.project-modal-actions button,
-.mobile-detail-nav,
-.sidebar.collapsed .nav-item[data-tooltip]:is(:hover, :focus-visible)::after {
+.nav-item, .sidebar.collapsed .nav-item, .chat-link, .outage-nav-heading, .outage-sidebar-item, .chat-row-actions button, .chat-actions-menu button, .column-sort button, .map-maximize, .map-directions, .outage-header-tab button, .chat-scope-item, .mobile-detail-nav, .sidebar.collapsed .nav-item[data-tooltip]:is(:hover, :focus-visible)::after {
   border-radius: var(--control-radius);
 }
 .chat-row-actions button { width: 28px; }
@@ -290,13 +273,7 @@ button { border-radius: var(--control-radius); }
 
 /* Full date labels remain readable on phones, including date ranges. */
 @media (max-width: 700px) {
-  .mobile-appbar:has(.mobile-date-picker) { height: auto; min-height: 48px; padding-top: 5px; padding-bottom: 5px; }
-  .mobile-date-picker { flex: 1; min-width: 0; }
-  .mobile-date-picker .home-date-trigger { max-width: 100%; overflow: visible; white-space: normal; line-height: 1.25; }
-  .mobile-date-picker .home-date-trigger > span:first-child { min-width: 0; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: normal; }
-  .mobile-date-picker .range-chevron { flex: none; }
   .home-main { padding-top: var(--mobile-date-header-height, 48px); }
-  .mobile-date-picker .range-popover { top: calc(var(--mobile-date-header-height, 48px) + 6px); }
 }
 
 /* A balanced summary pairs the narrative with a square equipment map. */
@@ -348,8 +325,6 @@ button { border-radius: var(--control-radius); }
 .workspace-context-rail { align-self: start; min-width: 0; max-height: calc(100dvh - 100px); overflow-y: auto; margin: 14px; border: 1px solid var(--stone-200); border-radius: 14px; background: var(--white); box-shadow: 0 5px 18px #1c191712; }
 .workspace-context-rail .chat-project-context { display: flex; flex-direction: column; align-items: stretch; margin: 0; padding: 14px; border: 0; }
 .workspace-context-rail .day-context-list button { flex-wrap: wrap; gap: 3px; }
-.workspace-context-rail .project-context-report { padding: 10px; border: 0; border-radius: 18px; background: transparent; color: var(--stone-700); text-align: left; font: inherit; }
-.workspace-context-rail .project-context-report:hover { background: var(--stone-100); }
 .workspace-chat-main.workspace-artifact-open .workspace-chat-layout { grid-template-columns: minmax(280px, 1fr) minmax(280px, min(var(--context-width), 65%)); }
 .workspace-chat-main .workspace-artifact-panel { display: flex; position: relative; inset: auto; width: 100%; height: 100%; min-height: 0; flex-direction: column; box-shadow: none; border-left: 1px solid var(--stone-200); }
 .workspace-artifact-panel .context-view { min-height: 0; overflow-y: auto; }
