@@ -83,7 +83,7 @@
 .outage-summary-card .journey { margin: 0; }
 .outage-summary-card .phase-bar { height: 12px; }
 .outage-summary-card .phase { height: 8px; }
-.outage-summary-card .current { height: 12px; }
+
 .incident-grid { grid-auto-rows: 225px; }
 .incident-card.outage-summary-card { justify-content: flex-start; padding: 18px; background: var(--white); }
 .incident-card.outage-summary-card.priority { background: var(--stone-100); }

@@ -230,7 +230,7 @@ button:focus-visible, input:focus-visible {
 .phase { height: 10px; border-radius: 999px; border-color: var(--stone-200); background: var(--stone-200); }
 .phase.done { background: var(--stone-900); border-color: var(--stone-900); }
 .phase.unresolved { background: var(--stone-50); border-color: var(--stone-300); }
-.current { height: 18px; border-radius: 999px; background: var(--stone-900); }
+
 .phase-labels { color: var(--stone-500); font-size: var(--text-caption); }
 .phase-labels span:first-child { color: var(--stone-700); }
 

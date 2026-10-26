@@ -35,6 +35,8 @@ assert.equal(deriveEtrTimeline({outageStart:originalStart,clock:'15:00',estimate
 const {journey,outageProgress}=await import('../dist/outage-presentation.js');
 assert(!journey(snapshot(scenarioTemplates.find(s=>s.id==='tree'))).includes('phase-bar'));
 assert(journey(partial).includes('data-elapsed="100"'));
+assert(!journey(partial).includes('class="current"'));
+assert(!journey(partial).includes('data-timeline-offset'));
 assert(journey(snapshot(scenarioTemplates.find(s=>s.id==='fuses'))).includes('is-pending'));
 assert(journey(snapshot(scenarioTemplates.find(s=>s.id==='queued'))).includes('is-historical'));
 assert(outageProgress(partial).includes('320 of 420 restored'));

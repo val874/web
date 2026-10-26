@@ -1,7 +1,7 @@
-import {setLayoutValues} from './runtime-layout.js?v=prototype-projects239';
-import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory, etrClockLabel } from './etr-model.js?v=prototype-projects239';
-import { workflowColumns } from './mock-data.js?v=prototype-projects239';
-import { escapeHtml } from './ui-utils.js?v=prototype-projects239';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-progress240';
+import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory, etrClockLabel } from './etr-model.js?v=prototype-progress240';
+import { workflowColumns } from './mock-data.js?v=prototype-progress240';
+import { escapeHtml } from './ui-utils.js?v=prototype-progress240';
 
 // Stateless, shared outage labels, ETR formatting, cards, and progress markup.
 const workflowFor = item => item.restored ? 'restored' : item.workflow;
@@ -31,7 +31,7 @@ function journey(item, compact = false) {
  if(!timeline.visible)return '';
  const widths=[35,50,15];let offset=0;
  const segments=widths.map(width=>{const fill=timeline.percent===null?0:Math.max(0,Math.min(100,(timeline.percent-offset)/width*100));offset+=width;return `<span class="phase phase-${width}" data-elapsed="${fill}"></span>`;}).join('');
- return `<div class="journey etr-timeline ${compact?'journey-compact':''} ${timeline.pending?'is-pending':''} ${timeline.historical?'is-historical':''} ${timeline.expired?'is-overdue':''}" role="img" aria-label="${escapeHtml(timeline.label)}" title="${escapeHtml(timeline.label)}"><div class="phase-bar">${segments}${timeline.percent===null?'':`<span class="current" data-timeline-offset="${Math.min(99.5,timeline.percent)}"></span>`}</div></div>`;
+ return `<div class="journey etr-timeline ${compact?'journey-compact':''} ${timeline.pending?'is-pending':''} ${timeline.historical?'is-historical':''} ${timeline.expired?'is-overdue':''}" role="img" aria-label="${escapeHtml(timeline.label)}" title="${escapeHtml(timeline.label)}"><div class="phase-bar">${segments}</div></div>`;
 }
 
 function cardEtr(item) {
@@ -75,5 +75,4 @@ export function renderOutageSummary(item,{headline,narrative,clockControl='',act
 
 export function mountOutageProgress(root){
  for(const phase of root.querySelectorAll('[data-elapsed]'))setLayoutValues(phase,{'--elapsed':`${Number(phase.dataset.elapsed)||0}%`});
- for(const marker of root.querySelectorAll('[data-timeline-offset]'))setLayoutValues(marker,{left:`${Number(marker.dataset.timelineOffset)||0}%`});
 }
