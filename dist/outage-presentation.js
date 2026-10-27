@@ -1,7 +1,7 @@
-import {setLayoutValues} from './runtime-layout.js?v=prototype-private246';
-import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory, etrClockLabel } from './etr-model.js?v=prototype-private246';
-import { workflowColumns } from './mock-data.js?v=prototype-private246';
-import { escapeHtml } from './ui-utils.js?v=prototype-private246';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-private247';
+import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory, etrClockLabel } from './etr-model.js?v=prototype-private247';
+import { workflowColumns } from './mock-data.js?v=prototype-private247';
+import { escapeHtml } from './ui-utils.js?v=prototype-private247';
 
 // Stateless, shared outage labels, ETR formatting, cards, and progress markup.
 const workflowFor = item => item.restored ? 'restored' : item.workflow;

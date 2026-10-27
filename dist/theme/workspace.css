@@ -222,7 +222,6 @@
 .asset-map .map-load-error { margin: 70px auto; }
 .detail-main > .detail-content { padding-top: var(--space-4); }
 .outage-chat-main .outage-chat-scroll { padding-top: var(--space-4); }
-.chat-privacy-note{flex:none;margin:0 0 var(--space-4);text-align:center;color:var(--stone-500);font-size:var(--text-caption);line-height:1.5;}
 .fault-map-options { display: none; position: absolute; z-index: 1000; top: 12px; left: 12px; width: min(320px, calc(100% - 150px)); padding: 11px; border: 1px solid var(--stone-200); border-radius: 12px; background: var(--surface-overlay); box-shadow: 0 4px 20px #1c19171a; }
 .fault-map-shell.is-maximized .fault-map-options { display: block; }
 .fault-candidate-list { display: grid; grid-template-columns: 1fr; gap: 6px; }
