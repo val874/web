@@ -351,8 +351,6 @@
 .chat-scope-rail { display: none; min-width: 0; overflow-y: auto; }
 .chat-header-tab, .outage-header-tab { display: flex; align-items: center; min-width: 0; height: 100%; }
 .outage-header-tab { gap: 9px; padding: 0 18px; border-left: 1px solid var(--stone-200); }
-.outage-header-tab-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border-radius: 7px; background: var(--stone-100); }
-.outage-header-tab-icon .icon { width: 15px; height: 15px; }
 .outage-header-tab-name { overflow: hidden; font-size: var(--text-body); font-weight: var(--weight-semibold); text-overflow: ellipsis; white-space: nowrap; }
 .outage-header-tab-type { color: var(--stone-500); font-size: var(--text-caption); white-space: nowrap; }
 .outage-header-tab button { flex: none; margin-left: auto; padding: var(--space-1) 7px; border: 0; border-radius: 7px; background: transparent; color: var(--stone-500); font-size: var(--text-title); cursor: pointer; }
