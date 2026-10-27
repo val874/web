@@ -1,0 +1,19 @@
+import {escapeHtml} from './ui-utils.js?v=prototype-forecast249';
+import {projectIdForChat} from './project-model.js?v=prototype-forecast249';
+export function createProjectPages({state,icon,activeProject,chatEntries=()=>[]}){
+ const conversations=()=>chatEntries().filter(entry=>!entry.meta?.archived);
+ const inProject=id=>conversations().filter(entry=>projectIdForChat(state,entry.key)===id);
+ function projectCollection(){
+  const cards=state.projects.map(project=>{const count=inProject(project.id).length;return `<button type="button" class="project-tile" data-open-project="${escapeHtml(project.id)}"><span class="project-folder-icon" aria-hidden="true">${icon('ph-folder')}</span><strong>${escapeHtml(project.name)}</strong><small>${count} conversation${count===1?'':'s'}</small><span>Open project →</span></button>`;}).join('');
+  const modal=state.createProjectOpen?`<div class="project-modal-backdrop"><section class="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title"><h2 id="project-modal-title">New project</h2><p>Give this group of conversations a name.</p><form id="project-create-form"><label for="project-name">Project name</label><input id="project-name" name="name" maxlength="80" autocomplete="off" required placeholder="e.g. Storm response"/><div class="project-modal-actions"><button type="button" data-action="cancel-project">Cancel</button><button type="submit" class="project-primary">Create project</button></div></form></section></div>`:'';
+  return `<main class="main-content projects-main"><div class="projects-header"><div><h1>Projects</h1><p>Organize your conversations.</p></div><button type="button" class="project-primary" data-action="create-project">+ New project</button></div><div class="projects-scroll">${cards?`<div class="project-grid">${cards}</div>`:'<div class="project-empty"><span aria-hidden="true">▤</span><h2>Start with a project</h2><p>Keep related conversations together.</p><button type="button" class="project-primary" data-action="create-project">Create project</button></div>'}</div>${modal}</main>`;
+ }
+ function projectDetail(){
+  const project=activeProject();if(!project)return projectCollection();
+  const entries=inProject(project.id),available=conversations().filter(entry=>projectIdForChat(state,entry.key)!==project.id);
+  const add=available.length?`<form class="project-add-conversation" id="project-add-conversation"><label for="project-conversation">Add an existing conversation</label><div><select id="project-conversation" name="chatKey" required><option value="" disabled selected>Choose a conversation</option>${available.map(entry=>`<option value="${escapeHtml(entry.key)}">${escapeHtml(entry.meta?.name||entry.label)}</option>`).join('')}</select><button type="submit" class="quiet-action">Add</button></div></form>`:'';
+  const rows=entries.map(entry=>`<div class="project-conversation-row"><button type="button" class="project-conversation-open" ${entry.open}>${icon('message-square')}<strong>${escapeHtml(entry.meta?.name||entry.label)}</strong></button><button type="button" class="quiet-action" data-project-remove-chat="${escapeHtml(entry.key)}" aria-label="Remove ${escapeHtml(entry.meta?.name||entry.label)} from project">Remove</button></div>`).join('');
+  return `<main class="main-content projects-main"><div class="projects-header project-detail-header"><div><button type="button" class="project-back" data-page="projects">← Projects</button><h1>${escapeHtml(project.name)}</h1></div><button type="button" class="project-primary" data-action="project-chat">+ New chat</button></div><div class="projects-scroll"><section class="project-section" aria-label="Project conversations">${add}${rows?`<div class="project-conversations">${rows}</div>`:'<p class="project-muted">No conversations yet. Start a new chat or add an existing one.</p>'}</section></div></main>`;
+ }
+ return {projectCollection,projectDetail};
+}

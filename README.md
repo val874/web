@@ -24,7 +24,7 @@ See `CODE_MAP.md` for component ownership and `AGENTS.md` for development guidan
 
 - Publish directory: `dist/`
 - Live prototype: https://outage-intelligence-prototype.valzbb.chatgpt.site/
-- Synced from Sites source commit: `c6bd43f8cf0c7ff29de1671f43b3dd51de04a139`
+- Synced from Sites source commit: `174c23be3c35b720ed33db211d0f0832b0513f7c`
 - Snapshot date: October 24, 2026
 
 This repository contains the web prototype only. Updating this branch does not update the native app repository or merge changes into the web repository's main branch.

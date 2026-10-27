@@ -1,5 +1,0 @@
-import {escapeHtml} from './ui-utils.js?v=onboarding-profile223';
-
-export function renderProfileStep({productName,fullName='',email=''}){
- return `<div class="auth-shell onboarding-shell profile-start-shell"><header class="auth-topbar"><strong>${escapeHtml(productName)}</strong><button type="button" data-action="demo-signout">Sign out</button></header><main class="auth-center"><form class="auth-card profile-start-card" id="profile-form"><span class="auth-eyebrow">YOUR PROFILE</span><h1>Get started with your profile</h1><p>Add your name so your team knows who’s sharing updates.</p><div class="auth-fields"><label for="profile-name">Full name<input id="profile-name" name="fullName" autocomplete="name" placeholder="Your full name" maxlength="80" value="${escapeHtml(fullName)}" required /></label><label for="profile-email">Work email<input id="profile-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" value="${escapeHtml(email)}" required /></label></div><button type="submit" class="auth-primary">Continue <span aria-hidden="true">→</span></button></form></main></div>`;
-}

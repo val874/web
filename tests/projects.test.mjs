@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {assignChatProject,projectIdForChat} from '../dist/project-model.js';
+import {createProjectPages} from '../dist/project-view.js';
+const state={projects:[{id:'p',name:'Storm <review>',files:[{name:'Old file'}],charts:['legacy'],reports:[]}],workspaceChats:{a:{title:'Workspace chat',messages:[{body:'Original'}],date:'2026-11-09'}},outageChats:{tree:[{body:'Private original'}]},chatMeta:{}};
+const original=state.workspaceChats.a;
+assert.equal(assignChatProject(state,'workspace-a','p'),true);assert.equal(projectIdForChat(state,'workspace-a'),'p');assert.equal(state.workspaceChats.a,original);assert.equal(original.date,'2026-11-09');
+assert.equal(assignChatProject(state,'outage-tree','p'),true);assert.equal(projectIdForChat(state,'outage-tree'),'p');assert.equal(state.outageChats.tree[0].body,'Private original');
+assert.equal(assignChatProject(state,'workspace-a','missing'),false);assert.equal(projectIdForChat(state,'workspace-a'),'p');assert.equal(assignChatProject(state,'workspace-missing','p'),false);
+const entries=[{key:'workspace-a',label:'Workspace chat',meta:{},open:'data-workspace-chat="a"'},{key:'outage-tree',label:'Private chat',meta:{},open:'data-chat-incident="tree"'}];
+const pages=createProjectPages({state,icon:()=>'',activeProject:()=>state.projects[0],chatEntries:()=>entries});
+assert.match(pages.projectCollection(),/2 conversations/);const detail=pages.projectDetail();assert.match(detail,/Storm &lt;review&gt;/);assert.match(detail,/Workspace chat/);assert.match(detail,/Private chat/);assert.ok(!/Import chart|Add file|Reports and chats|Old file|file-input/.test(detail));
+assignChatProject(state,'workspace-a',null);assert.equal(state.workspaceChats.a.messages[0].body,'Original');assert.match(pages.projectDetail(),/Choose a conversation/);assert.equal(state.projects[0].files[0].name,'Old file');
+console.log('Passed: projects organize workspace/private chats, retain original content/context and legacy data, and expose no chart/file workspace.');

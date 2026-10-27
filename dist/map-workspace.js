@@ -1,9 +1,11 @@
-import { networkPanel, utilitySymbol } from './network-view.js?v=onboarding-profile223';
-import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=onboarding-profile223';
-import { currentDate } from './mock-data.js?v=onboarding-profile223';
-import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=onboarding-profile223';
-import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=onboarding-profile223';
-import { escapeHtml } from './ui-utils.js?v=onboarding-profile223';
+import {createMapLibraryLoader} from './map-library.js?v=prototype-forecast249';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-forecast249';
+import {mapRenderKey} from './render-lifecycle.js?v=prototype-forecast249';
+import { networkPanel, utilitySymbol } from './network-view.js?v=prototype-forecast249';
+import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=prototype-forecast249';
+import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=prototype-forecast249';
+import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=prototype-forecast249';
+import { escapeHtml } from './ui-utils.js?v=prototype-forecast249';
 
 // One Leaflet lifecycle shared by queue, summary preview, map tab, and chat panel.
 // Callbacks read current app state; the module owns its map and playback resources.
@@ -59,7 +61,10 @@ const weatherMoment = () => weatherMoments()[Math.min(state.stormStep, weatherMo
 const weatherMomentLabel = (date) => `${new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(date)} · ${String(date.getUTCHours()).padStart(2, '0')}:00`;
 const weatherRiskIndex = () => Math.min(2, Math.floor((state.stormStep / Math.max(1, weatherMoments().length - 1)) * 3));
 const feederRisk = (index) => weatherRiskIndex() === index ? 'High' : 'Watch';
+const library=createMapLibraryLoader({document,window});
+let mapRequest=0;
 let liveMap = null;
+let renderKey=null;
 let assetMarker = null;
 let liveMapOverlays = null;
 let faultMapSegments = null;
@@ -92,8 +97,6 @@ function locationFor(item) {
 }
 function storm(outageOnly = false) {
   const item = outageOnly ? selected() : null;
-  const future = state.day > currentDate;
-  const kind = state.rangeStart <= currentDate && future ? 'Replay + forecast' : future ? 'Forecast scenario' : 'Timeline replay';
   const moments = weatherMoments();
   const first = moments[0];
   const middle = moments[Math.floor((moments.length - 1) / 2)];
@@ -102,7 +105,7 @@ function storm(outageOnly = false) {
   return `<section class="map-workspace" aria-label="${outageOnly ? `${escapeHtml(item.title)} map` : 'Outage map'}">
     <div id="territory-map" role="application" aria-label="Interactive map of the Wake Forest area"></div>
     ${outageOnly ? `<div class="map-top-left map-outage-summary"><div class="map-asset-location"><b>Location & asset</b><span>Heritage / Wake Forest · Feeder 5</span><span>Pole 1840-31-0008 · near Rogers Road</span></div><details class="map-asset-history"><summary>Asset history</summary><p>5 outages in 2 years: 4 tree, 1 lightning. Historical context does not establish this fault’s cause.</p></details></div>` : ''}
-    <div class="map-timeline"><div class="map-timeline-heading"><button type="button" data-action="map-play" aria-label="Play map timeline">Play</button><strong>${kind}</strong><span id="map-time-value">${weatherMomentLabel(weatherMoment())}</span></div><div class="map-timeline-sources" aria-label="Synchronized map layers"><span>Weather</span><span>Trucks</span><span>Outages</span></div><input id="storm-progress" type="range" min="0" max="${moments.length - 1}" step="1" value="${state.stormStep}" aria-label="Map timeline from ${formatRange()}" aria-valuetext="${weatherMomentLabel(weatherMoment())}"/><div class="map-time-labels"><span>${tickLabel(first)}</span><span>${tickLabel(middle)}</span><span>${tickLabel(last)}</span></div></div>
+    <div class="map-timeline"><div class="map-timeline-heading"><strong>Outage forecast</strong><span id="map-time-value">${weatherMomentLabel(weatherMoment())}</span></div><input id="storm-progress" type="range" min="0" max="${moments.length - 1}" step="1" value="${state.stormStep}" aria-label="Map timeline from ${formatRange()}" aria-valuetext="${weatherMomentLabel(weatherMoment())}"/><div class="map-time-labels"><span>${tickLabel(first)}</span><span>${tickLabel(middle)}</span><span>${tickLabel(last)}</span></div></div>
   </section>`;
 }
 function elementIsPreview(){return !!document.querySelector('#asset-location-map')?.closest('.summary-location-map');}
@@ -131,9 +134,30 @@ function setAssetMapInteraction(expanded) {
   if (!liveMap) return;
   for (const name of ['dragging', 'touchZoom', 'doubleClickZoom', 'boxZoom', 'keyboard']) liveMap[name]?.[expanded ? 'enable' : 'disable']();
 }
+function disposeMap(){
+ mapRequest++;stopWeatherPlayback();networkPanelObserver?.disconnect();networkPanelObserver=null;refreshSelection=null;
+ if(liveMap){mapCamera={center:liveMap.getCenter(),zoom:liveMap.getZoom()};liveMap.remove();}
+ liveMap=liveMapOverlays=assetMarker=null;renderKey=null;
+}
 function initializeMap() {
+  const request=++mapRequest;
   const element = document.querySelector('#territory-map, #asset-location-map');
-  if (!element) return;
+  if (!element) {disposeMap();return;}
+  if(!library.ready){
+   element.setAttribute('aria-busy','true');
+   library.load().then(()=>{if(request===mapRequest&&element.isConnected)initializeMap();}).catch(()=>{if(request===mapRequest&&element.isConnected){element.removeAttribute('aria-busy');element.innerHTML='<p class="map-load-error">Map tiles could not load. Check your connection and reload this page.</p>';}});
+   return;
+  }
+  element.removeAttribute('aria-busy');
+  const item=selected(),asset=element.id==='asset-location-map';
+  const nextKey=mapRenderKey({elementId:element.id,preview:!!element.closest('.summary-location-map'),item,content:asset?crewMapContent(item):null,day:state.day,rangeStart:state.rangeStart,incidents:asset?null:dayIncidents(),layers:state.mapLayers});
+  if(liveMap&&renderKey===nextKey){
+   const container=liveMap.getContainer();if(element!==container)element.replaceWith(container);
+   refreshSelection?.({});
+   requestAnimationFrame(()=>liveMap?.invalidateSize());
+   return;
+  }
+  disposeMap();renderKey=nextKey;
   if (!window.L) { element.innerHTML = '<p class="map-load-error">Map tiles could not load. Check your connection and reload this page.</p>'; return; }
   const L = window.L;
   if (element.id === 'asset-location-map') {
@@ -200,7 +224,7 @@ function initializeMap() {
             const mapRect=element.getBoundingClientRect(),bounds=panel.getBoundingClientRect(),top=bounds.top-mapRect.top;
             const covered=points.map(point=>liveMap.latLngToContainerPoint(point)).filter(point=>point.x>=bounds.left-mapRect.left-20&&point.x<=bounds.right-mapRect.left+20&&point.y>=top-20&&point.y<=bounds.bottom-mapRect.top);
             if(covered.length)liveMap.panBy([0,Math.max(...covered.map(point=>point.y))-top+42],{animate:false});
-          });});panel.addEventListener('toggle',event=>{if(event.target.matches('[data-network-branch]'))(state.mapNetworkBranches||={})[event.target.dataset.networkBranch]=event.target.open;},true);networkPanelObserver=new ResizeObserver(()=>{element.closest('.asset-map-shell').style.setProperty('--network-panel-height',`${panel.offsetHeight}px`);});networkPanelObserver.observe(panel);}
+          });});panel.addEventListener('toggle',event=>{if(event.target.matches('[data-network-branch]'))(state.mapNetworkBranches||={})[event.target.dataset.networkBranch]=event.target.open;},true);networkPanelObserver=new ResizeObserver(()=>{setLayoutValues(element.closest('.asset-map-shell'),{'--network-panel-height':`${panel.offsetHeight}px`});});networkPanelObserver.observe(panel);}
       };
       refreshSelection=({focusMember=false,focusAsset=false}={})=>{
         if(liveMap!==labelMap||!element.clientWidth||!element.clientHeight)return false;
@@ -328,8 +352,8 @@ function positionMaximizedAssetMap() {
   const header = main?.querySelector('.page-header');
   const headerBounds = header?.getBoundingClientRect();
   const top = headerBounds?.height ? headerBounds.bottom : document.querySelector('.mobile-appbar')?.getBoundingClientRect().bottom || 0;
-  shell.style.setProperty('--asset-map-top', `${Math.round(top)}px`);
-  shell.style.setProperty('--asset-map-left', `${Math.round(main?.getBoundingClientRect().left || 0)}px`);
+  setLayoutValues(shell,{'--asset-map-top':`${Math.round(top)}px`});
+  setLayoutValues(shell,{'--asset-map-left':`${Math.round(main?.getBoundingClientRect().left||0)}px`});
 }
 function assetLocation(item) {
   if (item.location) return item.location;
@@ -375,14 +399,7 @@ return {
   get overlays() { return liveMapOverlays; },
   get playback() { return weatherPlayback; },
   set playback(value) { weatherPlayback = value; },
-  dispose() {
-    stopWeatherPlayback();
-    networkPanelObserver?.disconnect();networkPanelObserver=null;refreshSelection=null;
-    if (liveMap) {
-      mapCamera = { center: liveMap.getCenter(), zoom: liveMap.getZoom() };
-      liveMap.remove();
-      liveMap = liveMapOverlays = assetMarker = null;
-    }
-  },
+  prepareRender(){mapRequest++;stopWeatherPlayback();networkPanelObserver?.disconnect();},
+  dispose:disposeMap,
 };
 }

@@ -1,14 +1,19 @@
 export function normalizeAppearance(value = {}) {
   return {
-    theme: ['light', 'dark', 'weather'].includes(value?.theme) ? value.theme : 'light',
+    theme: ['light', 'dark', 'weather'].includes(value?.theme) ? value.theme : 'weather',
     weather: ['clear', 'overcast', 'rain', 'neutral'].includes(value?.weather) ? value.weather : 'clear',
     motion: value?.motion !== false,
+    defaultVersion: 1,
   };
+}
+// Adopt weather for legacy light defaults; later Account selections remain saved.
+export function restoreAppearance(value) {
+  const chosen=value?.defaultVersion===1||value?.theme==='dark';
+  return normalizeAppearance({...value,theme:chosen?value?.theme:'weather'});
 }
 export function applyAppearance(preference) {
   const dark = preference.theme === 'dark';
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#171b20' : '#fafaf9');
 }
 export function appearanceSettings(preference) {

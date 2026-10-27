@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {createMemberControls} from '../dist/member-controller.js';
+import {matchingMembers} from '../dist/member-view.js';
+const state={role:'dispatch',memberPage:3};let renders=0,focused=0;
+const checkbox={dataset:{memberFilter:'status'},value:'out',checked:true,matches:selector=>selector==='[data-member-filter]',focus(){focused++;}};
+const controls=createMemberControls({state,render:()=>renders++,document:{querySelector:()=>({focus(){focused++;}}),querySelectorAll:()=>[checkbox]}});
+// Fresh state must retain its first filter, rather than mutate a temporary object.
+assert.equal(controls.change(checkbox),true);assert.deepEqual(state.memberFilters,{status:['out']});assert.equal(state.memberPage,0);
+const records=[{id:'1',name:'A',location:'Road',restored:false},{id:'2',name:'B',location:'Road',restored:true}];
+assert.deepEqual(matchingMembers(records,'',state.memberFilters).map(m=>m.id),['1']);
+checkbox.value='restored';controls.change(checkbox);assert.deepEqual(state.memberFilters.status,['out','restored']);
+checkbox.checked=false;checkbox.value='out';controls.change(checkbox);assert.deepEqual(state.memberFilters.status,['restored']);
+const target=(dataset={},attributes=[])=>({dataset,hasAttribute:name=>attributes.includes(name)});
+controls.click(target({memberSort:'location'}));assert.deepEqual(state.memberSort,{key:'location',direction:'asc'});
+controls.click(target({memberSort:'location'}));assert.equal(state.memberSort.direction,'desc');
+controls.click(target({},['data-member-sort-direction']));assert.equal(state.memberSort.direction,'asc');
+controls.change({value:'status',matches:s=>s==='[data-member-sort-select]'});assert.deepEqual(state.memberSort,{key:'status',direction:'asc'});
+controls.click(target({memberFilterOpen:'status'}));assert.equal(state.memberFilterOpen,'status');
+controls.keydown({key:'Escape'});assert.equal(state.memberFilterOpen,null);
+controls.click(target({memberPage:'2'}));assert.equal(state.memberPage,2);
+controls.input({value:'Road',matches:s=>s==='[data-enriched-member-search]'});assert.equal(state.memberQuery,'Road');assert.equal(state.memberPage,0);
+controls.click(target({},['data-member-clear']));assert.deepEqual(state.memberFilters,{});assert.equal(state.memberQuery,'');
+state.role='field';checkbox.dataset.memberFilter='medical';checkbox.value='priority';checkbox.checked=true;const before=renders;
+controls.change(checkbox);assert.deepEqual(state.memberFilters,{});assert.equal(renders,before);
+assert.equal(controls.click(target()),false);assert.equal(controls.input({matches:()=>false}),false);assert.ok(focused);
+console.log('Passed: member controls retain first filters, AND/OR inputs, sort direction, paging, search reset, focus and medical visibility rules.');
