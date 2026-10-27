@@ -43,30 +43,33 @@
 .onboarding-flow .voice-button span { display:inline; font-size:var(--text-caption); }
 .onboarding-flow .send-button { min-height:44px; height:auto; font-size:var(--text-caption); padding:10px 18px; }
 
-.onboarding-compose-scene .onboarding-composer-focus { transition:opacity .26s ease,transform .26s ease; }
-.onboarding-compose-scene.is-sending .onboarding-composer-focus { opacity:0; transform:translateY(-18px); }
-.onboarding-sent-preview { margin-bottom:var(--space-4); }
-.onboarding-sent-preview[hidden] { display:none; }
-.onboarding-demo-bubble { width:88%; max-width:88%; margin:0 0 0 auto; animation:onboarding-message-arrive .32s ease-out; }
+.onboarding-message-stage { display:grid; align-items:center; margin-bottom:var(--space-4); }
+.onboarding-message-stage > * { grid-area:1 / 1; }
+.onboarding-sent-preview { margin:0; }
+.onboarding-sent-preview[hidden] { display:block; visibility:hidden; }
+.onboarding-demo-bubble { width:88%; max-width:88%; margin:0 0 0 auto; animation:onboarding-message-arrive .24s ease-out; }
 .onboarding-demo-bubble .message-bubble { padding:14px var(--space-4); }
 .onboarding-demo-bubble .message-actions { display:none; }
-.has-preview-message .onboarding-muted-events { gap:6px; padding-bottom:14px; font-size:var(--text-caption); }
-.has-preview-message .onboarding-muted-events span { padding:6px var(--space-3); }
-.onboarding-flow .has-preview-message .composer:not(.voice-composer) .composer-box { min-height:140px; gap:10px; }
-.onboarding-flow .has-preview-message .composer:not(.voice-composer) [data-composer-input] { min-height:40px; }
+.has-preview-message .onboarding-muted-events { visibility:hidden; }
 .onboarding-focus-card { --entry-opacity:1; animation:onboarding-card-arrive 500ms ease-out both; }
 .onboarding-card-stack .onboarding-stack-rest .incident-card { --entry-opacity:.5; animation:onboarding-card-arrive 500ms 220ms ease-out both; }
 .onboarding-card-stack .onboarding-stack-rest .incident-card + .incident-card { --entry-opacity:.25; animation-delay:440ms; }
-.onboarding-flow .onboarding-composer-focus .composer:not(.voice-composer) .composer-box { min-height:112px; padding:var(--space-3) 14px; gap:var(--space-2); }
-.onboarding-flow .onboarding-composer-focus .composer:not(.voice-composer) [data-composer-input] { min-height:44px; max-height:96px; }
-.onboarding-flow .onboarding-composer-focus .voice-button { width:112px; justify-content:center; transition:transform 180ms ease,background 180ms ease; }
-.onboarding-flow .voice-button .onboarding-button-waveform,.onboarding-wave-example { display:none; }
-.is-voice-press .voice-button { transform:scale(.94); background:var(--stone-200); }
-.onboarding-flow .is-voice-example .voice-button { flex-direction:column; gap:0; padding:2px 10px; background:var(--stone-100); border-radius:99px; }
-.is-voice-example .voice-button > .icon,.is-voice-example .voice-button .voice-button-label { display:none; }
-.onboarding-flow .is-voice-example .voice-button .onboarding-button-waveform { display:flex; order:0; flex:none; width:78px; height:25px; }
-.is-voice-example .voice-button .onboarding-wave-example { display:block; color:var(--stone-500); font-size:var(--text-caption); line-height:1.2; }
+.onboarding-flow .onboarding-composer-focus .composer:not(.voice-composer) .composer-box { height:148px; min-height:148px; padding:var(--space-3) 14px; gap:var(--space-2); }
+.onboarding-flow .onboarding-composer-focus .composer:not(.voice-composer) [data-composer-input] { min-height:72px; max-height:72px; }
+.onboarding-flow .onboarding-composer-focus .voice-button { position:relative; order:1; flex:none; width:44px; min-width:44px; padding:var(--space-2); justify-content:center; border-radius:50%; background:var(--stone-100); transition:background 180ms ease; }
+.onboarding-flow .onboarding-composer-focus .voice-button-label { display:none; }
+.onboarding-flow .onboarding-composer-focus .send-button { order:2; display:grid; place-items:center; flex:none; width:44px; height:44px; min-height:44px; padding:0; border:0; border-radius:50%; background:var(--stone-100); color:var(--stone-900); }
+.onboarding-flow .onboarding-composer-focus :is(.send-button,.voice-button):hover { background:var(--stone-200); }
+.onboarding-pause-icon { display:none; }
+.onboarding-flow .onboarding-composer-focus .onboarding-button-waveform { order:0; display:flex; flex:none; width:108px; height:24px; margin-right:auto; opacity:0; transition:opacity 180ms ease; }
+.onboarding-flow .is-voice-example .onboarding-button-waveform { opacity:1; }
+.is-voice-example .voice-button > .icon { display:none; }
+.is-voice-example .onboarding-pause-icon { display:block; }
 .is-voice-example .onboarding-button-waveform i { animation:voice-demo-wave .55s ease-in-out infinite alternate; animation-delay:calc(var(--n) * 35ms); }
+.is-voice-paused .onboarding-button-waveform i { animation-play-state:paused; }
+.is-voice-paused .onboarding-pause-icon { visibility:hidden; }
+.is-voice-paused .voice-button::after { content:'▶'; position:absolute; font-size:var(--text-body); }
+
 @keyframes onboarding-card-arrive { from {opacity:0;transform:translateY(14px);} to {opacity:var(--entry-opacity);transform:translateY(0);} }
 @keyframes onboarding-message-arrive { from {opacity:0;transform:translateY(20px);} to {opacity:1;transform:translateY(0);} }
 

@@ -1,12 +1,12 @@
-import {createMapLibraryLoader} from './map-library.js?v=prototype-intro244';
-import {setLayoutValues} from './runtime-layout.js?v=prototype-intro244';
-import {mapRenderKey} from './render-lifecycle.js?v=prototype-intro244';
-import { networkPanel, utilitySymbol } from './network-view.js?v=prototype-intro244';
-import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=prototype-intro244';
-import { currentDate } from './mock-data.js?v=prototype-intro244';
-import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=prototype-intro244';
-import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=prototype-intro244';
-import { escapeHtml } from './ui-utils.js?v=prototype-intro244';
+import {createMapLibraryLoader} from './map-library.js?v=prototype-voice245';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-voice245';
+import {mapRenderKey} from './render-lifecycle.js?v=prototype-voice245';
+import { networkPanel, utilitySymbol } from './network-view.js?v=prototype-voice245';
+import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=prototype-voice245';
+import { currentDate } from './mock-data.js?v=prototype-voice245';
+import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=prototype-voice245';
+import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=prototype-voice245';
+import { escapeHtml } from './ui-utils.js?v=prototype-voice245';
 
 // One Leaflet lifecycle shared by queue, summary preview, map tab, and chat panel.
 // Callbacks read current app state; the module owns its map and playback resources.

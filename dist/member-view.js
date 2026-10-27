@@ -1,6 +1,6 @@
-import { renderMessage, messageAction } from './message-view.js?v=prototype-intro244';
-import { escapeHtml } from './ui-utils.js?v=prototype-intro244';
-import { displayTime, minutes } from './outage-model.js?v=prototype-intro244';
+import { renderMessage, messageAction } from './message-view.js?v=prototype-voice245';
+import { escapeHtml } from './ui-utils.js?v=prototype-voice245';
+import { displayTime, minutes } from './outage-model.js?v=prototype-voice245';
 
 export const canViewMedical=role=>['dispatch','support'].includes(role);
 export function latestObservation(member){

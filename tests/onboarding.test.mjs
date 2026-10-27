@@ -119,3 +119,16 @@ showOnboardingIntro(introRoot,{environment:introEnvironment});assert.equal(intro
 while(introTimers.size){const [id,fn]=introTimers.entries().next().value;introTimers.delete(id);fn();}
 assert.ok(introClasses.has('is-leaving'));assert.equal(introRoot.inert,false);assert.equal(introRemoved,true);
 console.log('Passed: logo intro fades away and restores onboarding interaction.');
+
+const controlled=previewFixture(),voiceHandlers=new Map(),sendHandlers=new Map(),controlTimers=new Map();let controlId=0;
+const control=handlers=>({addEventListener:(type,fn)=>handlers.set(type,fn),removeEventListener:type=>handlers.delete(type),setAttribute(){},removeAttribute(){}});
+const pauseControl=control(voiceHandlers),sendControl=control(sendHandlers),originalQuery=controlled.scene.querySelector;
+controlled.scene.querySelector=selector=>selector==='.voice-button'?pauseControl:selector==='.send-button'?sendControl:originalQuery(selector);
+connectOnboardingPreview(controlled.scene,{environment:{matchMedia:()=>({matches:false}),setTimeout:fn=>{controlTimers.set(++controlId,fn);return controlId;},clearTimeout:id=>controlTimers.delete(id)}});
+const tickControl=()=>{const [id,fn]=controlTimers.entries().next().value;controlTimers.delete(id);fn();};
+tickControl();tickControl();const partial=controlled.input.value,event={preventDefault(){},stopPropagation(){}};
+voiceHandlers.get('click')(event);assert.equal(controlTimers.size,0);assert.equal(controlled.input.value,partial);assert.ok(controlled.classes.has('is-voice-paused'));
+voiceHandlers.get('click')(event);assert.equal(controlTimers.size,1);tickControl();assert.notEqual(controlled.input.value,partial);
+sendHandlers.get('click')(event);assert.equal(controlled.bubble.hidden,false);assert.equal(controlTimers.size,0);assert.equal(voiceHandlers.size,0);assert.equal(sendHandlers.size,0);
+const voiceScreen=renderOnboarding({productName:'Accio',step:2});assert.ok(voiceScreen.includes('onboarding-pause-icon'));assert.ok(voiceScreen.includes('class="send-button"'));assert.ok(!voiceScreen.includes('onboarding-wave-example'));
+console.log('Passed: onboarding waveform pause/resume, send preview and listener/timer cleanup.');
