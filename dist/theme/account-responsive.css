@@ -229,7 +229,10 @@
 .map-timeline-heading { align-items: center; }
 .map-timeline-heading strong { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .map-timeline-heading span { white-space: nowrap; font-weight: var(--weight-semibold); }
-.map-truck-icon { display: grid; place-items: center; border: 2px solid var(--white); border-radius: 50%; background: #57534e; color: var(--white); box-shadow: 0 2px 7px #1c19174d; font-size: var(--text-input); line-height: 1; }
+.map-truck-icon,.map-outage-symbol { display:grid; place-items:center; border:1px solid var(--white); border-radius:50%; background:var(--stone-700); color:var(--white); box-shadow:none; }
+.map-outage-symbol { background:var(--stone-900); }
+.map-outage-symbol.is-restored { background:var(--restored-ink); }
+.map-truck-icon .utility-symbol,.map-outage-symbol .utility-symbol { width:18px; height:18px; }
 .map-timeline input { display: block; width: 100%; margin: 11px 0 var(--space-1); accent-color: var(--stone-900); }
 .map-time-labels { display: flex; justify-content: space-between; color: var(--stone-500); font-size: var(--text-caption); }
 .map-load-error { margin: 35vh auto; max-width: 290px; padding: var(--space-4); border-radius: 12px; background: var(--white); text-align: center; font-size: var(--text-body); }

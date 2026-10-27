@@ -16,7 +16,8 @@ This is a buildless static prototype. Edit `dist/`; no framework or build instal
 | Deterministic electrical paths, operational labels, work report projection | `dist/map-content.js` |
 | Pinned map-provider loading (only on first map use) | `dist/map-library.js` |
 | Shared map entry, tree/member selection and return routing | `dist/map-interactions.js` |
-| Expandable map network schematic and utility device symbols | `dist/network-view.js` |
+| Expandable map network schematic | `dist/network-view.js` |
+| Shared map/tree symbols, Phosphor subset and electrical type glyphs | `dist/map-symbols.js`, `MAP_ICONS.md` |
 | Map preview/full screen, labels, geometry, persistent selection, member service card, Leaflet lifecycle | `dist/map-workspace.js` |
 | Updates bubbles, source disclosures, original reports and correction forms | `dist/timeline-view.js` |
 | Member search/filter/sort/paging interactions | `dist/member-controller.js` |

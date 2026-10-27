@@ -1,32 +1,33 @@
-import {createCalendarControls} from './calendar-controller.js?v=prototype-forecast249';
-import {createProjectControls} from './project-controller.js?v=prototype-forecast249';
-import {createMemberControls} from './member-controller.js?v=prototype-forecast249';
-import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-forecast249';
-import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-forecast249';
-import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-forecast249';
-import {createBrowserStorage} from './browser-storage.js?v=prototype-forecast249';
-import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-forecast249';
-import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-forecast249';
-import { createWorkspacePages } from './workspace-pages.js?v=prototype-forecast249';
-import { createCalendarViews } from './calendar-view.js?v=prototype-forecast249';
-import { createVoiceController } from './voice-controller.js?v=prototype-forecast249';
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, onboardingProfile, showOnboardingIntro, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-forecast249';
-import { normalizeAppearance, restoreAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-forecast249';
-import { applyWeatherAppearance } from './weather-background.js?v=prototype-forecast249';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-forecast249';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-forecast249';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-forecast249';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-forecast249';
-import { projectTimeline } from './timeline-model.js?v=prototype-forecast249';
-import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-forecast249';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-forecast249';
-import { createTimelineRenderer } from './timeline-view.js?v=prototype-forecast249';
-import { escapeHtml } from './ui-utils.js?v=prototype-forecast249';
-import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-forecast249';
-import { createMapWorkspace } from './map-workspace.js?v=prototype-forecast249';
-import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-forecast249';
+import {mapSymbol} from './map-symbols.js?v=prototype-symbols250';
+import {createCalendarControls} from './calendar-controller.js?v=prototype-symbols250';
+import {createProjectControls} from './project-controller.js?v=prototype-symbols250';
+import {createMemberControls} from './member-controller.js?v=prototype-symbols250';
+import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-symbols250';
+import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-symbols250';
+import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-symbols250';
+import {createBrowserStorage} from './browser-storage.js?v=prototype-symbols250';
+import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-symbols250';
+import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-symbols250';
+import { createWorkspacePages } from './workspace-pages.js?v=prototype-symbols250';
+import { createCalendarViews } from './calendar-view.js?v=prototype-symbols250';
+import { createVoiceController } from './voice-controller.js?v=prototype-symbols250';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, onboardingProfile, showOnboardingIntro, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-symbols250';
+import { normalizeAppearance, restoreAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-symbols250';
+import { applyWeatherAppearance } from './weather-background.js?v=prototype-symbols250';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-symbols250';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-symbols250';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-symbols250';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-symbols250';
+import { projectTimeline } from './timeline-model.js?v=prototype-symbols250';
+import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-symbols250';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-symbols250';
+import { createTimelineRenderer } from './timeline-view.js?v=prototype-symbols250';
+import { escapeHtml } from './ui-utils.js?v=prototype-symbols250';
+import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-symbols250';
+import { createMapWorkspace } from './map-workspace.js?v=prototype-symbols250';
+import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-symbols250';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-forecast249';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-symbols250';
 const storage=createBrowserStorage(window);
 function readEnrichmentStore() { return storage.read('enrichment'); }
 const enrichmentStore = readEnrichmentStore();
@@ -938,7 +939,7 @@ document.addEventListener('click', async (event) => {
     case 'chat-context-toggle': state.chatContextExpanded = !state.chatContextExpanded; render(); break;
     case 'asset-speak': {
       if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) break;
-      const resetButton = () => { target.dataset.speaking = 'false'; target.innerHTML = '<span aria-hidden="true">▶</span> Listen to briefing'; target.setAttribute('aria-label', 'Listen to the full asset briefing'); };
+      const resetButton = () => { target.dataset.speaking = 'false'; target.innerHTML = mapSymbol('Play')+' Listen to briefing'; target.setAttribute('aria-label', 'Listen to the full asset briefing'); };
       if (target.dataset.speaking === 'true') { window.speechSynthesis.cancel(); resetButton(); break; }
       const asset = assetRecord(selected());
       const summary = selected().canonicalSummary || `${asset.heading}. ${assetLocation(selected())}. ${asset.summary}`;
@@ -946,7 +947,7 @@ document.addEventListener('click', async (event) => {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(summary);
       utterance.onend = utterance.onerror = resetButton;
-      target.dataset.speaking = 'true'; target.innerHTML = '<span aria-hidden="true">■</span> Stop audio'; target.setAttribute('aria-label', 'Stop asset briefing audio');
+      target.dataset.speaking = 'true'; target.innerHTML = mapSymbol('Stop')+' Stop audio'; target.setAttribute('aria-label', 'Stop asset briefing audio');
       window.speechSynthesis.speak(utterance);
       break;
     }
