@@ -1,5 +1,5 @@
-import {setLayoutValues} from './runtime-layout.js?v=prototype-weather241';
-import { escapeHtml } from './ui-utils.js?v=prototype-weather241';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-account242';
+import { escapeHtml } from './ui-utils.js?v=prototype-account242';
 
 export function createVoiceController({state,icon,composerSurface,exampleFieldUpdate,exampleReportRequest,environment=window}) {
 const window=environment,document=environment.document,navigator=environment.navigator;

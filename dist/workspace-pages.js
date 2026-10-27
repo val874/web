@@ -1,6 +1,6 @@
-import {createAccountPages} from './account-view.js?v=prototype-weather241';
-import {createProjectPages} from './project-view.js?v=prototype-weather241';
-import {createConnectorPage} from './connector-view.js?v=prototype-weather241';
+import {createAccountPages} from './account-view.js?v=prototype-account242';
+import {createProjectPages} from './project-view.js?v=prototype-account242';
+import {createConnectorPage} from './connector-view.js?v=prototype-account242';
 
 // View composition only. State and navigation stay owned by main.
 export function createWorkspacePages(dependencies){
