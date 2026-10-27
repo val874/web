@@ -1,32 +1,32 @@
-import {createCalendarControls} from './calendar-controller.js?v=prototype-account242';
-import {createProjectControls} from './project-controller.js?v=prototype-account242';
-import {createMemberControls} from './member-controller.js?v=prototype-account242';
-import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-account242';
-import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-account242';
-import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-account242';
-import {createBrowserStorage} from './browser-storage.js?v=prototype-account242';
-import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-account242';
-import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-account242';
-import { createWorkspacePages } from './workspace-pages.js?v=prototype-account242';
-import { createCalendarViews } from './calendar-view.js?v=prototype-account242';
-import { createVoiceController } from './voice-controller.js?v=prototype-account242';
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-account242';
-import { normalizeAppearance, restoreAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-account242';
-import { applyWeatherAppearance } from './weather-background.js?v=prototype-account242';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-account242';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-account242';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-account242';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-account242';
-import { projectTimeline } from './timeline-model.js?v=prototype-account242';
-import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-account242';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-account242';
-import { createTimelineRenderer } from './timeline-view.js?v=prototype-account242';
-import { escapeHtml } from './ui-utils.js?v=prototype-account242';
-import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-account242';
-import { createMapWorkspace } from './map-workspace.js?v=prototype-account242';
-import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-account242';
+import {createCalendarControls} from './calendar-controller.js?v=prototype-wording243';
+import {createProjectControls} from './project-controller.js?v=prototype-wording243';
+import {createMemberControls} from './member-controller.js?v=prototype-wording243';
+import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-wording243';
+import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-wording243';
+import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-wording243';
+import {createBrowserStorage} from './browser-storage.js?v=prototype-wording243';
+import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-wording243';
+import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-wording243';
+import { createWorkspacePages } from './workspace-pages.js?v=prototype-wording243';
+import { createCalendarViews } from './calendar-view.js?v=prototype-wording243';
+import { createVoiceController } from './voice-controller.js?v=prototype-wording243';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-wording243';
+import { normalizeAppearance, restoreAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-wording243';
+import { applyWeatherAppearance } from './weather-background.js?v=prototype-wording243';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-wording243';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-wording243';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-wording243';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-wording243';
+import { projectTimeline } from './timeline-model.js?v=prototype-wording243';
+import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-wording243';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-wording243';
+import { createTimelineRenderer } from './timeline-view.js?v=prototype-wording243';
+import { escapeHtml } from './ui-utils.js?v=prototype-wording243';
+import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-wording243';
+import { createMapWorkspace } from './map-workspace.js?v=prototype-wording243';
+import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-wording243';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-account242';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-wording243';
 const storage=createBrowserStorage(window);
 function readEnrichmentStore() { return storage.read('enrichment'); }
 const enrichmentStore = readEnrichmentStore();
@@ -529,7 +529,7 @@ function personProfile() {
     const people = teamFor(incident);
     return people.crews.some((crew) => crew.members.includes(name)) || people.dispatch?.name === name || people.support?.name === name || people.additionalPeople?.some((person) => person.name === name);
   });
-  const examples = ['Conductor damage', 'Tree on line', 'Broken pole', 'Lightning damage'];
+  const examples = ['Conductor damage', 'Tree on the line', 'Broken pole', 'Lightning damage'];
   const seed = [...name].reduce((sum, letter) => sum + letter.charCodeAt(0), 0);
   const past = [examples[seed % examples.length], examples[(seed + 1) % examples.length]];
   return `<div class="person-profile-backdrop" data-action="person-profile-close"><aside class="person-profile" role="dialog" aria-modal="true" aria-label="${escapeHtml(name)} profile"><button type="button" class="person-profile-close" data-action="person-profile-close" aria-label="Close profile">×</button><div class="person-profile-heading"><div class="team-avatar" aria-hidden="true">${escapeHtml(initials)}</div><div><h2>${escapeHtml(name)}</h2><p>${escapeHtml(role)}</p></div></div><h3>Current outages</h3><div class="person-profile-list">${assignments.length ? assignments.map((incident) => `<button type="button" data-person-outage="${incident.id}"><strong>${escapeHtml(incident.title)}</strong><span>${escapeHtml(statusFor(incident))} →</span></button>`).join('') : '<p>No other current outage assignments in this sample.</p>'}</div><h3>Past example assignments</h3><div class="person-profile-list">${past.map((title, index) => `<div><strong>${escapeHtml(title)}</strong><span>${index ? 'Nov 2' : 'Nov 7'} · Resolved</span></div>`).join('')}</div><small>Illustrative profile and assignment history for this prototype.</small></aside></div>`;
@@ -600,7 +600,7 @@ const exampleReportRequest = "How did today's storm impact our SAIDI and SAIFI? 
 const isReliabilityReportPrompt = (body) => /(storm|saidi|saifi)/i.test(body) && /(impact|numbers|report|download|file)/i.test(body);
 let disconnectOnboardingPreview=()=>{};
 const onboardingVoice=createOnboardingVoice({environment:window,
- onDraft(value,kind){state.onboardingDraft=value;state.onboardingDraftKind=kind||'example';const label=document.querySelector('.onboarding-example-label');if(label)label.textContent=(kind==='speech'?'Your draft':'Example draft')+' · Tree on line';const input=document.querySelector('#onboarding-composer-input');if(input)input.value=value;saveNavigation();sizeComposers();},
+ onDraft(value,kind){state.onboardingDraft=value;state.onboardingDraftKind=kind||'example';const label=document.querySelector('.onboarding-example-label');if(label)label.textContent=(kind==='speech'?'Your draft':'Example draft')+' · Tree on the line';const input=document.querySelector('#onboarding-composer-input');if(input)input.value=value;saveNavigation();sizeComposers();},
  onStatus(value){const status=document.querySelector('#onboarding-voice-status');if(status)status.textContent=value;const button=document.querySelector('[data-action="onboard-mic"]');if(button){button.setAttribute('aria-pressed',String(value==='Listening…'));button.querySelector('.voice-button-label').textContent=value==='Listening…'?'Stop listening':'Use voice';}}
 });
 const voiceController=createVoiceController({state,icon,composerSurface,exampleFieldUpdate,exampleReportRequest});
@@ -1112,7 +1112,7 @@ document.addEventListener('keydown', (event) => {
 });
 document.addEventListener('input', (event) => {
   if(event.target.closest('#onboarding-access')){event.target.setCustomValidity?.('');if(event.target.name==='fullName')state.fullName=event.target.value;if(event.target.name==='email')state.profileEmail=event.target.value;if(event.target.name==='role')state.role=event.target.value;saveNavigation();return;}
-  if(event.target.id==='onboarding-composer-input'){onboardingVoice.stop();const status=document.querySelector('#onboarding-voice-status');if(status)status.textContent='Draft edited · ready to continue';state.onboardingDraft=event.target.value;state.onboardingDraftKind='typed';const label=document.querySelector('.onboarding-example-label');if(label)label.textContent='Your draft · Tree on line';saveNavigation();sizeComposers();return;}
+  if(event.target.id==='onboarding-composer-input'){onboardingVoice.stop();const status=document.querySelector('#onboarding-voice-status');if(status)status.textContent='Draft edited · ready to continue';state.onboardingDraft=event.target.value;state.onboardingDraftKind='typed';const label=document.querySelector('.onboarding-example-label');if(label)label.textContent='Your draft · Tree on the line';saveNavigation();sizeComposers();return;}
   if(memberControls.input(event.target))return;
   if (event.target.id === 'voice-transcript') {
     if (voiceController.session?.demoTimer) { clearInterval(voiceController.session.demoTimer); voiceController.session.demoTimer = null; voiceController.session.form.classList.remove('is-demo'); voiceStatus('Edited transcript · ready to send.', 'ready'); }

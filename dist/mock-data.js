@@ -1,4 +1,4 @@
-import { scenarioTemplates } from './outage-model.js?v=prototype-account242';
+import { scenarioTemplates } from './outage-model.js?v=prototype-wording243';
 // Fictional outage scenarios and content used by the prototype.
 // Edit sample facts and messages here; UI behavior lives in main.js.
 

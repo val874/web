@@ -7,7 +7,7 @@ export function onboardingEffect(role,message=onboardingExample(role)){
 }
 export const ONBOARDING_HEADINGS=['Set up your access.','See what’s going on with outages.','Say or type outage updates','Share what you know with everyone.'];
 // Deliberately separate from accepted outage records and the workspace clock.
-export const exampleOutage={id:'onboarding-example',title:'Tree on line',workflow:'repairing',meters:850,metersStillOut:850,status:'Repair underway near Rogers Road',etr:'10:40',etrType:'confirmed',etrUpdatedAt:'09:45',asOf:'10:05',outageStartedAt:'08:50'};
+export const exampleOutage={id:'onboarding-example',title:'Tree on the line',workflow:'repairing',meters:850,metersStillOut:850,status:'Repair underway near Rogers Road',etr:'10:40',etrType:'confirmed',etrUpdatedAt:'09:45',asOf:'10:05',outageStartedAt:'08:50'};
 // Practice completion changes navigation/profile state only, never workspace data.
 export function completeOnboarding(state){
  state.onboardingIndex=0;state.onboardingDraft=onboardingExample(state.role);state.onboardingDraftKind='example';
