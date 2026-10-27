@@ -101,3 +101,21 @@ revealWorkspace(root,{environment:{matchMedia:()=>({matches:true})}});assert.equ
 console.log('Passed: actual Awaiting Materials status, annotation-free cards, Finish, staged workspace reveal and reduced-motion bypass.');
 
 for(const story of [firstStory,lastStory]){assert.ok(!story.includes('class="current"'));assert.ok(story.includes('phase-35 demo-first-phase'));assert.ok(story.includes('phase-50 demo-second-phase'));assert.ok(story.includes('onboarding-story-card'));assert.ok(story.includes('35m remaining'));}
+
+const {onboardingProfile,showOnboardingIntro}=await import('../dist/onboarding-view.js');
+assert.deepEqual(onboardingProfile(),{fullName:'Alex Morgan',profileEmail:'alex.morgan@example.com',role:'dispatch'});
+assert.deepEqual(onboardingProfile({name:'Sam Lee',email:'sam@utility.com',role:'field'}),{fullName:'Sam Lee',profileEmail:'sam@utility.com',role:'field'});
+assert.ok(!renderOnboarding({productName:'Accio',step:0}).includes('role-preview-note'));
+let introCreated=false;
+showOnboardingIntro({ownerDocument:{createElement(){introCreated=true;}}},{environment:{matchMedia:()=>({matches:true})}});
+assert.equal(introCreated,false);
+console.log('Passed: editable sample profile, preserved existing account values, removed role note and reduced-motion intro bypass.');
+
+const introTimers=new Map(),introClasses=new Set();let introTimerId=0,introRemoved=false;
+const introOverlay={setAttribute(){},classList:{add:name=>introClasses.add(name)},remove(){introRemoved=true;}};
+const introRoot={inert:false,ownerDocument:{createElement:()=>introOverlay,body:{append(){}}}};
+const introEnvironment={matchMedia:()=>({matches:false}),setTimeout:fn=>{introTimers.set(++introTimerId,fn);return introTimerId;},clearTimeout:id=>introTimers.delete(id),addEventListener(){},removeEventListener(){}};
+showOnboardingIntro(introRoot,{environment:introEnvironment});assert.equal(introRoot.inert,true);
+while(introTimers.size){const [id,fn]=introTimers.entries().next().value;introTimers.delete(id);fn();}
+assert.ok(introClasses.has('is-leaving'));assert.equal(introRoot.inert,false);assert.equal(introRemoved,true);
+console.log('Passed: logo intro fades away and restores onboarding interaction.');

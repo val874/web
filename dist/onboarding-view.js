@@ -1,11 +1,11 @@
-import {setLayoutValues} from './runtime-layout.js?v=prototype-wording243';
-import { escapeHtml } from './ui-utils.js?v=prototype-wording243';
-import { renderMessage } from './message-view.js?v=prototype-wording243';
-import { renderComposer } from './composer-view.js?v=prototype-wording243';
-import { outageCardContents, outageState } from './outage-presentation.js?v=prototype-wording243';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-intro244';
+import { escapeHtml } from './ui-utils.js?v=prototype-intro244';
+import { renderMessage } from './message-view.js?v=prototype-intro244';
+import { renderComposer } from './composer-view.js?v=prototype-intro244';
+import { outageCardContents, outageState } from './outage-presentation.js?v=prototype-intro244';
 
-import {ONBOARDING_EXAMPLE,onboardingExample,onboardingEffect,ONBOARDING_HEADINGS,exampleOutage} from './onboarding-model.js?v=prototype-wording243';
-export {ONBOARDING_EXAMPLE,ONBOARDING_OFFICE_EXAMPLE,onboardingExample,onboardingEffect,ONBOARDING_HEADINGS,completeOnboarding} from './onboarding-model.js?v=prototype-wording243';
+import {ONBOARDING_EXAMPLE,onboardingExample,onboardingEffect,ONBOARDING_HEADINGS,exampleOutage} from './onboarding-model.js?v=prototype-intro244';
+export {ONBOARDING_EXAMPLE,ONBOARDING_OFFICE_EXAMPLE,onboardingExample,onboardingEffect,ONBOARDING_HEADINGS,completeOnboarding,onboardingProfile} from './onboarding-model.js?v=prototype-intro244';
 
 function previewCard(item,{effect=false}={}){
  // Both story cards share the same hierarchy and fixed demonstration segments.
@@ -22,7 +22,7 @@ export function renderOnboarding({productName,step=0,fullName='',email='',role=n
  const footer=`<footer class="onboarding-footer">${step?'<button type="button" class="intro-back" data-action="onboard-back">← Back</button>':'<span></span>'}<ol class="onboarding-progress" aria-label="Onboarding progress">${ONBOARDING_HEADINGS.map((title,index)=>`<li ${index===step?'aria-current="step"':''}><span class="sr-only">${index+1}. ${escapeHtml(title)}</span></li>`).join('')}</ol>${next}</footer>`;
  let content;
  if(step===0){
-  content=`<form id="onboarding-access" class="onboarding-access"><div class="auth-fields"><label for="access-name">Name<input id="access-name" name="fullName" autocomplete="name" maxlength="80" value="${escapeHtml(fullName)}" placeholder="Your name" required></label><label for="access-email">Work email<input id="access-email" name="email" type="email" inputmode="email" autocomplete="email" value="${escapeHtml(email)}" placeholder="you@company.com" required></label><label for="access-role">Role<select id="access-role" name="role" required aria-describedby="role-preview-note"><option value="" ${role?'':'selected'} disabled>Choose your role</option>${roles.map(item=>`<option value="${item.id}" ${role===item.id?'selected':''}>${escapeHtml(item.name)}</option>`).join('')}</select></label><small id="role-preview-note">Role previews available actions; permissions are not enforced.</small></div></form>`;
+  content=`<form id="onboarding-access" class="onboarding-access"><div class="auth-fields"><label for="access-name">Name<input id="access-name" name="fullName" autocomplete="name" maxlength="80" value="${escapeHtml(fullName)}" placeholder="Your name" required></label><label for="access-email">Work email<input id="access-email" name="email" type="email" inputmode="email" autocomplete="email" value="${escapeHtml(email)}" placeholder="you@company.com" required></label><label for="access-role">Role<select id="access-role" name="role" required><option value="" ${role?'':'selected'} disabled>Choose your role</option>${roles.map(item=>`<option value="${item.id}" ${role===item.id?'selected':''}>${escapeHtml(item.name)}</option>`).join('')}</select></label></div></form>`;
  }else if(step===1){
   content=`<div class="onboarding-card-stack"><button type="button" class="incident-card outage-summary-card onboarding-story-card onboarding-focus-card" data-action="onboard-open" aria-label="Open Tree on the line and continue">${previewCard(exampleOutage)}</button><div class="onboarding-stack-rest" aria-hidden="true" inert><div class="incident-card outage-summary-card">${previewCard({...exampleOutage,title:'Wire across driveway',meters:12,metersStillOut:12,workflow:'en_route',status:'Crew traveling'})}</div><div class="incident-card outage-summary-card">${previewCard({...exampleOutage,title:'Broken pole',meters:260,metersStillOut:260})}</div></div></div>`;
  }else if(step===2){
@@ -132,4 +132,19 @@ export function revealWorkspace(root,{environment=window}={}){
  const frame=root.querySelector('.sidebar');setLayoutValues(frame,{'--reveal-delay':`${navigationDelay}ms`});frame?.classList.add('workspace-reveal-frame');
  const navigation=[...root.querySelectorAll('.brand-row, .nav-primary > .nav-item, .chat-section, .nav-bottom, .mobile-appbar > *')];
  navigation.forEach((item,index)=>{setLayoutValues(item,{'--reveal-delay':`${navigationDelay+100+Math.min(index,5)*55}ms`});item.classList.add('workspace-reveal-item');});
+}
+
+// A short brand introduction, independent of practice data and workspace loading.
+export function showOnboardingIntro(root,{environment=window}={}){
+ if(!root||environment.matchMedia('(prefers-reduced-motion: reduce)').matches)return ()=>{};
+ const document=root.ownerDocument,overlay=document.createElement('div');
+ overlay.className='onboarding-logo-intro';
+ overlay.setAttribute('role','status');overlay.setAttribute('aria-label','Loading Accio');
+ overlay.innerHTML='<img src="./assets/accio-logo-black.svg" width="212" height="27" alt="Accio Labs">';
+ const wasInert=root.inert;root.inert=true;document.body.append(overlay);
+ let fadeTimer,removeTimer;
+ const cleanup=()=>{environment.clearTimeout(fadeTimer);environment.clearTimeout(removeTimer);overlay.remove();root.inert=wasInert;environment.removeEventListener('pagehide',cleanup);};
+ fadeTimer=environment.setTimeout(()=>{overlay.classList.add('is-leaving');removeTimer=environment.setTimeout(cleanup,220);},1100);
+ environment.addEventListener('pagehide',cleanup,{once:true});
+ return cleanup;
 }
