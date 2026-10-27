@@ -1,32 +1,32 @@
-import {createCalendarControls} from './calendar-controller.js?v=prototype-voice245';
-import {createProjectControls} from './project-controller.js?v=prototype-voice245';
-import {createMemberControls} from './member-controller.js?v=prototype-voice245';
-import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-voice245';
-import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-voice245';
-import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-voice245';
-import {createBrowserStorage} from './browser-storage.js?v=prototype-voice245';
-import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-voice245';
-import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-voice245';
-import { createWorkspacePages } from './workspace-pages.js?v=prototype-voice245';
-import { createCalendarViews } from './calendar-view.js?v=prototype-voice245';
-import { createVoiceController } from './voice-controller.js?v=prototype-voice245';
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, onboardingProfile, showOnboardingIntro, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-voice245';
-import { normalizeAppearance, restoreAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-voice245';
-import { applyWeatherAppearance } from './weather-background.js?v=prototype-voice245';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-voice245';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-voice245';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-voice245';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-voice245';
-import { projectTimeline } from './timeline-model.js?v=prototype-voice245';
-import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-voice245';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-voice245';
-import { createTimelineRenderer } from './timeline-view.js?v=prototype-voice245';
-import { escapeHtml } from './ui-utils.js?v=prototype-voice245';
-import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-voice245';
-import { createMapWorkspace } from './map-workspace.js?v=prototype-voice245';
-import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-voice245';
+import {createCalendarControls} from './calendar-controller.js?v=prototype-private246';
+import {createProjectControls} from './project-controller.js?v=prototype-private246';
+import {createMemberControls} from './member-controller.js?v=prototype-private246';
+import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-private246';
+import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-private246';
+import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-private246';
+import {createBrowserStorage} from './browser-storage.js?v=prototype-private246';
+import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-private246';
+import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-private246';
+import { createWorkspacePages } from './workspace-pages.js?v=prototype-private246';
+import { createCalendarViews } from './calendar-view.js?v=prototype-private246';
+import { createVoiceController } from './voice-controller.js?v=prototype-private246';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, onboardingProfile, showOnboardingIntro, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-private246';
+import { normalizeAppearance, restoreAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-private246';
+import { applyWeatherAppearance } from './weather-background.js?v=prototype-private246';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-private246';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-private246';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-private246';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-private246';
+import { projectTimeline } from './timeline-model.js?v=prototype-private246';
+import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-private246';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-private246';
+import { createTimelineRenderer } from './timeline-view.js?v=prototype-private246';
+import { escapeHtml } from './ui-utils.js?v=prototype-private246';
+import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-private246';
+import { createMapWorkspace } from './map-workspace.js?v=prototype-private246';
+import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-private246';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-voice245';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-private246';
 const storage=createBrowserStorage(window);
 function readEnrichmentStore() { return storage.read('enrichment'); }
 const enrichmentStore = readEnrichmentStore();
@@ -574,7 +574,7 @@ function outageChat() {
   const messages = drafts.length ? drafts.map((draft, index) => {
     const assistant = draft.role === 'assistant';
     return sharedChatMessage(draft,index,'outage');
-  }).join('') : `<div class="outage-chat-empty"><h2>Ask about ${escapeHtml(item.title)}</h2><p>Explore what changed, the restoration plan, or what leadership needs to know.</p></div>`;
+  }).join('') : `<div class="outage-chat-empty"><h2>Ask about ${escapeHtml(item.title)}</h2><p>Your conversation with Accio. Messages aren’t posted to the outage.</p></div>`;
   return `<main class="main-content outage-chat-main ${state.chatContextExpanded ? 'chat-context-collapsed' : ''} ${state.workspaceContextVisible ? '' : 'chat-summary-hidden'}"><header class="page-header outage-chat-header"><div class="chat-header-tab"><h1>Private</h1>${chatNavigationActions(`outage-${item.id}`)}</div><div class="outage-header-tab"><span class="outage-header-tab-icon" aria-hidden="true">${icon('ph-plug')}</span><span class="outage-header-tab-name">${escapeHtml(item.title)}</span><span class="outage-header-tab-type">Outage</span>${outageContextControls()}<button type="button" data-action="chat-context-toggle" aria-label="Close ${escapeHtml(item.title)} outage panel" title="Close outage panel">×</button></div></header><div class="outage-chat-layout"><section class="outage-chat-thread" aria-label="Private conversation about ${escapeHtml(item.title)}"><div class="outage-chat-scroll"><p class="chat-privacy-note">Your conversation with Accio. Messages aren’t posted to the outage.</p>${messages}</div>${composer()}</section>${chatScopeRail()}${outageContext()}</div></main>`;
 }
 

@@ -1,4 +1,4 @@
-import {escapeHtml} from './ui-utils.js?v=prototype-voice245';
+import {escapeHtml} from './ui-utils.js?v=prototype-private246';
 export function createAccountPages({state,roles,chatEntries,icon,appearanceSettings}){
 function accountPage() {
   const activeRole = roles.find((role) => role.id === state.role);

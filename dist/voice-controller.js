@@ -1,5 +1,5 @@
-import {setLayoutValues} from './runtime-layout.js?v=prototype-voice245';
-import { escapeHtml } from './ui-utils.js?v=prototype-voice245';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-private246';
+import { escapeHtml } from './ui-utils.js?v=prototype-private246';
 
 export function createVoiceController({state,icon,composerSurface,exampleFieldUpdate,exampleReportRequest,environment=window}) {
 const window=environment,document=environment.document,navigator=environment.navigator;
