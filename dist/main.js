@@ -1,33 +1,33 @@
-import {mapSymbol} from './map-symbols.js?v=prototype-symbols250';
-import {createCalendarControls} from './calendar-controller.js?v=prototype-symbols250';
-import {createProjectControls} from './project-controller.js?v=prototype-symbols250';
-import {createMemberControls} from './member-controller.js?v=prototype-symbols250';
-import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-symbols250';
-import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-symbols250';
-import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-symbols250';
-import {createBrowserStorage} from './browser-storage.js?v=prototype-symbols250';
-import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-symbols250';
-import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-symbols250';
-import { createWorkspacePages } from './workspace-pages.js?v=prototype-symbols250';
-import { createCalendarViews } from './calendar-view.js?v=prototype-symbols250';
-import { createVoiceController } from './voice-controller.js?v=prototype-symbols250';
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, onboardingProfile, showOnboardingIntro, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-symbols250';
-import { normalizeAppearance, restoreAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-symbols250';
-import { applyWeatherAppearance } from './weather-background.js?v=prototype-symbols250';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-symbols250';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-symbols250';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-symbols250';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-symbols250';
-import { projectTimeline } from './timeline-model.js?v=prototype-symbols250';
-import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-symbols250';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-symbols250';
-import { createTimelineRenderer } from './timeline-view.js?v=prototype-symbols250';
-import { escapeHtml } from './ui-utils.js?v=prototype-symbols250';
-import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-symbols250';
-import { createMapWorkspace } from './map-workspace.js?v=prototype-symbols250';
-import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-symbols250';
+import {mapSymbol} from './map-symbols.js?v=prototype-navigation251';
+import {createCalendarControls} from './calendar-controller.js?v=prototype-navigation251';
+import {createProjectControls} from './project-controller.js?v=prototype-navigation251';
+import {createMemberControls} from './member-controller.js?v=prototype-navigation251';
+import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-navigation251';
+import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-navigation251';
+import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-navigation251';
+import {createBrowserStorage} from './browser-storage.js?v=prototype-navigation251';
+import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-navigation251';
+import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-navigation251';
+import { createWorkspacePages } from './workspace-pages.js?v=prototype-navigation251';
+import { createCalendarViews } from './calendar-view.js?v=prototype-navigation251';
+import { createVoiceController } from './voice-controller.js?v=prototype-navigation251';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, onboardingProfile, showOnboardingIntro, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-navigation251';
+import { normalizeAppearance, restoreAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-navigation251';
+import { applyWeatherAppearance } from './weather-background.js?v=prototype-navigation251';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-navigation251';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-navigation251';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-navigation251';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-navigation251';
+import { projectTimeline } from './timeline-model.js?v=prototype-navigation251';
+import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-navigation251';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-navigation251';
+import { createTimelineRenderer } from './timeline-view.js?v=prototype-navigation251';
+import { escapeHtml } from './ui-utils.js?v=prototype-navigation251';
+import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-navigation251';
+import { createMapWorkspace } from './map-workspace.js?v=prototype-navigation251';
+import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-navigation251';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-symbols250';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-navigation251';
 const storage=createBrowserStorage(window);
 function readEnrichmentStore() { return storage.read('enrichment'); }
 const enrichmentStore = readEnrichmentStore();
@@ -278,7 +278,6 @@ function sidebar() {
     <div class="brand-row">${collapsed ? '' : `<strong>${productName}</strong>`}<button class="icon-button collapse-button" data-action="${mobile ? 'mobile-nav' : 'sidebar'}" aria-label="${mobile ? 'Close navigation' : state.navPeek ? 'Keep navigation open' : `${collapsed ? 'Expand' : 'Collapse'} sidebar`}">${icon(mobile ? 'ph-x' : collapsed || state.navPeek ? 'panel-left-open' : 'panel-left-close')}</button></div>
     <nav class="nav-primary" aria-label="Main navigation">
       <button class="nav-item ${state.page === 'home' || outagePage ? 'active' : ''}" data-page="home" data-tooltip="Outages" aria-label="Outages">${icon('ph-house')}<span>Outages</span></button>
-      <button class="nav-item ${['projects', 'project'].includes(state.page) ? 'active' : ''}" data-page="projects" data-tooltip="Projects" aria-label="Projects">${icon('ph-folder')}<span>Projects</span></button>
       <button class="nav-item new-chat ${state.page === 'new-chat' ? 'active' : ''}" data-action="new-chat" data-tooltip="New chat" aria-label="New chat">${icon('ph-plus')}<span>New chat</span></button>
       ${pinned.length || recentChats.length ? `<div class="chat-section"><div class="sidebar-recent-heading"><h2>Recent</h2></div>${group('Pinned', pinned)}${recentChats.map(chatRow).join('')}</div>` : ''}
     </nav>
@@ -688,7 +687,7 @@ function render() {
   const markup=renderWorkspaceShell({state,outage:selected(),project:activeProject(),productName,homeDatePicker,mobileLayoutSwitch,chatNavigationActions,icon,sidebarMarkup:sidebar(),content,overlays});
   const next = document.createElement('template');
   next.innerHTML = markup;
-  for (const selector of ['[data-page="home"]', '[data-page="projects"]', '[data-action="new-chat"]', '.nav-bottom [data-page="account"]']) {
+  for (const selector of ['[data-page="home"]', '[data-action="new-chat"]', '.nav-bottom [data-page="account"]']) {
     const currentButton = document.querySelector(`#app .sidebar ${selector}`);
     const nextButton = next.content.querySelector(`.sidebar ${selector}`);
     if (currentButton && nextButton) {

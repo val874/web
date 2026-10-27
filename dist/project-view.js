@@ -1,5 +1,5 @@
-import {escapeHtml} from './ui-utils.js?v=prototype-symbols250';
-import {projectIdForChat} from './project-model.js?v=prototype-symbols250';
+import {escapeHtml} from './ui-utils.js?v=prototype-navigation251';
+import {projectIdForChat} from './project-model.js?v=prototype-navigation251';
 export function createProjectPages({state,icon,activeProject,chatEntries=()=>[]}){
  const conversations=()=>chatEntries().filter(entry=>!entry.meta?.archived);
  const inProject=id=>conversations().filter(entry=>projectIdForChat(state,entry.key)===id);

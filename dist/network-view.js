@@ -1,7 +1,7 @@
-import { relevantNetworkNodes } from './map-content.js?v=prototype-symbols250';
-import {escapeHtml} from './ui-utils.js?v=prototype-symbols250';
-import {mapSymbol as utilitySymbol} from './map-symbols.js?v=prototype-symbols250';
-export {mapSymbol as utilitySymbol} from './map-symbols.js?v=prototype-symbols250';
+import { relevantNetworkNodes } from './map-content.js?v=prototype-navigation251';
+import {escapeHtml} from './ui-utils.js?v=prototype-navigation251';
+import {mapSymbol as utilitySymbol} from './map-symbols.js?v=prototype-navigation251';
+export {mapSymbol as utilitySymbol} from './map-symbols.js?v=prototype-navigation251';
 const branchImpact=node=>{
  const impact=node?.impact;if(!impact)return '';
  return impact.out?`${impact.out} out${impact.restored?` · ${impact.restored} restored`:''}`:impact.restored?`${impact.restored} restored`:'';
