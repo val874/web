@@ -1,12 +1,12 @@
-import {createMapLibraryLoader} from './map-library.js?v=prototype-navigation251';
-import {setLayoutValues} from './runtime-layout.js?v=prototype-navigation251';
-import {mapRenderKey} from './render-lifecycle.js?v=prototype-navigation251';
-import { networkPanel } from './network-view.js?v=prototype-navigation251';
-import {mapSymbol as utilitySymbol} from './map-symbols.js?v=prototype-navigation251';
-import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=prototype-navigation251';
-import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=prototype-navigation251';
-import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=prototype-navigation251';
-import { escapeHtml } from './ui-utils.js?v=prototype-navigation251';
+import {createMapLibraryLoader} from './map-library.js?v=prototype-member-message252';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-member-message252';
+import {mapRenderKey} from './render-lifecycle.js?v=prototype-member-message252';
+import { networkPanel } from './network-view.js?v=prototype-member-message252';
+import {mapSymbol as utilitySymbol} from './map-symbols.js?v=prototype-member-message252';
+import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=prototype-member-message252';
+import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=prototype-member-message252';
+import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=prototype-member-message252';
+import { escapeHtml } from './ui-utils.js?v=prototype-member-message252';
 
 // One Leaflet lifecycle shared by queue, summary preview, map tab, and chat panel.
 // Callbacks read current app state; the module owns its map and playback resources.
@@ -356,14 +356,8 @@ function assetLocation(item) {
   const base = incidents.find((incident) => item.id === incident.id || item.title.includes(incident.title));
   return base?.id === 'tree' && !item.demo ? 'Near Rogers Road · Heritage / Wake Forest · Pole 1840-31-0008' : `${item.location || 'Approximate outage area'} · exact work location unconfirmed`;
 }
-function assetDirections(item) {
-  const content=crewMapContent(item),access=content.nodes.find(n=>n.type==='Access location'),destination=access?.point||content.work?.point||locationFor(item);
-  const destinationLabel=access?`recorded access point: ${access.label}`:content.work?`reported work area: ${content.work.detail}`:'approximate outage location';
-  const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination.join(','))}&travelmode=driving`;
-  return `<a class="asset-directions" href="${directions}" target="_blank" rel="noopener noreferrer" aria-label="Directions to ${escapeHtml(destinationLabel)}">Directions ${utilitySymbol('Directions')}</a>`;
-}
-function fieldLocationActions(item, className,{listen=true,directions=true}={}) {
-  return `<div class="${className} ${state.role==='field'?'':'mobile-location-actions'}">${listen?assetListenButton():''}${directions?assetDirections(item):''}</div>`;
+function fieldLocationActions(item, className) {
+  return `<div class="${className} ${state.role==='field'?'':'mobile-location-actions'}">${assetListenButton()}</div>`;
 }
 function memberLocationDetails(item) {
  const member=membersFor(item).find(m=>m.id===state.memberSelection);
@@ -379,7 +373,7 @@ function assetContent(item = selected(), compact = false) {
   const search = faultSearchExample[item.id];
   if(!compact){const content=crewMapContent(item);if(!content.nodes.some(node=>node.id===state.mapSelectedAsset&&node.type!=='Access location'))state.mapSelectedAsset=content.defaultAssetId;}
   const choices = search?.candidates.map((candidate) => `<button type="button" class="fault-candidate ${state.focusedFaultCandidate === candidate.id ? 'selected' : ''}" data-fault-candidate="${candidate.id}" aria-pressed="${state.focusedFaultCandidate === candidate.id}"><span class="fault-candidate-letter">${candidate.id}</span><span class="fault-candidate-content"><strong>${escapeHtml(candidate.name)}${candidate.id === (item.primaryCandidate || 'A') ? ' · Primary area' : item.primaryCandidate ? ' · Initial candidate' : ''}</strong><small>${escapeHtml(item.primaryCandidate === 'B' ? candidate.id === 'B' ? 'Field observation now favors the southern lateral. Equipment failure remains unconfirmed.' : item.restoredCount ? `${item.restoredCount} northern services restored; retained as an initial candidate. No confirmed equipment failure.` : 'Initially supported by AMI clustering; no longer the primary investigation area.' : candidate.evidence + ' ' + candidate.gap)}</small></span></button>`).join('') || '';
-  return `<section class="asset-view ${search ? 'fault-search-view' : ''} ${compact ? 'summary-location-map' : 'full-outage-map'}" aria-label="Outage location">${!compact?mobilePinnedProgress(item,{map:true}):''}<div class="asset-map-shell ${search ? 'fault-map-shell' : ''}"><div class="asset-map" id="asset-location-map" ${compact ? 'inert' : ''} role="application" aria-label="${search ? 'Map showing two possible lateral sections, transformers T-14 and T-19, and Crew 3' : `Approximate outage location for ${escapeHtml(item.title)}`}"></div>${compact ? `<button type="button" class="map-preview-open" data-action="location-toggle" aria-label="Expand map for ${escapeHtml(search ? search.feeder : assetLocation(item))}" aria-expanded="false" aria-controls="asset-location-map"></button>` : ''}${!compact ? fieldLocationActions(item, 'full-map-briefing') : ''}${!compact?networkPanelMarkup(item):''}<div class="asset-map-actions"><button type="button" class="map-maximize" data-action="${compact ? 'map-maximize' : 'map-close'}" aria-label="${compact ? 'Expand map' : 'Close map'}" title="${compact ? 'Expand map' : 'Close map'}" aria-expanded="${!compact}">${mapExpandControl(!compact)}</button></div>${search ? `<div class="fault-map-options"><div class="fault-candidate-list" role="group" aria-label="Inspect possible fault sections on expanded map">${choices}</div></div>` : ''}</div>${compact ? `<div class="summary-location-footer"><p class="map-preview-caption">${escapeHtml(search ? search.feeder : assetLocation(item))}</p>${fieldLocationActions(item,'summary-location-actions',{listen:false})}</div>` : ''}</section>`;
+  return `<section class="asset-view ${search ? 'fault-search-view' : ''} ${compact ? 'summary-location-map' : 'full-outage-map'}" aria-label="Outage location">${!compact?mobilePinnedProgress(item,{map:true}):''}<div class="asset-map-shell ${search ? 'fault-map-shell' : ''}"><div class="asset-map" id="asset-location-map" ${compact ? 'inert' : ''} role="application" aria-label="${search ? 'Map showing two possible lateral sections, transformers T-14 and T-19, and Crew 3' : `Approximate outage location for ${escapeHtml(item.title)}`}"></div>${compact ? `<button type="button" class="map-preview-open" data-action="location-toggle" aria-label="Expand map for ${escapeHtml(search ? search.feeder : assetLocation(item))}" aria-expanded="false" aria-controls="asset-location-map"></button>` : ''}${!compact ? fieldLocationActions(item, 'full-map-briefing') : ''}${!compact?networkPanelMarkup(item):''}<div class="asset-map-actions"><button type="button" class="map-maximize" data-action="${compact ? 'map-maximize' : 'map-close'}" aria-label="${compact ? 'Expand map' : 'Close map'}" title="${compact ? 'Expand map' : 'Close map'}" aria-expanded="${!compact}">${mapExpandControl(!compact)}</button></div>${search ? `<div class="fault-map-options"><div class="fault-candidate-list" role="group" aria-label="Inspect possible fault sections on expanded map">${choices}</div></div>` : ''}</div>${compact ? `<div class="summary-location-footer"><p class="map-preview-caption">${escapeHtml(search ? search.feeder : assetLocation(item))}</p></div>` : ''}</section>`;
 }
 function outageMap() {
   return `<main class="main-content detail-main outage-map-main">${header(true, true)}<div class="detail-content">${assetContent()}</div></main>`;

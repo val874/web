@@ -55,9 +55,9 @@ assert(!memberCollection(samples,6,'dispatch',[],{}).includes('member-match-coun
 
 const {memberCommunicationHistory}=await import('../dist/member-view.js');
 const sentHistory=memberCommunicationHistory([{text:'Exact published message',status:'Sent',preparedAt:'14:00',confirmedAt:'14:05',audience:11,channel:'SMS'}]);
-assert(sentHistory.includes('Exact published message'));assert(sentHistory.includes('SMS · 11 members'));assert(sentHistory.includes('2:05 PM'));assert(sentHistory.includes('data-bubble-copy="Exact published message"'));assert(!sentHistory.includes('data-update-rating'));assert(!sentHistory.includes('message-source-popover'));assert(!sentHistory.includes('message-details-trigger'));
+assert(sentHistory.includes('Exact published message'));assert(sentHistory.includes('Member message'));assert(!sentHistory.includes('SMS · 11 members'));assert(sentHistory.includes('2:05 PM'));assert(sentHistory.includes('data-bubble-copy="Exact published message"'));assert(!sentHistory.includes('data-update-rating'));assert(!sentHistory.includes('message-source-popover'));assert(!sentHistory.includes('message-details-trigger'));
 const copiedHistory=memberCommunicationHistory([{text:'Not yet published',status:'Copied',preparedAt:'14:00',copiedAt:'14:03',audience:11}]);
-assert(copiedHistory.includes('Publication not confirmed'));assert(!copiedHistory.includes('Sent to'));
+assert(copiedHistory.includes('Recommended message'));assert(copiedHistory.includes('Publication not confirmed'));assert(!copiedHistory.includes('Sent to'));
 const {outageProgress}=await import('../dist/outage-presentation.js');
 const restoredOutage=snapshot(scenarioTemplates.find(s=>s.id==='tree'));
 assert(outageProgress(restoredOutage).includes('All 850 members restored'));assert(!outageProgress(restoredOutage).includes('0 members out'));

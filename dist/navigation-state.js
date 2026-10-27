@@ -1,4 +1,4 @@
-import {onboardingExample,ONBOARDING_EXAMPLE} from './onboarding-model.js?v=prototype-navigation251';
+import {onboardingExample,ONBOARDING_EXAMPLE} from './onboarding-model.js?v=prototype-member-message252';
 export const rolesForOnboarding=role=>['dispatch','field','support','leadership'].includes(role);
 export const validDate=date=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&!Number.isNaN(new Date(`${date}T12:00:00Z`).getTime());
 export function restoreNavigation(state,savedNavigation,{width,dayIncidents,incidents,workflowColumns}) {

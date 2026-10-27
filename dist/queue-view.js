@@ -1,5 +1,5 @@
-import { escapeHtml } from './ui-utils.js?v=prototype-navigation251';
-import { outageCardContents } from './outage-presentation.js?v=prototype-navigation251';
+import { escapeHtml } from './ui-utils.js?v=prototype-member-message252';
+import { outageCardContents } from './outage-presentation.js?v=prototype-member-message252';
 
 // Prioritize current interruption impact; completed incidents stay in their group.
 export function compareOutageImpact(a, b) {

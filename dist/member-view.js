@@ -1,6 +1,6 @@
-import { renderMessage, messageAction } from './message-view.js?v=prototype-navigation251';
-import { escapeHtml } from './ui-utils.js?v=prototype-navigation251';
-import { displayTime, minutes } from './outage-model.js?v=prototype-navigation251';
+import { renderMessage, messageAction } from './message-view.js?v=prototype-member-message252';
+import { escapeHtml } from './ui-utils.js?v=prototype-member-message252';
+import { displayTime, minutes } from './outage-model.js?v=prototype-member-message252';
 
 export const canViewMedical=role=>['dispatch','support'].includes(role);
 export function latestObservation(member){
@@ -66,6 +66,6 @@ export function memberCommunicationHistory(communications,outageId=''){
  return `<div class="member-communications"><div class="member-sms-list">${communications.map(c=>{
  const sent=c.status==='Sent'&&c.confirmedAt;
  const copy=messageAction('copy','Copy message',`class="member-communication-copy" data-bubble-copy="${escapeHtml(c.text)}"`);
- return renderMessage({id:`member-${outageId}-${c.id}`,className:'member-communication-message',authorHtml:`<span>${escapeHtml(c.channel||'SMS')} · ${(c.audience||0).toLocaleString()} members</span>${copy}`,bodyHtml:`<p>${escapeHtml(c.text)}</p>`,time:displayTime(c.confirmedAt||c.copiedAt||c.preparedAt),footerHtml:sent?'':'<small class="publication-pending">Publication not confirmed</small>'});
+ return renderMessage({id:`member-${outageId}-${c.id}`,className:'member-communication-message',authorHtml:`<span>${sent?'Member message':'Recommended message'}</span>${copy}`,bodyHtml:`<p>${escapeHtml(c.text)}</p>`,time:displayTime(c.confirmedAt||c.copiedAt||c.preparedAt),footerHtml:sent?'':'<small class="publication-pending">Publication not confirmed</small>'});
  }).join('')}</div></div>`;
 }
