@@ -1,12 +1,12 @@
-import {createMapLibraryLoader} from './map-library.js?v=prototype-progress240';
-import {setLayoutValues} from './runtime-layout.js?v=prototype-progress240';
-import {mapRenderKey} from './render-lifecycle.js?v=prototype-progress240';
-import { networkPanel, utilitySymbol } from './network-view.js?v=prototype-progress240';
-import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=prototype-progress240';
-import { currentDate } from './mock-data.js?v=prototype-progress240';
-import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=prototype-progress240';
-import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=prototype-progress240';
-import { escapeHtml } from './ui-utils.js?v=prototype-progress240';
+import {createMapLibraryLoader} from './map-library.js?v=prototype-weather241';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-weather241';
+import {mapRenderKey} from './render-lifecycle.js?v=prototype-weather241';
+import { networkPanel, utilitySymbol } from './network-view.js?v=prototype-weather241';
+import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=prototype-weather241';
+import { currentDate } from './mock-data.js?v=prototype-weather241';
+import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=prototype-weather241';
+import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=prototype-weather241';
+import { escapeHtml } from './ui-utils.js?v=prototype-weather241';
 
 // One Leaflet lifecycle shared by queue, summary preview, map tab, and chat panel.
 // Callbacks read current app state; the module owns its map and playback resources.

@@ -1,32 +1,32 @@
-import {createCalendarControls} from './calendar-controller.js?v=prototype-progress240';
-import {createProjectControls} from './project-controller.js?v=prototype-progress240';
-import {createMemberControls} from './member-controller.js?v=prototype-progress240';
-import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-progress240';
-import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-progress240';
-import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-progress240';
-import {createBrowserStorage} from './browser-storage.js?v=prototype-progress240';
-import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-progress240';
-import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-progress240';
-import { createWorkspacePages } from './workspace-pages.js?v=prototype-progress240';
-import { createCalendarViews } from './calendar-view.js?v=prototype-progress240';
-import { createVoiceController } from './voice-controller.js?v=prototype-progress240';
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-progress240';
-import { normalizeAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-progress240';
-import { applyWeatherAppearance } from './weather-background.js?v=prototype-progress240';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-progress240';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-progress240';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-progress240';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-progress240';
-import { projectTimeline } from './timeline-model.js?v=prototype-progress240';
-import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-progress240';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-progress240';
-import { createTimelineRenderer } from './timeline-view.js?v=prototype-progress240';
-import { escapeHtml } from './ui-utils.js?v=prototype-progress240';
-import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-progress240';
-import { createMapWorkspace } from './map-workspace.js?v=prototype-progress240';
-import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-progress240';
+import {createCalendarControls} from './calendar-controller.js?v=prototype-weather241';
+import {createProjectControls} from './project-controller.js?v=prototype-weather241';
+import {createMemberControls} from './member-controller.js?v=prototype-weather241';
+import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-weather241';
+import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-weather241';
+import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-weather241';
+import {createBrowserStorage} from './browser-storage.js?v=prototype-weather241';
+import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-weather241';
+import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-weather241';
+import { createWorkspacePages } from './workspace-pages.js?v=prototype-weather241';
+import { createCalendarViews } from './calendar-view.js?v=prototype-weather241';
+import { createVoiceController } from './voice-controller.js?v=prototype-weather241';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-weather241';
+import { normalizeAppearance, restoreAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-weather241';
+import { applyWeatherAppearance } from './weather-background.js?v=prototype-weather241';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-weather241';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-weather241';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-weather241';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-weather241';
+import { projectTimeline } from './timeline-model.js?v=prototype-weather241';
+import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-weather241';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-weather241';
+import { createTimelineRenderer } from './timeline-view.js?v=prototype-weather241';
+import { escapeHtml } from './ui-utils.js?v=prototype-weather241';
+import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-weather241';
+import { createMapWorkspace } from './map-workspace.js?v=prototype-weather241';
+import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-weather241';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-progress240';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-weather241';
 const storage=createBrowserStorage(window);
 function readEnrichmentStore() { return storage.read('enrichment'); }
 const enrichmentStore = readEnrichmentStore();
@@ -122,7 +122,7 @@ const state = {
   onboardingIndex:0,
   onboardingDraft:onboardingExample(savedAccount.role),
   onboardingDraftKind:'example',
-  appearance: normalizeAppearance(savedAccount.appearance||{theme:'weather'}),
+  appearance: restoreAppearance(savedAccount.appearance),
   page: savedAccount.signedIn === true ? (savedAccount.role ? 'home' : 'onboarding') : 'onboarding',
   rangeStart: currentDate,
   day: currentDate,
@@ -1211,7 +1211,7 @@ function syncAccountRole() {
   if (!state.signedIn || ['onboarding', 'intro', 'setup'].includes(state.page)) return;
   const account = readDemoAccount();
   if (account.signedIn !== true) return;
-  const appearance = normalizeAppearance(account.appearance);
+  const appearance = restoreAppearance(account.appearance);
   const profileChanged=typeof account.name==='string'&&account.name!==state.fullName;
   if(profileChanged)state.fullName=account.name;
   const appearanceChanged = JSON.stringify(appearance) !== JSON.stringify(state.appearance);

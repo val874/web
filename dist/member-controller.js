@@ -1,4 +1,4 @@
-import {canViewMedical} from './member-view.js?v=prototype-progress240';
+import {canViewMedical} from './member-view.js?v=prototype-weather241';
 
 // The router owns state/listeners. Member controls share one page-reset path.
 export function createMemberControls({state,render,document}) {

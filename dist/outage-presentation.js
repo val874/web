@@ -1,7 +1,7 @@
-import {setLayoutValues} from './runtime-layout.js?v=prototype-progress240';
-import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory, etrClockLabel } from './etr-model.js?v=prototype-progress240';
-import { workflowColumns } from './mock-data.js?v=prototype-progress240';
-import { escapeHtml } from './ui-utils.js?v=prototype-progress240';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-weather241';
+import { deriveEtr, deriveEtrTimeline, normalizeEtrHistory, etrClockLabel } from './etr-model.js?v=prototype-weather241';
+import { workflowColumns } from './mock-data.js?v=prototype-weather241';
+import { escapeHtml } from './ui-utils.js?v=prototype-weather241';
 
 // Stateless, shared outage labels, ETR formatting, cards, and progress markup.
 const workflowFor = item => item.restored ? 'restored' : item.workflow;

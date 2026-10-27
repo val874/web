@@ -50,6 +50,12 @@
 - Existing stored project fields are retained untouched for compatibility; new projects create only identity, name and creation time. Chat-generated reports remain within their original chats and no longer create project report records.
 - Tests verify workspace/private membership, unchanged message/context identity, invalid destinations, persistence rollback, legacy data retention and absence of upload/chart UI. Browser checks cover create, move, open, new chat, refresh and mobile layout at 374px.
 
+## Weather default — October 26
+
+- Weather is the shared appearance fallback and replaces the legacy light default on existing prototype sessions. An existing dark choice is retained; later explicit Light/Dark choices carry a default-version marker and survive reload.
+- Preserved mock weather selection and motion preferences, including disabled animation. Account remains the place to choose a different theme.
+- Verified one root weather layer on queue, Projects and Overview; no nested summary/panel layers. Mobile header remains transparent. Appearance regression tests and repository checks pass.
+
 ## Preserved
 
 - Existing browser storage keys and record formats.
