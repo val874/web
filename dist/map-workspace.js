@@ -1,12 +1,12 @@
-import {createMapLibraryLoader} from './map-library.js?v=prototype-instant-icons253';
-import {setLayoutValues} from './runtime-layout.js?v=prototype-instant-icons253';
-import {mapRenderKey} from './render-lifecycle.js?v=prototype-instant-icons253';
-import { networkPanel } from './network-view.js?v=prototype-instant-icons253';
-import {mapSymbol as utilitySymbol} from './map-symbols.js?v=prototype-instant-icons253';
-import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=prototype-instant-icons253';
-import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=prototype-instant-icons253';
-import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=prototype-instant-icons253';
-import { escapeHtml } from './ui-utils.js?v=prototype-instant-icons253';
+import {createMapLibraryLoader} from './map-library.js?v=prototype-team-search254';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-team-search254';
+import {mapRenderKey} from './render-lifecycle.js?v=prototype-team-search254';
+import { networkPanel } from './network-view.js?v=prototype-team-search254';
+import {mapSymbol as utilitySymbol} from './map-symbols.js?v=prototype-team-search254';
+import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=prototype-team-search254';
+import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=prototype-team-search254';
+import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=prototype-team-search254';
+import { escapeHtml } from './ui-utils.js?v=prototype-team-search254';
 
 // One Leaflet lifecycle shared by queue, summary preview, map tab, and chat panel.
 // Callbacks read current app state; the module owns its map and playback resources.

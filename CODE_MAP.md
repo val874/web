@@ -29,6 +29,7 @@ This is a buildless static prototype. Edit `dist/`; no framework or build instal
 | HTML escaping | `dist/ui-utils.js` |
 | Bundled UI SVGs, including instant sidebar/menu state icons | `dist/ui-icons.js` |
 | Access plus one outage across three story screens, field/office examples, isolated draft and deterministic summary effect | `dist/onboarding-model.js`, `dist/onboarding-view.js`, `dist/theme/onboarding.css` |
+| Existing-account directory and outage-team membership | `dist/team-directory.js`, `dist/team-picker.js`, `dist/theme/team-picker.css` |
 | App-owned state, route/action wiring and feature composition | `dist/main.js` |
 | Browser storage adapter and existing legacy migrations | `dist/browser-storage.js`, `dist/storage-migrations.js` |
 | Navigation/session projection and validation | `dist/navigation-state.js` |

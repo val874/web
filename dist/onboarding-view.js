@@ -1,11 +1,11 @@
-import {setLayoutValues} from './runtime-layout.js?v=prototype-instant-icons253';
-import { escapeHtml } from './ui-utils.js?v=prototype-instant-icons253';
-import { renderMessage } from './message-view.js?v=prototype-instant-icons253';
-import { renderComposer } from './composer-view.js?v=prototype-instant-icons253';
-import { outageCardContents, outageState } from './outage-presentation.js?v=prototype-instant-icons253';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-team-search254';
+import { escapeHtml } from './ui-utils.js?v=prototype-team-search254';
+import { renderMessage } from './message-view.js?v=prototype-team-search254';
+import { renderComposer } from './composer-view.js?v=prototype-team-search254';
+import { outageCardContents, outageState } from './outage-presentation.js?v=prototype-team-search254';
 
-import {ONBOARDING_EXAMPLE,onboardingExample,onboardingEffect,ONBOARDING_HEADINGS,exampleOutage} from './onboarding-model.js?v=prototype-instant-icons253';
-export {ONBOARDING_EXAMPLE,ONBOARDING_OFFICE_EXAMPLE,onboardingExample,onboardingEffect,ONBOARDING_HEADINGS,completeOnboarding,onboardingProfile} from './onboarding-model.js?v=prototype-instant-icons253';
+import {ONBOARDING_EXAMPLE,onboardingExample,onboardingEffect,ONBOARDING_HEADINGS,exampleOutage} from './onboarding-model.js?v=prototype-team-search254';
+export {ONBOARDING_EXAMPLE,ONBOARDING_OFFICE_EXAMPLE,onboardingExample,onboardingEffect,ONBOARDING_HEADINGS,completeOnboarding,onboardingProfile} from './onboarding-model.js?v=prototype-team-search254';
 
 function previewCard(item,{effect=false}={}){
  // Both story cards share the same hierarchy and fixed demonstration segments.

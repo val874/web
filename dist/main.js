@@ -1,34 +1,36 @@
-import {renderIcon as icon} from './ui-icons.js?v=prototype-instant-icons253';
-import {mapSymbol} from './map-symbols.js?v=prototype-instant-icons253';
-import {createCalendarControls} from './calendar-controller.js?v=prototype-instant-icons253';
-import {createProjectControls} from './project-controller.js?v=prototype-instant-icons253';
-import {createMemberControls} from './member-controller.js?v=prototype-instant-icons253';
-import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-instant-icons253';
-import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-instant-icons253';
-import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-instant-icons253';
-import {createBrowserStorage} from './browser-storage.js?v=prototype-instant-icons253';
-import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-instant-icons253';
-import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-instant-icons253';
-import { createWorkspacePages } from './workspace-pages.js?v=prototype-instant-icons253';
-import { createCalendarViews } from './calendar-view.js?v=prototype-instant-icons253';
-import { createVoiceController } from './voice-controller.js?v=prototype-instant-icons253';
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, onboardingProfile, showOnboardingIntro, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-instant-icons253';
-import { normalizeAppearance, restoreAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-instant-icons253';
-import { applyWeatherAppearance } from './weather-background.js?v=prototype-instant-icons253';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-instant-icons253';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-instant-icons253';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-instant-icons253';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-instant-icons253';
-import { projectTimeline } from './timeline-model.js?v=prototype-instant-icons253';
-import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-instant-icons253';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-instant-icons253';
-import { createTimelineRenderer } from './timeline-view.js?v=prototype-instant-icons253';
-import { escapeHtml } from './ui-utils.js?v=prototype-instant-icons253';
-import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-instant-icons253';
-import { createMapWorkspace } from './map-workspace.js?v=prototype-instant-icons253';
-import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-instant-icons253';
+import {accountDirectory,addAccountToTeam} from './team-directory.js?v=prototype-team-search254';
+import {createTeamPicker} from './team-picker.js?v=prototype-team-search254';
+import {renderIcon as icon} from './ui-icons.js?v=prototype-team-search254';
+import {mapSymbol} from './map-symbols.js?v=prototype-team-search254';
+import {createCalendarControls} from './calendar-controller.js?v=prototype-team-search254';
+import {createProjectControls} from './project-controller.js?v=prototype-team-search254';
+import {createMemberControls} from './member-controller.js?v=prototype-team-search254';
+import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-team-search254';
+import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-team-search254';
+import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-team-search254';
+import {createBrowserStorage} from './browser-storage.js?v=prototype-team-search254';
+import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-team-search254';
+import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-team-search254';
+import { createWorkspacePages } from './workspace-pages.js?v=prototype-team-search254';
+import { createCalendarViews } from './calendar-view.js?v=prototype-team-search254';
+import { createVoiceController } from './voice-controller.js?v=prototype-team-search254';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, onboardingProfile, showOnboardingIntro, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-team-search254';
+import { normalizeAppearance, restoreAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-team-search254';
+import { applyWeatherAppearance } from './weather-background.js?v=prototype-team-search254';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-team-search254';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-team-search254';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-team-search254';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-team-search254';
+import { projectTimeline } from './timeline-model.js?v=prototype-team-search254';
+import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-team-search254';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-team-search254';
+import { createTimelineRenderer } from './timeline-view.js?v=prototype-team-search254';
+import { escapeHtml } from './ui-utils.js?v=prototype-team-search254';
+import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-team-search254';
+import { createMapWorkspace } from './map-workspace.js?v=prototype-team-search254';
+import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-team-search254';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-instant-icons253';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-team-search254';
 const storage=createBrowserStorage(window);
 function readEnrichmentStore() { return storage.read('enrichment'); }
 const enrichmentStore = readEnrichmentStore();
@@ -151,7 +153,6 @@ const state = {
   workspaceContextVisible: true,
   chatContextTab: 'timeline',
   tab: 'internal',
-  teamAction: null,
   personProfile: null,
   signedIn: savedAccount.signedIn === true,
   email: savedAccount.email || '',
@@ -223,7 +224,7 @@ const roles = [
 const selected = () => dayIncidents().find((item) => item.id === state.selected) || incidents.find((item) => item.id === state.selected) || incidents[0];
 function selectOutage(id) {
   if (!dayIncidents().some((item) => item.id === id) && !incidents.some((item) => item.id === id)) return;
-  if (state.selected !== id) { state.teamAction = null; state.assetSelection = null; state.mapSelectedAsset=null;state.mapAssetInspected=false;state.mapNetworkExpanded=false;state.mapNetworkBranches={}; state.memberSelection = null; state.memberQuery = ''; state.memberPage = 0; state.memberFilters={};state.memberSort=null;state.memberFilterOpen=null; state.focusedFaultCandidate = incidents.find(x=>x.id===id)?.primaryCandidate || 'A'; }
+  if (state.selected !== id) { state.assetSelection = null; state.mapSelectedAsset=null;state.mapAssetInspected=false;state.mapNetworkExpanded=false;state.mapNetworkBranches={}; state.memberSelection = null; state.memberQuery = ''; state.memberPage = 0; state.memberFilters={};state.memberSort=null;state.memberFilterOpen=null; state.focusedFaultCandidate = incidents.find(x=>x.id===id)?.primaryCandidate || 'A'; }
   state.selected = id;
 }
 function setRange(start, end) {
@@ -511,9 +512,7 @@ function crewContent(item = selected()) {
     ...(people.additionalPeople || []).map((person, index) => ({ ...person, key: 'additional', index })),
   ];
   const personRow = (person) => `<article class="team-person"><div class="team-avatar" aria-hidden="true">${escapeHtml(person.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase())}</div><div class="team-person-identity"><button type="button" class="team-person-link" data-person-profile="${escapeHtml(person.name)}" data-person-role="${escapeHtml(person.role)}">${escapeHtml(person.name)}</button><span>${escapeHtml(person.role)}${person.detail ? ` · ${escapeHtml(person.detail)}` : ''}</span></div><button type="button" data-team-action="remove" data-person-key="${person.key}" ${person.crewIndex !== undefined ? `data-crew-index="${person.crewIndex}" data-member-index="${person.memberIndex}"` : ''}${person.index !== undefined ? ` data-person-index="${person.index}"` : ''} aria-label="Remove ${escapeHtml(person.name)} from this outage">Remove</button></article>`;
-  const action = state.teamAction;
-  const actionForm = action?.type === 'add' ? `<form id="team-action-form" class="team-action-form"><div><strong>Add someone to this outage</strong><button type="button" data-team-action="cancel" aria-label="Cancel adding person">×</button></div><label for="team-person-name">Person’s name</label><input id="team-person-name" name="name" required maxlength="80" autocomplete="off" placeholder="First and last name" /><label for="team-person-role">Role</label><select id="team-person-role" name="role"><option value="field">Field crew</option><option value="dispatch">Dispatch</option><option value="support">Customer support</option><option value="coordinator">Coordinator</option></select><div class="team-crew-fields"><label for="team-crew-select">Crew</label><select id="team-crew-select" name="crew">${people.crews.map((crew, index) => `<option value="${index}">${escapeHtml(crew.name)}</option>`).join('')}<option value="new">New crew</option></select><label for="team-new-crew">New crew name (if needed)</label><input id="team-new-crew" name="crewName" maxlength="80" placeholder="Field crew" /></div><button type="submit">Add person</button></form>` : '';
-  return `<section class="team-view" aria-label="People involved in this ${item.caseType === 'service' ? 'service case' : 'outage'}"><div class="team-intro"><h2>People on this ${item.caseType === 'service' ? 'case' : 'outage'}</h2><button type="button" data-team-action="add">+ Add person</button></div>${actionForm}<div class="team-person-list">${entries.length ? entries.map(personRow).join('') : '<p class="team-empty">No one is assigned yet. Add a person to this outage.</p>'}</div></section>`;
+  return `<section class="team-view" aria-label="People involved in this ${item.caseType === 'service' ? 'service case' : 'outage'}"><div class="team-intro"><h2>People on this ${item.caseType === 'service' ? 'case' : 'outage'}</h2><button type="button" data-team-action="add">+ Add person</button></div><div class="team-person-list">${entries.length ? entries.map(personRow).join('') : '<p class="team-empty">No one is assigned yet. Add a person to this outage.</p>'}</div></section>`;
 }
 function crewPage() {
   return `<main class="main-content detail-main crew-main">${header(true, true)}<div class="detail-content">${crewContent()}</div></main>`;
@@ -648,6 +647,7 @@ function postComposerMessage(body, { panel = false, voice = false, contextUpdate
 
 let disconnectUpdatesScroll=()=>{};
 function render() {
+  teamPicker.close({restoreFocus:false});
   const inputFocus=captureInputFocus(document);
   const oldChat=document.querySelector('.outage-chat-scroll');
   const oldChatKey=oldChat?.closest('main')?.dataset.chatRenderKey;
@@ -781,6 +781,18 @@ document.addEventListener('keydown', (event) => {
   const expandedMap = document.querySelector('.asset-map-shell.is-maximized');
   if (event.key === 'Escape' && expandedMap) { expandedMap.querySelector('.map-maximize')?.click(); expandedMap.querySelector('.map-maximize')?.focus(); }
 });
+const workspaceAccounts=accountDirectory(responsePeople);
+const teamPicker=createTeamPicker({document,accounts:workspaceAccounts,getTeam:teamFor,
+ onAdd(item,accountId){
+  const previous=teamOverrides[item.id],team=structuredClone(teamFor(item));
+  if(!addAccountToTeam(team,accountId,workspaceAccounts))return false;
+  teamOverrides[item.id]=team;
+  if(saveTeams())return true;
+  if(previous)teamOverrides[item.id]=previous;else delete teamOverrides[item.id];
+  return false;
+ },
+ onAdded(){render();document.querySelector('[data-team-action="add"]')?.focus();}
+});
 const memberControls=createMemberControls({state,render:refreshMembers,document});
 const calendarControls=createCalendarControls({state,setRange,shiftMonth,shiftDate,rangeCalendar,document,isMobile:()=>window.matchMedia('(max-width:700px)').matches});
 const projectControls=createProjectControls({state,activeProject,saveProjects,saveChats,render,toast,environment:window});
@@ -856,9 +868,7 @@ document.addEventListener('click', async (event) => {
       saveTeams(); render();
       return;
     }
-    state.teamAction = type === 'cancel' ? null : { type };
-    render();
-    document.querySelector('#team-person-name')?.focus();
+    if(type==='add')teamPicker.open(selected());
     return;
   }
   if (target.dataset.etrInfo) { const open = target.getAttribute('aria-expanded') !== 'true'; target.setAttribute('aria-expanded', String(open)); return; }
@@ -1014,25 +1024,6 @@ document.addEventListener('submit', async (event) => {
    refreshSnapshots();state.correctingEvent=null;render();return;
   }
   if(projectControls.submit(event))return;
-  if (event.target.id === 'team-action-form') {
-    event.preventDefault();
-    const action = state.teamAction;
-    const name = event.target.elements.name.value.trim().replace(/\s+/g, ' ').slice(0, 80);
-    if (!action || !name) return;
-    const team = editableTeam(selected());
-    if (action.type === 'add') {
-      const role = event.target.elements.role.value;
-      if (role === 'field') {
-        const crewIndex = event.target.elements.crew.value === 'new' ? -1 : Number(event.target.elements.crew.value);
-        if (crewIndex >= 0 && team.crews[crewIndex]) team.crews[crewIndex].members.push(name);
-        else team.crews.push({ name: event.target.elements.crewName.value.trim().slice(0, 80) || 'Field crew', members: [name] });
-      } else if ((role === 'dispatch' || role === 'support') && !team[role]) team[role] = { name };
-      else (team.additionalPeople ||= []).push({ name, role: role === 'dispatch' ? 'Dispatch' : role === 'support' ? 'Customer support' : 'Coordinator' });
-    }
-    state.teamAction = null;
-    saveTeams(); render();
-    return;
-  }
   if (event.target.id === 'feedback-form') {
     event.preventDefault();
     const message = event.target.elements.message.value.trim();
@@ -1085,7 +1076,6 @@ document.addEventListener('change', (event) => {
   if(memberControls.change(event.target))return;
   if(calendarControls.change(event.target))return;
   if (event.target.id === 'status-filter') { state.statusFilter = event.target.value; state.pageIndex = 0; render(); return; }
-  if (event.target.id === 'team-person-role') { event.target.closest('form')?.querySelector('.team-crew-fields')?.toggleAttribute('hidden', event.target.value !== 'field'); return; }
 
 });
 document.addEventListener('keydown', (event) => {
@@ -1215,7 +1205,7 @@ window.addEventListener('focus', syncAccountRole);
 document.addEventListener('keydown', (event) => { if (event.target.matches('[data-etr-info]') && ['Enter', ' '].includes(event.key)) { event.preventDefault(); event.stopPropagation(); event.target.click(); } });
 
 // Stop ambient work in background tabs; preserve the user's explicit pause choice.
-window.addEventListener('pagehide',()=>{onboardingVoice.stop();stopVoiceCapture();mapWorkspace.dispose();});
+window.addEventListener('pagehide',()=>{teamPicker.close({restoreFocus:false});onboardingVoice.stop();stopVoiceCapture();mapWorkspace.dispose();});
 window.addEventListener('pageshow',event=>{if(event.persisted)render();});
 document.addEventListener('visibilitychange', () => {
   if(document.hidden)onboardingVoice.stop();

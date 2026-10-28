@@ -1,4 +1,4 @@
-import {equipmentFor,membersFor,eventsFor,lifecycles,minutes,displayTime} from './outage-model.js?v=prototype-instant-icons253';
+import {equipmentFor,membersFor,eventsFor,lifecycles,minutes,displayTime} from './outage-model.js?v=prototype-team-search254';
 
 // Electrical relationships come exclusively from recorded topology, never map distance.
 export function crewMapContent(item){
