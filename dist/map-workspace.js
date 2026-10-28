@@ -1,11 +1,12 @@
-import {createMapLibraryLoader} from './map-library.js?v=prototype-forecast249';
-import {setLayoutValues} from './runtime-layout.js?v=prototype-forecast249';
-import {mapRenderKey} from './render-lifecycle.js?v=prototype-forecast249';
-import { networkPanel, utilitySymbol } from './network-view.js?v=prototype-forecast249';
-import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=prototype-forecast249';
-import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=prototype-forecast249';
-import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=prototype-forecast249';
-import { escapeHtml } from './ui-utils.js?v=prototype-forecast249';
+import {createMapLibraryLoader} from './map-library.js?v=prototype-team-search254';
+import {setLayoutValues} from './runtime-layout.js?v=prototype-team-search254';
+import {mapRenderKey} from './render-lifecycle.js?v=prototype-team-search254';
+import { networkPanel } from './network-view.js?v=prototype-team-search254';
+import {mapSymbol as utilitySymbol} from './map-symbols.js?v=prototype-team-search254';
+import { crewMapContent, mapFocusPoints, geographicEdges } from './map-content.js?v=prototype-team-search254';
+import { lifecycles, equipmentFor, membersFor, minutes, displayTime } from './outage-model.js?v=prototype-team-search254';
+import { statusFor, mobilePinnedProgress } from './outage-presentation.js?v=prototype-team-search254';
+import { escapeHtml } from './ui-utils.js?v=prototype-team-search254';
 
 // One Leaflet lifecycle shared by queue, summary preview, map tab, and chat panel.
 // Callbacks read current app state; the module owns its map and playback resources.
@@ -178,19 +179,18 @@ function initializeMap() {
 
         const transformer = candidate.id === 'A' ? geometry.transformerA : geometry.transformerB;
         const label = candidate.name.replace(/^Transformer /, '');
-        L.marker(transformer, { icon: L.divIcon({ className: 'fault-asset-pin', html: `<b>${candidate.id}</b><span>${escapeHtml(label)}</span>`, iconSize: [76, 28], iconAnchor: [38, 14] }) }).addTo(liveMap).on('click', () => {state.focusedFaultCandidate=candidate.id;selectEquipment(candidate.id==='A'?'T-14':'T-19');});
+        L.marker(transformer, {title:`${candidate.id} · ${label} · suspected fault`, icon: L.divIcon({ className: `map-device-symbol is-suspected${active?' is-selected':''}`, html: `<span class="device-symbol-surface">${utilitySymbol('Transformer')}</span>`, iconSize: [32, 32], iconAnchor: [16, 16] }) }).addTo(liveMap).bindTooltip(`${escapeHtml(candidate.id)} · ${escapeHtml(label)}`).on('click', () => {state.focusedFaultCandidate=candidate.id;selectEquipment(candidate.id==='A'?'T-14':'T-19');});
       });
       if(!lifecycles[item.id] || minutes(item.asOf)>=minutes('13:25'))L.marker(geometry.crew,{title:'Crew 3 · reported work area',icon:L.divIcon({className:'map-crew-symbol',html:utilitySymbol('Crew'),iconSize:[24,24],iconAnchor:[12,12]})}).addTo(liveMap);
       fitAssetMap();
       assetMarker = null;
-    } else if(!equipmentFor(item).length) assetMarker = L.circleMarker(locationFor(item), { radius: 10, color: '#fff', weight: 3, fillColor: '#1c1917', fillOpacity: 1 }).addTo(liveMap).bindPopup(`${escapeHtml(item.title)} · approximate search location; fault pin not confirmed`);
+    } else if(!equipmentFor(item).length) assetMarker = L.marker(locationFor(item), {title:`${item.title} · approximate outage location`,icon:L.divIcon({className:'map-outage-symbol',html:utilitySymbol('Outage'),iconSize:[28,28],iconAnchor:[14,14]})}).addTo(liveMap).bindPopup(`${escapeHtml(item.title)} · approximate search location; fault pin not confirmed`);
     const content=crewMapContent(item),full=!element.closest('.summary-location-map');
     const deviceMarkers=new Map(),memberLayer=L.layerGroup().addTo(liveMap);
     const drawMember=()=>{
       memberLayer.clearLayers();const member=membersFor(item).find(m=>m.id===state.memberSelection);
       if(!member?.coordinates||!full)return;
-      L.circleMarker(member.coordinates,{radius:18,color:'#1c1917',weight:2,fillColor:'#fff',fillOpacity:.65}).addTo(memberLayer);
-      L.marker(member.coordinates,{icon:L.divIcon({className:'member-service-pin',html:'<span aria-hidden="true">⌂</span>',iconSize:[30,30],iconAnchor:[15,15]}),title:`Service location · ${member.name}`,alt:`Service location · ${member.name}`}).addTo(memberLayer).bindTooltip(`Service location · ${escapeHtml(member.name)}`,{permanent:true,direction:'top',offset:[0,-18]});
+      L.marker(member.coordinates,{icon:L.divIcon({className:'member-service-pin',html:utilitySymbol('Service location'),iconSize:[30,30],iconAnchor:[15,15]}),title:`Service location · ${member.name}`,alt:`Service location · ${member.name}`}).addTo(memberLayer).bindTooltip(`Service location · ${escapeHtml(member.name)}`,{permanent:true,direction:'top',offset:[0,-18]});
     };
     const colors={restored:'#52775e',affected:'#1c1917',suspected:'#9a6b32',context:'#78716c'};
     const edgeLayers=geographicEdges(content).map(edge=>({edge,line:L.polyline(edge.points,{color:colors[edge.state],weight:edge.state==='affected'?4:2.5,opacity:edge.state==='restored' ? .4 : .85,dashArray:edge.recorded?null:'6 7'}).addTo(liveMap)}));
@@ -269,11 +269,11 @@ function initializeMap() {
   const weatherLayer = L.layerGroup().addTo(liveMap);
   const items = (outageOnly ? [selected()] : dayIncidents().slice(0, 24)).filter((item) => item.caseType !== 'service');
   const outageMarkers = items.map((item, index) => {
-    const marker = L.circleMarker(locationFor(item), { radius: item.id === state.selected && outageOnly ? 10 : 8, color: '#fff', weight: 3, fillColor: '#1c1917', fillOpacity: 1 }).addTo(outageLayer);
-    marker.bindPopup(`<strong>${escapeHtml(item.title)}</strong><br>${(item.metersStillOut ?? item.meters).toLocaleString()} members out${state.page === 'outage-chat' ? '' : `<br><button type="button" data-incident="${item.id}" class="map-popup-open">See outage details →</button>`}`);
+    const marker = L.marker(locationFor(item), {title:`${item.title} · outage location`,icon:L.divIcon({className:`map-outage-symbol${item.restored?' is-restored':''}`,html:utilitySymbol('Outage'),iconSize:[28,28],iconAnchor:[14,14]})}).addTo(outageLayer);
+    marker.bindPopup(`<strong>${escapeHtml(item.title)}</strong><br>${item.restored?`All ${(item.restoredCount ?? item.meters).toLocaleString()} members restored`:`${(item.metersStillOut ?? item.meters).toLocaleString()} members out`}${state.page === 'outage-chat' ? '' : `<br><button type="button" data-incident="${item.id}" class="map-popup-open">See outage details →</button>`}`);
     return { marker, index };
   });
-  const truckMarkers = demoTruckRoutes.map((route) => L.marker(route.start, { icon: L.divIcon({ className: 'map-truck-icon', html: '<span aria-hidden="true">▰</span>', iconSize: [28, 28], iconAnchor: [14, 14] }) }).addTo(truckLayer).bindPopup(`${route.name} · illustrative position`));
+  const truckMarkers = demoTruckRoutes.map((route) => L.marker(route.start, {title:route.name,alt:route.name, icon: L.divIcon({ className: 'map-truck-icon', html: utilitySymbol('Truck'), iconSize: [28, 28], iconAnchor: [14, 14] }) }).addTo(truckLayer).bindPopup(`${route.name} · illustrative position`));
   const feederLines = demoFeeders.map((feeder, index) => L.polyline(feeder.path, { color: feederRisk(index) === 'High' ? '#292524' : '#71717a', weight: feederRisk(index) === 'High' ? 4 : 3, opacity: .7, dashArray: '7 7', interactive: false }).addTo(feederLayer));
   const weatherPosition = () => [35.982, -78.584 + (state.stormStep / Math.max(1, weatherMoments().length - 1)) * .144];
   const outer = L.circle(weatherPosition(), { radius: 4500, stroke: false, fillColor: '#71717a', fillOpacity: .13, interactive: false }).addTo(weatherLayer);
@@ -293,7 +293,7 @@ function updateMapTime() {
     const travel = Math.max(0, Math.min(1, (progress - index * .12) / .65));
     marker.setLatLng([route.start[0] + (route.end[0] - route.start[0]) * travel, route.start[1] + (route.end[1] - route.start[1]) * travel]);
   });
-  liveMapOverlays.outageMarkers.forEach(({ marker, index }) => marker.setStyle({ opacity: progress >= index / Math.max(1, liveMapOverlays.outageMarkers.length) ? 1 : .45, fillOpacity: progress >= index / Math.max(1, liveMapOverlays.outageMarkers.length) ? 1 : .2 }));
+  liveMapOverlays.outageMarkers.forEach(({ marker, index }) => marker.setOpacity(progress >= index / Math.max(1, liveMapOverlays.outageMarkers.length) ? 1 : .35));
   liveMapOverlays.feederLines.forEach((line, index) => line.setStyle({ color: feederRisk(index) === 'High' ? '#292524' : '#71717a', weight: feederRisk(index) === 'High' ? 4 : 3 }));
   document.querySelectorAll('[data-feeder-risk]').forEach((label) => { label.textContent = feederRisk(Number(label.dataset.feederRisk)); });
   const label = document.querySelector('#map-time-value');
@@ -337,13 +337,9 @@ function assetRecord(item) {
   };
 }
 function assetListenButton() {
-  return `<button type="button" class="asset-listen" data-action="asset-speak" ${'speechSynthesis' in window ? '' : 'disabled title="Read aloud unavailable in this browser"'} aria-label="Listen to the full asset briefing"><span aria-hidden="true">▶</span> Listen to briefing</button>`;
+  return `<button type="button" class="asset-listen" data-action="asset-speak" ${'speechSynthesis' in window ? '' : 'disabled title="Read aloud unavailable in this browser"'} aria-label="Listen to the full asset briefing">${utilitySymbol('Play')} Listen to briefing</button>`;
 }
-function mapExpandIcon(expanded = false) {
-  return expanded
-    ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>'
-    : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>';
-}
+function mapExpandIcon(expanded = false) { return utilitySymbol(expanded?'Close':'Expand'); }
 function mapExpandControl(expanded = false) { return `${mapExpandIcon(expanded)}<span>${expanded ? 'Close map' : 'Expand map'}</span>`; }
 function positionMaximizedAssetMap() {
   const shell = document.querySelector('.asset-map-shell.is-maximized');
@@ -360,14 +356,8 @@ function assetLocation(item) {
   const base = incidents.find((incident) => item.id === incident.id || item.title.includes(incident.title));
   return base?.id === 'tree' && !item.demo ? 'Near Rogers Road · Heritage / Wake Forest · Pole 1840-31-0008' : `${item.location || 'Approximate outage area'} · exact work location unconfirmed`;
 }
-function assetDirections(item) {
-  const content=crewMapContent(item),access=content.nodes.find(n=>n.type==='Access location'),destination=access?.point||content.work?.point||locationFor(item);
-  const destinationLabel=access?`recorded access point: ${access.label}`:content.work?`reported work area: ${content.work.detail}`:'approximate outage location';
-  const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination.join(','))}&travelmode=driving`;
-  return `<a class="asset-directions" href="${directions}" target="_blank" rel="noopener noreferrer" aria-label="Directions to ${escapeHtml(destinationLabel)}">Directions ↗</a>`;
-}
-function fieldLocationActions(item, className,{listen=true,directions=true}={}) {
-  return `<div class="${className} ${state.role==='field'?'':'mobile-location-actions'}">${listen?assetListenButton():''}${directions?assetDirections(item):''}</div>`;
+function fieldLocationActions(item, className) {
+  return `<div class="${className} ${state.role==='field'?'':'mobile-location-actions'}">${assetListenButton()}</div>`;
 }
 function memberLocationDetails(item) {
  const member=membersFor(item).find(m=>m.id===state.memberSelection);
@@ -383,7 +373,7 @@ function assetContent(item = selected(), compact = false) {
   const search = faultSearchExample[item.id];
   if(!compact){const content=crewMapContent(item);if(!content.nodes.some(node=>node.id===state.mapSelectedAsset&&node.type!=='Access location'))state.mapSelectedAsset=content.defaultAssetId;}
   const choices = search?.candidates.map((candidate) => `<button type="button" class="fault-candidate ${state.focusedFaultCandidate === candidate.id ? 'selected' : ''}" data-fault-candidate="${candidate.id}" aria-pressed="${state.focusedFaultCandidate === candidate.id}"><span class="fault-candidate-letter">${candidate.id}</span><span class="fault-candidate-content"><strong>${escapeHtml(candidate.name)}${candidate.id === (item.primaryCandidate || 'A') ? ' · Primary area' : item.primaryCandidate ? ' · Initial candidate' : ''}</strong><small>${escapeHtml(item.primaryCandidate === 'B' ? candidate.id === 'B' ? 'Field observation now favors the southern lateral. Equipment failure remains unconfirmed.' : item.restoredCount ? `${item.restoredCount} northern services restored; retained as an initial candidate. No confirmed equipment failure.` : 'Initially supported by AMI clustering; no longer the primary investigation area.' : candidate.evidence + ' ' + candidate.gap)}</small></span></button>`).join('') || '';
-  return `<section class="asset-view ${search ? 'fault-search-view' : ''} ${compact ? 'summary-location-map' : 'full-outage-map'}" aria-label="Outage location">${!compact?mobilePinnedProgress(item,{map:true}):''}<div class="asset-map-shell ${search ? 'fault-map-shell' : ''}"><div class="asset-map" id="asset-location-map" ${compact ? 'inert' : ''} role="application" aria-label="${search ? 'Map showing two possible lateral sections, transformers T-14 and T-19, and Crew 3' : `Approximate outage location for ${escapeHtml(item.title)}`}"></div>${compact ? `<button type="button" class="map-preview-open" data-action="location-toggle" aria-label="Expand map for ${escapeHtml(search ? search.feeder : assetLocation(item))}" aria-expanded="false" aria-controls="asset-location-map"></button>` : ''}${!compact ? fieldLocationActions(item, 'full-map-briefing') : ''}${!compact?networkPanelMarkup(item):''}<div class="asset-map-actions"><button type="button" class="map-maximize" data-action="${compact ? 'map-maximize' : 'map-close'}" aria-label="${compact ? 'Expand map' : 'Close map'}" title="${compact ? 'Expand map' : 'Close map'}" aria-expanded="${!compact}">${mapExpandControl(!compact)}</button></div>${search ? `<div class="fault-map-options"><div class="fault-candidate-list" role="group" aria-label="Inspect possible fault sections on expanded map">${choices}</div></div>` : ''}</div>${compact ? `<div class="summary-location-footer"><p class="map-preview-caption">${escapeHtml(search ? search.feeder : assetLocation(item))}</p>${fieldLocationActions(item,'summary-location-actions',{listen:false})}</div>` : ''}</section>`;
+  return `<section class="asset-view ${search ? 'fault-search-view' : ''} ${compact ? 'summary-location-map' : 'full-outage-map'}" aria-label="Outage location">${!compact?mobilePinnedProgress(item,{map:true}):''}<div class="asset-map-shell ${search ? 'fault-map-shell' : ''}"><div class="asset-map" id="asset-location-map" ${compact ? 'inert' : ''} role="application" aria-label="${search ? 'Map showing two possible lateral sections, transformers T-14 and T-19, and Crew 3' : `Approximate outage location for ${escapeHtml(item.title)}`}"></div>${compact ? `<button type="button" class="map-preview-open" data-action="location-toggle" aria-label="Expand map for ${escapeHtml(search ? search.feeder : assetLocation(item))}" aria-expanded="false" aria-controls="asset-location-map"></button>` : ''}${!compact ? fieldLocationActions(item, 'full-map-briefing') : ''}${!compact?networkPanelMarkup(item):''}<div class="asset-map-actions"><button type="button" class="map-maximize" data-action="${compact ? 'map-maximize' : 'map-close'}" aria-label="${compact ? 'Expand map' : 'Close map'}" title="${compact ? 'Expand map' : 'Close map'}" aria-expanded="${!compact}">${mapExpandControl(!compact)}</button></div>${search ? `<div class="fault-map-options"><div class="fault-candidate-list" role="group" aria-label="Inspect possible fault sections on expanded map">${choices}</div></div>` : ''}</div>${compact ? `<div class="summary-location-footer"><p class="map-preview-caption">${escapeHtml(search ? search.feeder : assetLocation(item))}</p></div>` : ''}</section>`;
 }
 function outageMap() {
   return `<main class="main-content detail-main outage-map-main">${header(true, true)}<div class="detail-content">${assetContent()}</div></main>`;

@@ -1,4 +1,4 @@
-import {escapeHtml} from './ui-utils.js?v=prototype-forecast249';
+import {escapeHtml} from './ui-utils.js?v=prototype-team-search254';
 
 export function renderWorkspaceShell({state,outage,project,productName,homeDatePicker,mobileLayoutSwitch,chatNavigationActions,icon,sidebarMarkup,content,overlays}){
   const mobileTitle = state.page === 'home' ? homeDatePicker(true) : `<strong>${state.page === 'outage-chat' || state.page === 'workspace-chat' ? 'Chat' : state.page === 'detail' || state.page === 'outage-map' || state.page === 'member' || state.page === 'crew' ? escapeHtml(outage.title) : state.page === 'account' ? 'Account' : state.page === 'help' ? 'Help & feedback' : state.page === 'connectors' ? 'Connectors' : state.page === 'project' ? escapeHtml(project?.name || 'Projects') : state.page === 'projects' ? 'Projects' : productName}</strong>`;

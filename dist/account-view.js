@@ -1,4 +1,4 @@
-import {escapeHtml} from './ui-utils.js?v=prototype-forecast249';
+import {escapeHtml} from './ui-utils.js?v=prototype-team-search254';
 export function createAccountPages({state,roles,chatEntries,icon,appearanceSettings}){
 function accountPage() {
   const activeRole = roles.find((role) => role.id === state.role);

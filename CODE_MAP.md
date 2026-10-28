@@ -16,7 +16,8 @@ This is a buildless static prototype. Edit `dist/`; no framework or build instal
 | Deterministic electrical paths, operational labels, work report projection | `dist/map-content.js` |
 | Pinned map-provider loading (only on first map use) | `dist/map-library.js` |
 | Shared map entry, tree/member selection and return routing | `dist/map-interactions.js` |
-| Expandable map network schematic and utility device symbols | `dist/network-view.js` |
+| Expandable map network schematic | `dist/network-view.js` |
+| Shared map/tree symbols, Phosphor subset and electrical type glyphs | `dist/map-symbols.js`, `MAP_ICONS.md` |
 | Map preview/full screen, labels, geometry, persistent selection, member service card, Leaflet lifecycle | `dist/map-workspace.js` |
 | Updates bubbles, source disclosures, original reports and correction forms | `dist/timeline-view.js` |
 | Member search/filter/sort/paging interactions | `dist/member-controller.js` |
@@ -26,7 +27,9 @@ This is a buildless static prototype. Edit `dist/`; no framework or build instal
 | Shared composer form, surface, action markup and sizing | `dist/composer-view.js` |
 | Shared message bubbles, action icons and source popovers | `dist/message-view.js`, `dist/theme/messages.css` |
 | HTML escaping | `dist/ui-utils.js` |
+| Bundled UI SVGs, including instant sidebar/menu state icons | `dist/ui-icons.js` |
 | Access plus one outage across three story screens, field/office examples, isolated draft and deterministic summary effect | `dist/onboarding-model.js`, `dist/onboarding-view.js`, `dist/theme/onboarding.css` |
+| Existing-account directory and outage-team membership | `dist/team-directory.js`, `dist/team-picker.js`, `dist/theme/team-picker.css` |
 | App-owned state, route/action wiring and feature composition | `dist/main.js` |
 | Browser storage adapter and existing legacy migrations | `dist/browser-storage.js`, `dist/storage-migrations.js` |
 | Navigation/session projection and validation | `dist/navigation-state.js` |

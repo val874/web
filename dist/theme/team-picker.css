@@ -1,0 +1,25 @@
+/* Existing-account selection only; account identity and role remain read-only. */
+.team-picker { width:min(500px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); margin:auto; padding:0; border:1px solid var(--stone-200); border-radius:20px; background:var(--white); color:var(--stone-900); box-shadow:0 16px 60px #1c191729; }
+.team-picker::backdrop { background:#1c19174d; }
+.team-picker-form { display:flex; flex-direction:column; max-height:calc(100dvh - 34px); }
+.team-picker header { display:flex; align-items:center; justify-content:space-between; padding:var(--space-4) var(--space-5) var(--space-3); gap:var(--space-3); }
+.team-picker h2 { margin:0; font-size:var(--text-subheading); font-weight:var(--weight-semibold); }
+.team-picker header button { display:grid; place-items:center; flex:none; width:44px; height:44px; border:0; border-radius:50%; background:transparent; color:inherit; font-size:var(--text-title); }
+.team-picker-search { display:block; padding:0 var(--space-5) var(--space-3); }
+.team-picker-search input { box-sizing:border-box; width:100%; min-height:44px; padding:var(--space-3); border:1px solid var(--stone-300); border-radius:12px; background:var(--white); font:inherit; font-size:var(--text-body); }
+.team-picker-results { flex:1; min-height:100px; max-height:min(44dvh,360px); overflow-y:auto; padding:0 var(--space-3); overscroll-behavior:contain; }
+.team-account-option { display:flex; align-items:center; min-height:76px; gap:var(--space-3); padding:var(--space-3) var(--space-2); border-radius:12px; cursor:pointer; }
+.team-account-option:hover,.team-account-option:has(input:checked) { background:var(--stone-100); }
+.team-account-option>input { order:3; flex:none; width:18px; height:18px; margin:0; accent-color:var(--stone-900); }
+.team-account-option .team-avatar { flex:none; width:36px; height:36px; font-size:var(--text-caption); }
+.team-account-identity { display:grid; flex:1; min-width:0; gap:var(--space-1); }
+.team-account-identity strong { font-size:var(--text-body); font-weight:var(--weight-semibold); }
+.team-account-identity>span,.team-account-identity small,.team-account-assigned { color:var(--stone-500); font-size:var(--text-caption); line-height:1.35; overflow-wrap:anywhere; }
+.team-account-assigned { max-width:64px; text-align:right; }
+.team-account-option.is-assigned { cursor:default; opacity:.6; }
+.team-picker footer { display:flex; justify-content:flex-end; gap:var(--space-2); padding:var(--space-4) var(--space-5); border-top:1px solid var(--stone-200); }
+.team-picker footer button { min-height:44px; padding:var(--space-2) var(--space-4); border:1px solid var(--stone-200); border-radius:999px; background:var(--white); color:inherit; font:inherit; font-size:var(--text-caption); font-weight:var(--weight-semibold); }
+.team-picker footer .team-picker-add { background:var(--stone-900); border-color:var(--stone-900); color:var(--white); }
+.team-picker footer .team-picker-add:disabled { opacity:.4; cursor:default; }
+.team-picker-empty,.team-picker-error { margin:var(--space-4) var(--space-3); font-size:var(--text-body); color:var(--stone-500); }
+@media(max-width:700px) { .team-picker { width:calc(100vw - 24px); } .team-picker header,.team-picker footer { padding-inline:var(--space-4); } .team-picker-search { padding-inline:var(--space-4); } }
