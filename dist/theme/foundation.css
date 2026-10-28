@@ -37,7 +37,6 @@
 :root[data-theme="dark"] {color-scheme:dark;}
 body { color: var(--stone-900); background: var(--stone-50); }
 button, input, select, textarea { color: inherit; }
-:root[data-theme="dark"] img.icon { filter: invert(1); }
 button, input { font-family: inherit; }
 button:focus-visible, input:focus-visible {
   outline: 2px solid var(--stone-700);

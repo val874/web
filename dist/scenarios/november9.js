@@ -1,7 +1,7 @@
-import tree from './tree.js?v=prototype-member-message252';
-import queued from './queued.js?v=prototype-member-message252';
-import fuses from './fuses.js?v=prototype-member-message252';
-import partial from './partial.js?v=prototype-member-message252';
-import permanent from './permanent.js?v=prototype-member-message252';
+import tree from './tree.js?v=prototype-instant-icons253';
+import queued from './queued.js?v=prototype-instant-icons253';
+import fuses from './fuses.js?v=prototype-instant-icons253';
+import partial from './partial.js?v=prototype-instant-icons253';
+import permanent from './permanent.js?v=prototype-instant-icons253';
 
 export const scenarios = [tree, queued, fuses, partial, permanent];

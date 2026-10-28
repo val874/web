@@ -1,33 +1,34 @@
-import {mapSymbol} from './map-symbols.js?v=prototype-member-message252';
-import {createCalendarControls} from './calendar-controller.js?v=prototype-member-message252';
-import {createProjectControls} from './project-controller.js?v=prototype-member-message252';
-import {createMemberControls} from './member-controller.js?v=prototype-member-message252';
-import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-member-message252';
-import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-member-message252';
-import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-member-message252';
-import {createBrowserStorage} from './browser-storage.js?v=prototype-member-message252';
-import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-member-message252';
-import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-member-message252';
-import { createWorkspacePages } from './workspace-pages.js?v=prototype-member-message252';
-import { createCalendarViews } from './calendar-view.js?v=prototype-member-message252';
-import { createVoiceController } from './voice-controller.js?v=prototype-member-message252';
-import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, onboardingProfile, showOnboardingIntro, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-member-message252';
-import { normalizeAppearance, restoreAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-member-message252';
-import { applyWeatherAppearance } from './weather-background.js?v=prototype-member-message252';
-import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-member-message252';
-import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-member-message252';
-import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-member-message252';
-import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-member-message252';
-import { projectTimeline } from './timeline-model.js?v=prototype-member-message252';
-import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-member-message252';
-import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-member-message252';
-import { createTimelineRenderer } from './timeline-view.js?v=prototype-member-message252';
-import { escapeHtml } from './ui-utils.js?v=prototype-member-message252';
-import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-member-message252';
-import { createMapWorkspace } from './map-workspace.js?v=prototype-member-message252';
-import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-member-message252';
+import {renderIcon as icon} from './ui-icons.js?v=prototype-instant-icons253';
+import {mapSymbol} from './map-symbols.js?v=prototype-instant-icons253';
+import {createCalendarControls} from './calendar-controller.js?v=prototype-instant-icons253';
+import {createProjectControls} from './project-controller.js?v=prototype-instant-icons253';
+import {createMemberControls} from './member-controller.js?v=prototype-instant-icons253';
+import {renderWorkspaceShell} from './app-shell-view.js?v=prototype-instant-icons253';
+import {setLayoutValues,releaseLayoutRules} from './runtime-layout.js?v=prototype-instant-icons253';
+import {captureInputFocus,restoreInputFocus,scrollPosition,restoreScroll} from './render-lifecycle.js?v=prototype-instant-icons253';
+import {createBrowserStorage} from './browser-storage.js?v=prototype-instant-icons253';
+import {prepareWorkspaceChats} from './storage-migrations.js?v=prototype-instant-icons253';
+import {restoreNavigation,navigationSnapshot,rolesForOnboarding,validDate} from './navigation-state.js?v=prototype-instant-icons253';
+import { createWorkspacePages } from './workspace-pages.js?v=prototype-instant-icons253';
+import { createCalendarViews } from './calendar-view.js?v=prototype-instant-icons253';
+import { createVoiceController } from './voice-controller.js?v=prototype-instant-icons253';
+import { renderOnboarding, createOnboardingVoice, connectOnboardingPreview, connectOnboardingEffect, onboardingExample, revealWorkspace, completeOnboarding, onboardingProfile, showOnboardingIntro, ONBOARDING_EXAMPLE } from './onboarding-view.js?v=prototype-instant-icons253';
+import { normalizeAppearance, restoreAppearance, applyAppearance, appearanceSettings } from './appearance.js?v=prototype-instant-icons253';
+import { applyWeatherAppearance } from './weather-background.js?v=prototype-instant-icons253';
+import { outageQueue, compareOutageImpact } from './queue-view.js?v=prototype-instant-icons253';
+import { openOutageMap, closeOutageMap, selectMapEquipment, inspectMapMember, closeMapInspector } from './map-interactions.js?v=prototype-instant-icons253';
+import { renderMessage, messageAction, positionMessageSources } from './message-view.js?v=prototype-instant-icons253';
+import { renderComposer, composerSurface, sizeComposers } from './composer-view.js?v=prototype-instant-icons253';
+import { projectTimeline } from './timeline-model.js?v=prototype-instant-icons253';
+import { connectUpdatesScroll } from './updates-scroll.js?v=prototype-instant-icons253';
+import { memberCollection, memberCommunicationHistory } from './member-view.js?v=prototype-instant-icons253';
+import { createTimelineRenderer } from './timeline-view.js?v=prototype-instant-icons253';
+import { escapeHtml } from './ui-utils.js?v=prototype-instant-icons253';
+import { renderOutageSummary, mountOutageProgress, workflowFor, statusFor, outageState, etrText, etrRevisionMarkup, compactEta, mobilePinnedProgress, card, estimateMinutes } from './outage-presentation.js?v=prototype-instant-icons253';
+import { createMapWorkspace } from './map-workspace.js?v=prototype-instant-icons253';
+import { incidents as incidentTemplates, responsePeople, currentDate, serviceCaseDate, serviceCase, memberMessageSuggestions, serviceMember, scenarioCounts, hourlyPeaks, workflowColumns, messages, incidentBriefs } from './mock-data.js?v=prototype-instant-icons253';
 
-import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-member-message252';
+import { MODEL_VERSION, DEFAULT_CLOCK, SCENARIO_DATE, CLOCK_CHOICES, minutes, stamp, displayTime, lifecycles, snapshot, eventsFor, communicationsFor, equipmentFor, membersFor, teamSnapshot } from './outage-model.js?v=prototype-instant-icons253';
 const storage=createBrowserStorage(window);
 function readEnrichmentStore() { return storage.read('enrichment'); }
 const enrichmentStore = readEnrichmentStore();
@@ -53,8 +54,6 @@ function localEvent(item, category, title, description, extra={}) {
  (localEvents[item.id] ||= []).push(record); saveEnrichment(); return record;
 }
 
-const A = (name) => `./assets/${name}.svg`;
-const icon = (name, cls = '') => `<img class="icon ${cls}" src="${A(name)}" alt="" />`;
 const productName = 'Outage Intelligence';
 
 function readTeamStore() { return storage.read('teams'); }

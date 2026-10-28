@@ -1,4 +1,4 @@
-import {assignChatProject,projectIdForChat} from './project-model.js?v=prototype-member-message252';
+import {assignChatProject,projectIdForChat} from './project-model.js?v=prototype-instant-icons253';
 // A project is a browser-local conversation folder.
 export function createProjectControls({state,activeProject,saveProjects,saveChats,render,toast,environment}){
  const {document}=environment;
