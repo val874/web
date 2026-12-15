@@ -1,3 +1,9 @@
+# Current entry point
+
+`dist/index.html` is now the self-contained current outage workspace prototype. The module and stylesheet ownership map below describes the retained older modular implementation, which is no longer loaded by the default entry point. Use focused edits in the standalone HTML for current prototype changes.
+
+## Legacy editing guide
+
 # Editing guide
 
 This is a buildless static prototype. Edit `dist/`; no framework or build installation is needed.
