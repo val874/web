@@ -1,3 +1,9 @@
+# Current web prototype
+
+The canonical entry point is `dist/index.html` (Library revision 72). This standalone HTML intentionally includes its own styles and scripts. Edit it directly for prototype changes. Preserve unrelated behavior and browser-storage compatibility; validate inline script syntax and desktop/mobile interactions. Keep the legacy modular files below intact unless a migration is explicitly requested.
+
+## Legacy modular implementation (retained for reference)
+
 # Outage Intelligence prototype
 
 Static Sites app, no build step. `dist/` is published. Read `CODE_MAP.md` before opening large files; it maps each feature and stylesheet to its owner.
