@@ -1,30 +1,29 @@
 # Accio web prototype
 
-The browser-based outage workspace. The native app is maintained separately in `val874/Accio`.
+The browser-based outage workspace. The native application is maintained separately in `val874/Accio`.
+
+## Current prototype
+
+The canonical entry point is now `dist/index.html` (HTML Library revision 72, December 14, 2026). It is self-contained: no build step, package installation, or legacy module imports are required. It uses illustrative outage records and browser-local state; it is not the production outage system.
 
 ## Run locally
-
-No build or dependency installation is required. Serve the published directory:
 
 ```sh
 python3 -m http.server 4176 --directory dist
 ```
 
-Open http://localhost:4176. The application uses synthetic outage records and local browser storage; it is a prototype, not a production outage system.
+Open http://localhost:4176.
 
-## Verify
+## Verification
 
-```sh
-node scripts/check.mjs
-```
+Validate the inline JavaScript and review desktop/mobile layouts, navigation, summary collapse, media, crew, calendar and chat behavior before sharing. The old `node scripts/check.mjs` suite verifies the retained modular prototype, not the new standalone entry point.
 
-See `CODE_MAP.md` for component ownership and `AGENTS.md` for development guidance.
+## Previous implementation and deployment
 
-## Deployment and source snapshot
+The October 24, 2026 modular Sites snapshot and its existing supporting files are retained for reference. Its original entry point is available in Git history. See CODE_MAP.md and AGENTS.md for legacy implementation notes.
 
 - Publish directory: `dist/`
-- Live prototype: https://outage-intelligence-prototype.valzbb.chatgpt.site/
-- Synced from Sites source commit: `174c23be3c35b720ed33db211d0f0832b0513f7c`
-- Snapshot date: October 24, 2026
+- Previous Sites prototype: https://outage-intelligence-prototype.valzbb.chatgpt.site/
+- Previous Sites source commit: `174c23be3c35b720ed33db211d0f0832b0513f7c`
 
-This repository contains the web prototype only. Updating this branch does not update the native app repository or merge changes into the web repository's main branch.
+A repository commit does not by itself update the separately hosted Sites prototype or the native application. This repository remains private.
