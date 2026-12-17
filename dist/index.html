@@ -5454,4 +5454,4 @@ renderRecent();
 }
 </style><script>
 document.querySelector('#close').addEventListener('click',function(e){const w=document.querySelector('#workspace');if(w.classList.contains('chat-first')&&matchMedia('(min-width:681px)').matches){e.preventDefault();e.stopImmediatePropagation();const closed=w.classList.toggle('context-closed');this.textContent=closed?'+':'×';this.setAttribute('aria-label',closed?'Show outage':'Close outage');}},true);
-</script></body></html>
+</script><style>@media(min-width:681px){.app-content:has(#workspace.chat-first:not(.hide)) .topbar .asidehead{box-sizing:border-box;width:max(320px,42%)!important;flex:0 0 max(320px,42%)!important;justify-content:space-between!important;border-left:1px solid var(--border)!important;padding-left:16px!important}.app-content:has(#workspace.chat-first:not(.hide)) .topbar .asidehead strong{margin:0!important;text-align:left!important}.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar .asidehead{width:auto!important;flex:0 0 auto!important;border-left:0!important}}</style></body></html>
