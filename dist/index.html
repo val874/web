@@ -5136,7 +5136,7 @@ function renderRecent(){
 }
 const originalList=listView;listView=function(show){ws.classList.remove('chat-first','context-closed');q('#close').textContent='×';q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalList(show);if(!show&&!ws.hidden)renderOutageThread();renderRecent();return result};
 const originalOpen=openScenario;openScenario=function(r){ws.classList.remove('chat-first','context-closed');q('#close').textContent='×';q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalOpen(r);renderOutageThread();renderRecent();return result};
-const originalShow=showChat;showChat=function(show){const result=originalShow(show);if(show&&!ws.hidden)renderOutageThread();renderRecent();return result};
+const originalShow=showChat;showChat=function(show){if(show&&!ws.hidden&&matchMedia('(min-width:681px)').matches)ws.classList.add('chat-first');const result=originalShow(show);if(show&&!ws.hidden)renderOutageThread();renderRecent();return result};
 let fromNetwork=false,networkCamera=null,networkDrag=null,networkLayout=null;
  const network=q('#networkOverview'),networkSurface=q('#networkSurface');
  const positions={
