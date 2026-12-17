@@ -5112,7 +5112,7 @@ function openOutageThread(t){
  closeDrawer();listView(true);
  appliedDate=record?outageDate(record):outageDemoDate;updateDateControls();applyOutageFilters();
  if(record)openScenario(record);else listView(false);
- showChat(true);renderOutageThread();renderRecent();
+ ws.classList.add('chat-first');showChat(true);renderOutageThread();renderRecent();
 }
 function renderRecent(){
  const inGeneral=!general.hidden,onNetwork=!q('#networkOverview').hidden,active=inGeneral?generalId:(!ws.hidden&&!ws.classList.contains('hide')?currentKey():null);
@@ -5134,8 +5134,8 @@ function renderRecent(){
  if(!sorted.length){const empty=document.createElement('p');empty.className='recent-chat-empty';empty.textContent='No recent chats';recentList.append(empty)
  }
 }
-const originalList=listView;listView=function(show){q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalList(show);if(!show&&!ws.hidden)renderOutageThread();renderRecent();return result};
-const originalOpen=openScenario;openScenario=function(r){q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalOpen(r);renderOutageThread();renderRecent();return result};
+const originalList=listView;listView=function(show){ws.classList.remove('chat-first');q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalList(show);if(!show&&!ws.hidden)renderOutageThread();renderRecent();return result};
+const originalOpen=openScenario;openScenario=function(r){ws.classList.remove('chat-first');q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalOpen(r);renderOutageThread();renderRecent();return result};
 const originalShow=showChat;showChat=function(show){const result=originalShow(show);if(show&&!ws.hidden)renderOutageThread();renderRecent();return result};
 let fromNetwork=false,networkCamera=null,networkDrag=null,networkLayout=null;
  const network=q('#networkOverview'),networkSurface=q('#networkSurface');
@@ -5426,4 +5426,19 @@ renderRecent();
  #recentChatList .recent-chat-row .recent-chat{min-height:44px}
 }
 </style>
-</body></html>
+<style>
+@media(min-width:681px){
+#workspace.chat-first:not(.hide){grid-template-columns:minmax(0,1fr) minmax(320px,42%)!important}
+#workspace.chat-first:not(.hide)>#chatPanel{grid-column:1;grid-row:1;border-left:0;border-right:1px solid var(--border);width:auto;min-width:0}
+#workspace.chat-first:not(.hide)>.main{grid-column:2;grid-row:1;min-width:0}
+.app-content:has(#workspace.chat-first:not(.hide)) .topbar .asidehead{width:auto;flex-basis:auto;border-left:0}
+#workspace.chat-first:not(.hide) #chatPanel .mobile-chat-head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
+#workspace.chat-first:not(.hide) #mobileBack,#workspace.chat-first:not(.hide) #mobileChatClose{display:none}
+}
+@media(max-width:680px){
+#workspace.chat-first.mobile-chat-open #mobileBack{font-size:13px;white-space:nowrap}
+#workspace.chat-first.mobile-chat-open #mobileChatClose{display:none}
+}
+</style><script>
+(()=>{const w=document.querySelector('#workspace'),back=document.querySelector('#mobileBack'),close=document.querySelector('#close');const sync=()=>{const first=w.classList.contains('chat-first');back.textContent=first?'‹ Outage details':'←';close.setAttribute('aria-label',first?'Switch to outage':'Close chat');};new MutationObserver(sync).observe(w,{attributes:true,attributeFilter:['class']});sync();})();
+</script></body></html>
