@@ -5290,11 +5290,14 @@ renderRecent();
  }
  function navigate(delta){
   if(busy||pager.hidden)return;const target=items[index+delta];if(!target)return;busy=true;
-  const keepChat=!ws.classList.contains('hide')&&!mobile.matches,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  listView(true);if(target.card===currentOutageCard)listView(false);else openScenario(target.record);
-  setView('updates');showChat(keepChat);window.scrollTo(0,0);updateHeader();syncPager();
-  if(!reduce&&typeof header.animate==='function'){const amount=delta>0?12:-12;const animation=header.animate([{opacity:.4,transform:'translateY('+amount+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:230,easing:'cubic-bezier(.2,.75,.25,1)'});animation.finished.catch(()=>{}).finally(()=>busy=false);q('#pageName').animate([{opacity:.45},{opacity:1}],{duration:180,easing:'ease-out'})}else busy=false;
-  const control=delta>0?next:prev;if(!control.disabled)control.focus({preventScroll:true});
+  const keepChat=!ws.classList.contains('hide')&&!mobile.matches;
+  try{
+   // Switch in one synchronous render, without translating or fading the summary.
+   stopSummaryMotion();
+   listView(true);if(target.card===currentOutageCard)listView(false);else openScenario(target.record);
+   setView('updates');showChat(keepChat);window.scrollTo({top:0,left:0,behavior:'instant'});updateHeader();syncPager();
+   const control=delta>0?next:prev;if(!control.disabled)control.focus({preventScroll:true});
+  }finally{busy=false}
  }
  prev.onclick=()=>navigate(-1);next.onclick=()=>navigate(1);
  const oldList=listView;listView=function(show){const result=oldList(show);syncPager();return result};
