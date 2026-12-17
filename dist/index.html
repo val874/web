@@ -5432,7 +5432,7 @@ renderRecent();
 #workspace.chat-first:not(.hide)>#chatPanel{grid-column:1;grid-row:1;border-left:0;border-right:1px solid var(--border);width:auto;min-width:0}
 #workspace.chat-first:not(.hide)>.main{grid-column:2;grid-row:1;min-width:0}
 .app-content:has(#workspace.chat-first:not(.hide)) .topbar .asidehead{width:auto;flex-basis:auto;border-left:0}
-#workspace.chat-first:not(.hide) #chatPanel .mobile-chat-head{display:none!important}
+#workspace.chat-first:not(.hide) #chatPanel .mobile-chat-head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
 #workspace.chat-first:not(.hide) #mobileBack,#workspace.chat-first:not(.hide) #mobileChatClose{display:none}
 }
 @media(max-width:680px){
@@ -5441,4 +5441,4 @@ renderRecent();
 }
 </style><script>
 (()=>{const w=document.querySelector('#workspace'),back=document.querySelector('#mobileBack'),close=document.querySelector('#close');const sync=()=>{const first=w.classList.contains('chat-first');back.textContent=first?'‹ Outage details':'←';close.setAttribute('aria-label',first?'Switch to outage':'Close chat');};new MutationObserver(sync).observe(w,{attributes:true,attributeFilter:['class']});sync();})();
-</script><style>@media(min-width:681px){.app-content:has(#workspace.chat-first:not(.hide)) #pageName{font-size:0}.app-content:has(#workspace.chat-first:not(.hide)) #pageName::after{content:"Chat, " attr(data-short-title);font-size:15px}.app-content:has(#workspace.chat-first:not(.hide)) #sectionDropdown{display:none!important}.app-content:has(#workspace.chat-first:not(.hide)) .asidehead strong{font-size:0}.app-content:has(#workspace.chat-first:not(.hide)) .asidehead strong::after{content:"Outage";font-size:14px}}</style></body></html>
+</script></body></html>
