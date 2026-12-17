@@ -5112,7 +5112,7 @@ function openOutageThread(t){
  closeDrawer();listView(true);
  appliedDate=record?outageDate(record):outageDemoDate;updateDateControls();applyOutageFilters();
  if(record)openScenario(record);else listView(false);
- ws.classList.add('chat-first');showChat(true);renderOutageThread();renderRecent();
+ ws.classList.remove('context-closed');q('#close').textContent='×';ws.classList.add('chat-first');showChat(true);renderOutageThread();renderRecent();
 }
 function renderRecent(){
  const inGeneral=!general.hidden,onNetwork=!q('#networkOverview').hidden,active=inGeneral?generalId:(!ws.hidden&&!ws.classList.contains('hide')?currentKey():null);
@@ -5134,8 +5134,8 @@ function renderRecent(){
  if(!sorted.length){const empty=document.createElement('p');empty.className='recent-chat-empty';empty.textContent='No recent chats';recentList.append(empty)
  }
 }
-const originalList=listView;listView=function(show){ws.classList.remove('chat-first');q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalList(show);if(!show&&!ws.hidden)renderOutageThread();renderRecent();return result};
-const originalOpen=openScenario;openScenario=function(r){ws.classList.remove('chat-first');q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalOpen(r);renderOutageThread();renderRecent();return result};
+const originalList=listView;listView=function(show){ws.classList.remove('chat-first','context-closed');q('#close').textContent='×';q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalList(show);if(!show&&!ws.hidden)renderOutageThread();renderRecent();return result};
+const originalOpen=openScenario;openScenario=function(r){ws.classList.remove('chat-first','context-closed');q('#close').textContent='×';q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalOpen(r);renderOutageThread();renderRecent();return result};
 const originalShow=showChat;showChat=function(show){const result=originalShow(show);if(show&&!ws.hidden)renderOutageThread();renderRecent();return result};
 let fromNetwork=false,networkCamera=null,networkDrag=null,networkLayout=null;
  const network=q('#networkOverview'),networkSurface=q('#networkSurface');
@@ -5432,7 +5432,7 @@ renderRecent();
 #workspace.chat-first:not(.hide)>#chatPanel{grid-column:1;grid-row:1;border-left:0;border-right:1px solid var(--border);width:auto;min-width:0}
 #workspace.chat-first:not(.hide)>.main{grid-column:2;grid-row:1;min-width:0}
 .app-content:has(#workspace.chat-first:not(.hide)) .topbar .asidehead{width:auto;flex-basis:auto;border-left:0}
-#workspace.chat-first:not(.hide) #chatPanel .mobile-chat-head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
+#workspace.chat-first:not(.hide) #chatPanel .mobile-chat-head{display:none!important}
 #workspace.chat-first:not(.hide) #mobileBack,#workspace.chat-first:not(.hide) #mobileChatClose{display:none}
 }
 @media(max-width:680px){
@@ -5441,4 +5441,17 @@ renderRecent();
 }
 </style><script>
 (()=>{const w=document.querySelector('#workspace'),back=document.querySelector('#mobileBack'),close=document.querySelector('#close');const sync=()=>{const first=w.classList.contains('chat-first');back.textContent=first?'‹ Outage details':'←';close.setAttribute('aria-label',first?'Switch to outage':'Close chat');};new MutationObserver(sync).observe(w,{attributes:true,attributeFilter:['class']});sync();})();
+</script><style>
+@media(min-width:681px){
+.app-content:has(#workspace.chat-first:not(.hide)) .topbar #pageName{font-size:0!important}
+.app-content:has(#workspace.chat-first:not(.hide)) .topbar #pageName::after{content:"Chat, " attr(data-short-title);font-size:15px;font-weight:650}
+.app-content:has(#workspace.chat-first:not(.hide)) .topbar #sectionDropdown{display:none!important}
+.app-content:has(#workspace.chat-first:not(.hide)) .topbar .asidehead strong{font-size:0!important}
+.app-content:has(#workspace.chat-first:not(.hide)) .topbar .asidehead strong::after{content:"Outage";font-size:14px}
+#workspace.chat-first.context-closed:not(.hide){grid-template-columns:minmax(0,1fr)!important}
+#workspace.chat-first.context-closed>.main{display:none!important}
+#workspace.chat-first.context-closed>#chatPanel{border-right:0}
+}
+</style><script>
+document.querySelector('#close').addEventListener('click',function(e){const w=document.querySelector('#workspace');if(w.classList.contains('chat-first')&&matchMedia('(min-width:681px)').matches){e.preventDefault();e.stopImmediatePropagation();const closed=w.classList.toggle('context-closed');this.textContent=closed?'+':'×';this.setAttribute('aria-label',closed?'Show outage':'Close outage');}},true);
 </script></body></html>
