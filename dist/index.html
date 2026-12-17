@@ -5409,5 +5409,21 @@ renderRecent();
 #outageList.single-outage-result .archive-date,#outageList.single-outage-result .outage-preview-arrow{display:none!important}
 #outageList.single-outage-result .summary-preview-card>strong{padding-right:0}
 @media(max-width:680px){#recentChatList .recent-chat-more{height:40px;flex-basis:36px;width:36px}#recentChatMenu button{min-height:44px}}
+
+/* Recent chat actions: maximize title space on pointer devices. */
+@media (hover:hover) and (pointer:fine) and (min-width:681px){
+ #recentChatList .recent-chat-row .recent-chat{padding-right:12px}
+ #recentChatList .recent-chat-more{flex-basis:0;width:0;margin-right:0;opacity:0;overflow:hidden;pointer-events:none}
+ #recentChatList .recent-chat-row:hover .recent-chat-more,
+ #recentChatList .recent-chat-row:focus-within .recent-chat-more,
+ #recentChatList .recent-chat-more[aria-expanded="true"]{flex-basis:30px;width:30px;margin-right:4px;opacity:1;pointer-events:auto}
+ #recentChatList .recent-chat-row:hover .recent-chat,
+ #recentChatList .recent-chat-row:focus-within .recent-chat,
+ #recentChatList .recent-chat-row:has(.recent-chat-more[aria-expanded="true"]) .recent-chat{padding-right:2px}
+}
+@media (hover:none), (pointer:coarse), (max-width:680px){
+ #recentChatList .recent-chat-more{flex-basis:44px;width:44px;height:44px;margin-right:0}
+ #recentChatList .recent-chat-row .recent-chat{min-height:44px}
+}
 </style>
 </body></html>
