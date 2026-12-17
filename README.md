@@ -1,10 +1,6 @@
 # Accio web prototype
 
-The browser-based outage workspace. The native application is maintained separately in `val874/Accio`.
-
-## Current prototype
-
-The canonical entry point is now `dist/index.html` (HTML Library revision 72, December 14, 2026). It is self-contained: no build step, package installation, or legacy module imports are required. It uses illustrative outage records and browser-local state; it is not the production outage system.
+Standalone outage workspace. The native application is maintained separately in `val874/Accio`.
 
 ## Run locally
 
@@ -12,18 +8,18 @@ The canonical entry point is now `dist/index.html` (HTML Library revision 72, De
 python3 -m http.server 4176 --directory dist
 ```
 
-Open http://localhost:4176.
+Open http://localhost:4176. The canonical source and served entry point is `dist/index.html`. It contains the markup, styles, script and embedded assets; no build or dependency installation is required.
 
-## Verification
+## Validate
 
-Validate the inline JavaScript and review desktop/mobile layouts, navigation, summary collapse, media, crew, calendar and chat behavior before sharing. The old `node scripts/check.mjs` suite verifies the retained modular prototype, not the new standalone entry point.
+```sh
+node scripts/check.mjs
+```
 
-## Previous implementation and deployment
+This checks inline JavaScript syntax. Check actual behavior in a browser on desktop and mobile before sharing: outage navigation, summary collapse, calendar, media, crew and chat.
 
-The October 24, 2026 modular Sites snapshot and its existing supporting files are retained for reference. Its original entry point is available in Git history. See CODE_MAP.md and AGENTS.md for legacy implementation notes.
+## Previous prototype
 
-- Publish directory: `dist/`
-- Previous Sites prototype: https://outage-intelligence-prototype.valzbb.chatgpt.site/
-- Previous Sites source commit: `174c23be3c35b720ed33db211d0f0832b0513f7c`
+The previous repository structure is preserved on [archive/legacy-prototype](https://github.com/val874/web/tree/archive/legacy-prototype). The original modular entry point is retained in Git history (commit `ef519159a3c6ff3dced91b18ed3a4c3fa956df81`).
 
-A repository commit does not by itself update the separately hosted Sites prototype or the native application. This repository remains private.
+This repository is private and contains illustrative outage data and local browser state, not the production system. Committing here does not publish or update the separately hosted Sites prototype. Publish directory, if needed: `dist/`.

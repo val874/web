@@ -1,8 +1,0 @@
-export function createConnectorPage({connectorDefinitions,connectorTimes,connectorChecking}){
-function connectorsPage() {
-  const timestamp = (value) => new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(value);
-  return `<main class="main-content connectors-main"><header class="page-header"><h1>Connectors</h1></header><div class="connectors-scroll"><div class="connectors-heading"><div><h2>Connected systems</h2><p>Review source data freshness and refresh each connector.</p></div><span class="connectors-demo-label">Prototype connections</span></div><div class="connectors-grid">${connectorDefinitions.map((connector) => `<section class="connector-card" aria-labelledby="connector-${connector.id}"><div class="connector-card-top"><span class="connector-mark" aria-hidden="true">${connector.id === 'network' ? '⌁' : connector.id.toUpperCase()}</span><span class="connector-status"><span aria-hidden="true"></span>Sample data</span></div><h3 id="connector-${connector.id}">${connector.name}</h3><p class="connector-source">${connector.source}</p><p class="connector-description">${connector.description}</p><div class="connector-card-bottom"><div><span>Last data update · demo</span><strong>${timestamp(connectorTimes[connector.id])}</strong></div><button type="button" data-refresh-connector="${connector.id}" ${connectorChecking.has(connector.id) ? 'disabled' : ''}>${connectorChecking.has(connector.id) ? 'Refreshing…' : '↻ Refresh'}</button></div></section>`).join('')}</div><p class="connectors-note">These are sample connectors. Refresh updates the prototype timestamp; no external system is contacted.</p></div></main>`;
-}
-
-return {connectorsPage};
-}
