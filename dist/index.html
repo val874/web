@@ -3692,7 +3692,7 @@ body:has(.header.summary-animating){overflow-anchor:none}
 <section class="updates viewpage" id="membersView" hidden><div id="notifications"><section class="notification-group" aria-labelledby="publishedHeading"><h2 id="publishedHeading">Sent to members</h2><div id="publishedNotifications"></div></section><section class="notification-group" aria-labelledby="unsentHeading"><h2 id="unsentHeading">Not yet sent</h2><div id="unsentNotifications"></div></section></div>
 </section>
 <section class="updates viewpage" id="attachmentsView" hidden><div class="history-label">Related service orders <span class="muted">Example records</span></div><div class="roster"><details class="history-row"><summary><strong>Insulator replacement</strong><span class="muted">Same pole, Jun 12, 2025</span></summary><p>Completed service order, Pole 1840-31-0008. Example historical maintenance record.</p></details><details class="history-row"><summary><strong>Vegetation inspection</strong><span class="muted">Same feeder, Oct 18, 2026</span></summary><p>Completed service order, LA-5. Example inspection record.</p></details></div><div class="history-label">Previous outages</div><div class="roster"><details class="history-row"><summary><strong>Tree contact, Feeder LA-5</strong><span class="muted">Same feeder, 1 h 45 min</span></summary><p>Illustrative previous outage associated with vegetation contact.</p></details></div>
-</section><nav id="outagePager" aria-label="Browse outages" hidden><button type="button" id="previousOutage" aria-label="Previous outage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span id="outagePosition" aria-live="polite"></span><button type="button" id="nextOutage" aria-label="Next outage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></nav><form id="mobileComposer" class="mobile-composer"><input aria-label="Ask AL or tag a teammate" placeholder="Ask AL or @mention someone…" required><button type="submit" aria-label="Send message">↑</button><span class="compose-hint" aria-live="polite">Private chat</span></form></main><aside id="chatPanel"><div class="mobile-chat-head"><a id="mobileBack" href="#updatesView" aria-label="Back to outage">←</a><strong>Chat, Feeder LA-5</strong><a id="mobileChatClose" href="#updatesView" aria-label="Close chat">×</a></div><div class="chatbody" id="chatbody"><h2>Ask about this outage</h2><p>Private chat, Messages aren't posted to updates.</p></div><form class="composer" id="composer"><input aria-label="Ask about outage" placeholder="Ask about this outage…" required><footer><span class="muted">Private</span><button>Send ↗</button></footer></form></aside></div></div></div>
+</section><nav id="outagePager" aria-label="Browse outages" hidden><button type="button" id="previousOutage" aria-label="Previous outage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span id="outagePosition" aria-live="polite"></span><button type="button" id="nextOutage" aria-label="Next outage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></nav><form id="mobileComposer" class="mobile-composer"><input aria-label="Ask AL or tag a teammate" placeholder="Ask AL or @mention someone…" required><button type="submit" aria-label="Send message">↑</button><span class="compose-hint" aria-live="polite">Private chat</span></form></main><aside id="chatPanel"><div class="mobile-chat-head"><a id="mobileBack" href="#updatesView" aria-label="Back to outage">←</a><strong>Chat, Feeder LA-5</strong><button id="mobileViewOutage" type="button" hidden>View outage</button><a id="mobileChatClose" href="#updatesView" aria-label="Close chat" hidden>×</a></div><div class="chatbody" id="chatbody"><h2>Ask about this outage</h2><p>Private chat, Messages aren't posted to updates.</p></div><form class="composer" id="composer"><input aria-label="Ask about outage" placeholder="Ask about this outage…" required><footer><span class="muted">Private</span><button>Send ↗</button></footer></form></aside></div></div></div>
 <dialog class="dialog" id="mediaDialog"><div style="display:flex;justify-content:flex-end"><button id="closeMedia" aria-label="Close photo" style="display:grid;place-items:center;width:36px;height:36px;padding:0;font-size:24px;line-height:1">×</button></div><img id="galleryPhoto" alt="Damaged insulator on a wooden utility pole" style="width:100%;max-height:65vh;object-fit:contain;margin-top:12px;border-radius:10px"><p class="muted">Damaged insulator on a wooden utility pole along Feeder LA-5.</p></dialog>
 
 <script>
@@ -3779,7 +3779,7 @@ if(!q('#unsentNotifications').children.length)q('#unsentNotifications').closest(
 function clockMinutes(t){const m=t.match(/(\d+):(\d+)\s*(AM|PM)/i);return m?(Number(m[1])%12)*60+Number(m[2])+(m[3].toUpperCase()==='PM'?720:0):0}
 events=[...q('#events').children].sort((a,b)=>clockMinutes(b.querySelector('time')?.textContent||'')-clockMinutes(a.querySelector('time')?.textContent||'')||(a.classList.contains('member-event')?-1:0)-(b.classList.contains('member-event')?-1:0));q('#events').replaceChildren(...events);
 
-q('#mobileBack').onclick=q('#mobileChatClose').onclick=e=>{ws.classList.remove('chat-first','context-closed');showChat(false);e.preventDefault()};q('#mobileComposer').onsubmit=e=>{e.preventDefault();const input=e.target.querySelector('input');if(!input.value.trim())return;const value=input.value;input.value='';if(postMention(value)){updateComposeHint();return}q('#composer input').value=value;showChat(true);q('#composer').requestSubmit();updateComposeHint()};function syncMobile(){showChat(!ws.classList.contains('hide'))}mobile.addEventListener('change',syncMobile);syncMobile();document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ws.classList.contains('mobile-chat-open'))showChat(false)});
+q('#mobileBack').onclick=q('#mobileChatClose').onclick=e=>{ws.classList.remove('chat-first','context-closed');showChat(false);e.preventDefault()};q('#mobileComposer').onsubmit=e=>{e.preventDefault();const input=e.target.querySelector('input');if(!input.value.trim())return;const value=input.value;input.value='';if(postMention(value)){updateComposeHint();return}q('#composer input').value=value;showChat(true);q('#composer').requestSubmit();updateComposeHint()};function syncMobile(){showChat(!ws.classList.contains('hide'))}mobile.addEventListener('change',syncMobile);syncMobile();document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ws.classList.contains('mobile-chat-open')&&!ws.classList.contains('chat-first'))showChat(false)});
 const hamburger=q('#hamburger'),backdrop=q('#navBackdrop');function mobileNav(open){shell.classList.toggle('mobile-nav-open',open);backdrop.hidden=!open;hamburger.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':'';if(!open)hamburger.focus()}hamburger.onclick=()=>mobileNav(true);backdrop.onclick=()=>mobileNav(false);const originalNav=nav.onclick;nav.onclick=()=>mobile.matches?mobileNav(false):originalNav();for(const id of ['navMap','navOutages','navTeam']){const b=q('#'+id),original=b.onclick;b.onclick=()=>{if(mobile.matches)mobileNav(false);original()}}mobile.addEventListener('change',()=>{if(shell.classList.contains('mobile-nav-open'))mobileNav(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shell.classList.contains('mobile-nav-open'))mobileNav(false)});
 let activeVoice=null;let activeUtterance=null;
 function audioIcon(state){return '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">'+(state==='pause'?'<rect x="6.5" y="4.5" width="4" height="15" rx="1"/><rect x="13.5" y="4.5" width="4" height="15" rx="1"/>':'<path d="M8 5.5a1 1 0 0 0-1.5.9v11.2a1 1 0 0 0 1.5.9l10-5.6a1 1 0 0 0 0-1.8z"/>')+'</svg>'}
@@ -5031,9 +5031,17 @@ const chatIcon='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stro
 const storeKey='accio-prototype-chats-v1';
 let threads=[];
 try{const saved=JSON.parse(localStorage.getItem(storeKey)||'[]');if(Array.isArray(saved))threads=saved.filter(t=>t&&typeof t.id==='string'&&Array.isArray(t.messages)&&typeof t.title==='string')}catch{}
-let generalId=null;
+let generalId=null,linkedGeneralId=null;
+const drafts=new Map(),chatScroll=new Map();let renderedThread=null;
 const keyFor=r=>r?'outage:'+r.title+'|'+(r.date||outageDemoDate)+'|'+(r.opened||''):'outage:LA-5|'+outageDemoDate+'|8:30 AM';
 const currentKey=()=>keyFor(window.currentScenario||null);
+const panelKey=()=>linkedGeneralId||currentKey();
+const recordKey=r=>r===outageInventory[0].record?keyFor(null):keyFor(r);
+const recordFor=id=>outageInventory.find(({record})=>recordKey(record)===id)?.record;
+const panelInput=q('#composer input'),generalInput=q('#generalChatComposer input');
+panelInput.addEventListener('input',()=>drafts.set(panelKey(),panelInput.value));
+generalInput.addEventListener('input',()=>drafts.set(generalId||'general:unsent',generalInput.value));
+for(const el of [q('#chatbody'),q('#generalChatBody')])el.addEventListener('scroll',()=>{if(el.clientHeight)chatScroll.set(el.id==='chatbody'?panelKey():(generalId||'general:unsent'),el.scrollTop)},{passive:true});
 const recentPrefsKey='accio-prototype-recent-chats-v1';
 let recentCollapsed=false;
 try{recentCollapsed=localStorage.getItem(recentPrefsKey)==='collapsed'}catch{}
@@ -5088,20 +5096,23 @@ function remember(id,kind,title,messages){
 function drawMessages(body,messages,empty){
  body.replaceChildren();
  if(!messages.length){empty(body);return}
- for(const m of messages){const b=document.createElement('div');b.className='bubble';b.dataset.role=m.role;b.textContent=m.text;body.append(b)}
- body.scrollTop=body.scrollHeight;
+ for(const m of messages){const b=document.createElement('div');b.className='bubble';b.dataset.role=m.role;const r=m.role==='assistant'&&m.outageKey&&recordFor(m.outageKey);if(r&&m.text.startsWith(r.title)){const link=document.createElement('button');link.type='button';link.className='response-outage-link';link.textContent=r.title;link.onclick=()=>openLinkedOutage(m.outageKey);b.append(link,document.createTextNode(m.text.slice(r.title.length)))}else b.textContent=m.text;body.append(b)}
+ const id=body.id==='chatbody'?panelKey():(generalId||'general:unsent');body.scrollTop=chatScroll.get(id)??body.scrollHeight;
 }
 function renderOutageThread(){
- const t=findThread(currentKey());
- drawMessages(q('#chatbody'),t?t.messages:[],body=>{const h=document.createElement('h2');h.textContent='Ask about this outage';const p=document.createElement('p');p.textContent="Private chat, Messages aren't posted to updates.";body.append(h,p)})
+ const id=panelKey(),t=findThread(id),body=q('#chatbody');
+ const token=id+'|'+(t?.updatedAt||0)+'|'+(t?.messages.length||0);panelInput.value=drafts.get(id)||'';
+ if(renderedThread===token&&body.dataset.threadToken===token&&body.querySelector('.bubble,h2'))return;
+ renderedThread=token;body.dataset.threadToken=token;
+ drawMessages(body,t?t.messages:[],body=>{const h=document.createElement('h2');h.textContent='Ask about this outage';const p=document.createElement('p');p.textContent="Private chat, Messages aren't posted to updates.";body.append(h,p)})
 }
 function renderGeneral(){
- const t=findThread(generalId);const title=t?t.title:'New chat';const page=q('#pageName');page.textContent=title;page.dataset.shortTitle=title;
+ const t=findThread(generalId);generalInput.value=drafts.get(generalId||'general:unsent')||'';const title=t?t.title:'New chat';const page=q('#pageName');page.textContent=title;page.dataset.shortTitle=title;
  drawMessages(q('#generalChatBody'),t?t.messages:[],body=>{const empty=document.createElement('div');empty.className='chat-empty';const h=document.createElement('h2');h.textContent='How can I help?';empty.append(h);body.append(empty)})
 }
 function closeDrawer(){if(shell.classList.contains('mobile-nav-open'))mobileNav(false)}
 function openGeneral(id=null){
- closeDrawer();listView(true);showChat(false);generalId=id;
+ closeDrawer();listView(true);showChat(false);generalId=id;linkedGeneralId=null;
  q('#outageList').hidden=true;ws.hidden=true;general.hidden=false;
  q('.topbar').dataset.screen='general-chat';q('#hamburger').hidden=false;q('#back').hidden=true;q('#outageCalendar').hidden=true;q('#sectionDropdown').hidden=true;q('#mobileSectionDropdown').open=false;q('#mobileAccount').hidden=true;
  renderGeneral();renderRecent();window.scrollTo(0,0);
@@ -5109,13 +5120,24 @@ function openGeneral(id=null){
 function openOutageThread(t){
  const primary=t.id===keyFor(null),record=primary?null:[...scenarioRecords,...archivedOutages].find(r=>keyFor(r)===t.id);
  if(!primary&&!record)return;
- closeDrawer();listView(true);
- appliedDate=record?outageDate(record):outageDemoDate;updateDateControls();applyOutageFilters();
+ outageScroll=0;closeDrawer();listView(true);
  if(record)openScenario(record);else listView(false);
- ws.classList.remove('context-closed');q('#close').textContent='×';ws.classList.add('chat-first');showChat(true);renderOutageThread();renderRecent();
+ ws.classList.add('chat-first','context-closed');q('#close').textContent='×';showChat(true);renderOutageThread();renderRecent();
+}
+function openLinkedOutage(id){
+ const r=recordFor(id);if(!r)return;
+ const thread=linkedGeneralId||(!general.hidden?generalId:null);
+ if(!thread){
+  // Outage-specific conversations keep their original outage context.
+  if(id!==currentKey())return;
+  if(ws.classList.contains('chat-first'))showLinkedContext();
+  return;
+ }
+ outageScroll=0;closeDrawer();listView(true);if(id===keyFor(null))listView(false);else openScenario(r);
+ linkedGeneralId=thread;ws.classList.add('chat-first');ws.classList.remove('context-closed');showChat(true);renderOutageThread();renderRecent();syncContextNav();
 }
 function renderRecent(){
- const inGeneral=!general.hidden,onNetwork=!q('#networkOverview').hidden,active=inGeneral?generalId:(!ws.hidden&&!ws.classList.contains('hide')?currentKey():null);
+ const inGeneral=!general.hidden,onNetwork=!q('#networkOverview').hidden,active=inGeneral?generalId:(!ws.hidden&&!ws.classList.contains('hide')?panelKey():null);
  recentList.replaceChildren();
  closeChatMenu();
  const sorted=[...threads].filter(t=>t.messages.length).sort((a,b)=>Number(Boolean(b.pinned))-Number(Boolean(a.pinned))||b.updatedAt-a.updatedAt);
@@ -5134,9 +5156,9 @@ function renderRecent(){
  if(!sorted.length){const empty=document.createElement('p');empty.className='recent-chat-empty';empty.textContent='No recent chats';recentList.append(empty)
  }
 }
-const originalList=listView;listView=function(show){ws.classList.remove('chat-first','context-closed');q('#close').textContent='×';q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalList(show);if(!show&&!ws.hidden)renderOutageThread();renderRecent();return result};
-const originalOpen=openScenario;openScenario=function(r){ws.classList.remove('chat-first','context-closed');q('#close').textContent='×';q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalOpen(r);renderOutageThread();renderRecent();return result};
-const originalShow=showChat;showChat=function(show){const result=originalShow(show);if(show&&!ws.hidden)renderOutageThread();renderRecent();return result};
+const originalList=listView;listView=function(show){linkedGeneralId=null;renderedThread=null;ws.classList.remove('chat-first','context-closed');q('#close').textContent='×';q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalList(show);if(!show&&!ws.hidden)renderOutageThread();renderRecent();return result};
+const originalOpen=openScenario;openScenario=function(r){linkedGeneralId=null;renderedThread=null;ws.classList.remove('chat-first','context-closed');q('#close').textContent='×';q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalOpen(r);renderOutageThread();renderRecent();return result};
+const originalShow=showChat;showChat=function(show){const wasOpen=!ws.classList.contains('hide'),ordinary=!ws.classList.contains('chat-first');if(show&&!ws.hidden&&ordinary&&mobile.matches){outageScroll=window.scrollY;ws.classList.add('chat-first','context-closed')}const result=originalShow(show);if(show&&!ws.hidden)renderOutageThread();renderRecent();syncContextNav();if(!show&&wasOpen&&ordinary&&mobile.matches)window.scrollTo(0,outageScroll);return result};
 let fromNetwork=false,networkCamera=null,networkDrag=null,networkLayout=null;
  const network=q('#networkOverview'),networkSurface=q('#networkSurface');
  const positions={
@@ -5172,19 +5194,62 @@ let fromNetwork=false,networkCamera=null,networkDrag=null,networkLayout=null;
  q('#navMap').onclick=openNetworkOverview;
  const oldBack=q('#back').onclick;q('#back').onclick=e=>{if(fromNetwork&&!ws.hidden&&!mapScreenActive()){e.preventDefault();openNetworkOverview();return}return oldBack(e)};
  newChat.onclick=()=>openGeneral();
+const mobileView=q('#mobileViewOutage'),mobileBack=q('#mobileBack'),topBack=q('#back'),closeContext=q('#close');
+q('#mobileChatClose').remove();
+const backMarkup='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';
+const menuMarkup='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+let outageScroll=0;
+function syncContextNav(){
+ const first=ws.classList.contains('chat-first')&&!ws.hidden&&!ws.classList.contains('hide'),closed=first&&ws.classList.contains('context-closed'),onMobile=mobile.matches;
+ const showingOutage=first&&!closed&&onMobile;
+ ws.classList.toggle('mobile-context-visible',showingOutage);
+ const overlay=onMobile&&!ws.hidden&&!ws.classList.contains('hide')&&!showingOutage;
+ if(onMobile){document.body.style.overflow=overlay||shell.classList.contains('mobile-nav-open')?'hidden':'';}
+ q('.topbar').inert=overlay;q('#workspace>.main').inert=overlay;
+ mobileView.hidden=true;
+ mobileBack.innerHTML=menuMarkup;
+ mobileBack.setAttribute('aria-label','Open navigation');
+ closeContext.setAttribute('aria-label',first?'Close outage':'Close chat');
+ toggle.querySelector('.chat-desktop-label').textContent=first?'View outage':'Show chat';
+ toggle.setAttribute('aria-label',showingOutage?'Return to chat':first?'View outage':'Show chat');
+ if(first){toggle.hidden=!showingOutage;toggle.setAttribute('aria-expanded',String(!closed&&!showingOutage));}
+ if(!mapScreenActive())topBack.setAttribute('aria-label',showingOutage?'Back to chat':fromNetwork?'Back to map':'Back to outages');
+ const h=q('.mobile-chat-head strong');h.textContent=linkedGeneralId?(findThread(linkedGeneralId)?.title||'Chat'):'Chat, '+q('#pageName').dataset.shortTitle;
+ if(first&&linkedGeneralId)q('#pageName').dataset.chatTitle=findThread(linkedGeneralId)?.title||'Chat';else delete q('#pageName').dataset.chatTitle;
+}
+function showLinkedContext(){if(!ws.classList.contains('chat-first'))return;ws.classList.remove('context-closed');syncContextNav();if(mobile.matches)requestAnimationFrame(()=>window.scrollTo(0,outageScroll))}
+function dismissLinkedContext(){if(linkedGeneralId){const id=linkedGeneralId;openGeneral(id);return}outageScroll=window.scrollY;ws.classList.add('context-closed');syncContextNav();}
+mobileView.onclick=showLinkedContext;
+mobileBack.onclick=e=>{e.preventDefault();mobileNav(true)};
+const originalBack=topBack.onclick;topBack.onclick=e=>{if(ws.classList.contains('chat-first')&&!mapScreenActive()){e.preventDefault();if(mobile.matches&&!ws.classList.contains('context-closed'))dismissLinkedContext();else if(linkedGeneralId)openGeneral(linkedGeneralId);else listView(true);return}return originalBack(e)};
+closeContext.onclick=()=>{if(ws.classList.contains('chat-first'))dismissLinkedContext();else showChat(false)};
+const originalToggle=toggle.onclick;toggle.onclick=e=>{if(ws.classList.contains('chat-first')){e.preventDefault();if(mobile.matches&&!ws.classList.contains('context-closed'))dismissLinkedContext();else showLinkedContext();return}outageScroll=window.scrollY;originalToggle(e)};
+// Mobile chat is an overlay only while reading chat; the normal outage header handles return.
+mobile.addEventListener('change',()=>{if(mobile.matches&&!ws.hidden&&!ws.classList.contains('hide')&&!ws.classList.contains('chat-first')){ws.classList.add('chat-first','context-closed')}syncContextNav()});
+new MutationObserver(syncContextNav).observe(ws,{attributes:true,attributeFilter:['class','hidden']});
+new MutationObserver(syncContextNav).observe(shell,{attributes:true,attributeFilter:['class']});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ws.hidden&&ws.classList.contains('chat-first')&&!ws.classList.contains('context-closed')&&!shell.classList.contains('mobile-nav-open')&&!mapScreenActive()){e.stopImmediatePropagation();dismissLinkedContext()}},true);
 q('#composer').onsubmit=e=>{
  e.preventDefault();const input=e.target.querySelector('input'),value=input.value.trim();if(!value)return;
- if(postMention(value)){input.value='';showChat(false);return}
+ if(linkedGeneralId){const id=linkedGeneralId;answerGeneral(value,id);drafts.delete(id);input.value='';renderOutageThread();return}
+ if(postMention(value)){drafts.delete(currentKey());input.value='';if(!ws.classList.contains('chat-first'))showChat(false);return}
  const r=window.currentScenario||null,title=r?r.title:'Feeder LA-5: Tree contact and broken insulator';
- const reply=r?scenarioNarrative(r):'All 747 members were restored at 10:37 AM after the damaged insulator was replaced. The outage closed at 10:55 AM.';
- remember(currentKey(),'outage',title,[{role:'user',text:value},{role:'assistant',text:reply}]);input.value='';renderOutageThread();
+ const wantsLink=/\b(link|open|show|view|details)\b/i.test(value);
+ const reply=r?scenarioNarrative(r):'All 747 members were restored at 10:37 AM after the damaged insulator was replaced. The outage closed at 10:37 AM.';
+ const answer=wantsLink?{role:'assistant',text:title+' — '+reply,outageKey:currentKey()}:{role:'assistant',text:reply};
+ remember(currentKey(),'outage',title,[{role:'user',text:value},answer]);drafts.delete(currentKey());chatScroll.delete(currentKey());input.value='';renderOutageThread();
 };
+function answerGeneral(value,id){
+ let matching=outageInventory.find(({record:r})=>{const feeder=(r.title.match(/(?:Feeder|Lateral)\s+([\w-]+)/i)||[])[1];return feeder&&value.toLowerCase().includes(feeder.toLowerCase())});
+ if(!matching&&/\b(link|open|show|view|details)\b/i.test(value)){const last=[...(findThread(id)?.messages||[])].reverse().find(m=>m.role==='assistant'&&m.outageKey);if(last)matching=outageInventory.find(({record})=>recordKey(record)===last.outageKey)}
+ const reply=matching?matching.record.title+': '+(matching.record.story||scenarioNarrative(matching.record)):'This prototype can provide sample outage information. Ask about a feeder, or open an outage to chat in its context.';
+ const answer={role:'assistant',text:reply};if(matching)answer.outageKey=recordKey(matching.record);
+ remember(id,'general',value.length>65?value.slice(0,62)+'…':value,[{role:'user',text:value},answer]);chatScroll.delete(id);
+}
 q('#generalChatComposer').onsubmit=e=>{
  e.preventDefault();const input=e.target.querySelector('input'),value=input.value.trim();if(!value)return;
- const matching=outageInventory.find(({record:r})=>{const feeder=(r.title.match(/Feeder\s+([\w-]+)/i)||[])[1];return feeder&&value.toLowerCase().includes(feeder.toLowerCase())});
- const reply=matching?matching.record.story||scenarioNarrative(matching.record):'This prototype can provide sample outage information. Ask about a feeder, or open an outage to chat in its context.';
  if(!generalId)generalId='general:'+Date.now()+':'+Math.random().toString(36).slice(2,7);
- remember(generalId,'general',value.length>65?value.slice(0,62)+'…':value,[{role:'user',text:value},{role:'assistant',text:reply}]);input.value='';renderGeneral();
+ answerGeneral(value,generalId);drafts.delete('general:unsent');drafts.delete(generalId);input.value='';renderGeneral();
 };
 renderRecent();
 })();
@@ -5333,7 +5398,7 @@ renderRecent();
  }
  function queueLayout(){if(layoutFrame)return;layoutFrame=requestAnimationFrame(()=>{layoutFrame=0;placePager()})}
  function syncPager(){
-  sequence();const visible=!ws.hidden&&!ws.classList.contains('mobile-chat-open')&&index>=0&&items.length>1;
+  sequence();const visible=!ws.hidden&&!ws.classList.contains('mobile-chat-open')&&!ws.classList.contains('chat-first')&&index>=0&&items.length>1;
   pager.hidden=!visible;prev.disabled=index<=0;next.disabled=index<0||index>=items.length-1;
   position.textContent=visible?(index+1)+' / '+items.length:'';
   const previous=items[index-1],following=items[index+1];
@@ -5439,9 +5504,7 @@ renderRecent();
 #workspace.chat-first.mobile-chat-open #mobileBack{font-size:13px;white-space:nowrap}
 #workspace.chat-first.mobile-chat-open #mobileChatClose{display:none}
 }
-</style><script>
-(()=>{const w=document.querySelector('#workspace'),back=document.querySelector('#mobileBack'),close=document.querySelector('#close');const sync=()=>{const first=w.classList.contains('chat-first');back.textContent=first?'‹ Outage details':'←';close.setAttribute('aria-label',first?'Switch to outage':'Close chat');};new MutationObserver(sync).observe(w,{attributes:true,attributeFilter:['class']});sync();})();
-</script><style>
+</style><style>
 @media(min-width:681px){
 .app-content:has(#workspace.chat-first:not(.hide)) .topbar #pageName{font-size:0!important}
 .app-content:has(#workspace.chat-first:not(.hide)) .topbar #pageName::after{content:"Chat, " attr(data-short-title);font-size:15px;font-weight:650}
@@ -5452,9 +5515,7 @@ renderRecent();
 #workspace.chat-first.context-closed>.main{display:none!important}
 #workspace.chat-first.context-closed>#chatPanel{border-right:0}
 }
-</style><script>
-document.querySelector('#close').addEventListener('click',function(e){const w=document.querySelector('#workspace');if(w.classList.contains('chat-first')&&matchMedia('(min-width:681px)').matches){e.preventDefault();e.stopImmediatePropagation();const closed=w.classList.toggle('context-closed');this.textContent=closed?'Show outage':'×';this.setAttribute('aria-label',closed?'Show outage':'Close outage');}},true);
-</script><style>@media(min-width:681px){.app-content:has(#workspace.chat-first:not(.hide)) .topbar .asidehead{box-sizing:border-box;width:max(320px,42%)!important;flex:0 0 max(320px,42%)!important;justify-content:space-between!important;border-left:1px solid var(--border)!important;padding-left:16px!important}.app-content:has(#workspace.chat-first:not(.hide)) .topbar .asidehead strong{margin:0!important;text-align:left!important}.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar .asidehead{width:auto!important;flex:0 0 auto!important;border-left:0!important}}</style><style>@media(min-width:681px){.app-content{container-type:inline-size}.app-content:has(#workspace.chat-first:not(.hide):not(.context-closed)) .topbar .asidehead{width:max(320px,42cqw)!important;flex:0 0 max(320px,42cqw)!important;padding-left:12px!important}.app-content:has(#workspace.chat-first:not(.hide):not(.context-closed)) #workspace{grid-template-columns:minmax(0,1fr) max(320px,42cqw)!important}}</style><style>
+</style><style>@media(min-width:681px){.app-content:has(#workspace.chat-first:not(.hide)) .topbar .asidehead{box-sizing:border-box;width:max(320px,42%)!important;flex:0 0 max(320px,42%)!important;justify-content:space-between!important;border-left:1px solid var(--border)!important;padding-left:16px!important}.app-content:has(#workspace.chat-first:not(.hide)) .topbar .asidehead strong{margin:0!important;text-align:left!important}.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar .asidehead{width:auto!important;flex:0 0 auto!important;border-left:0!important}}</style><style>@media(min-width:681px){.app-content{container-type:inline-size}.app-content:has(#workspace.chat-first:not(.hide):not(.context-closed)) .topbar .asidehead{width:max(320px,42cqw)!important;flex:0 0 max(320px,42cqw)!important;padding-left:12px!important}.app-content:has(#workspace.chat-first:not(.hide):not(.context-closed)) #workspace{grid-template-columns:minmax(0,1fr) max(320px,42cqw)!important}}</style><style>
 @media(min-width:681px){
 .app-content:has(#workspace.chat-first:not(.hide):not(.context-closed)) .topbar{padding-right:0!important}
 .app-content:has(#workspace.chat-first:not(.hide):not(.context-closed)) .topbar .asidehead{width:var(--outage-pane,max(320px,42cqw))!important;flex:0 0 var(--outage-pane,max(320px,42cqw))!important}
@@ -5472,4 +5533,23 @@ document.querySelector('#close').addEventListener('click',function(e){const w=do
 @media(max-width:680px){#outageResize{display:none!important}#workspace.chat-first.mobile-chat-open #mobileBack{display:inline-grid!important;width:auto;min-width:44px}#workspace.chat-first.mobile-chat-open #mobileChatClose{display:inline-grid!important}}
 </style><script>
 (()=>{const w=document.querySelector('#workspace'),app=document.querySelector('.app-content'),chat=document.querySelector('#chatPanel');const grip=document.createElement('div');grip.id='outageResize';grip.tabIndex=0;grip.setAttribute('role','separator');grip.setAttribute('aria-label','Resize side panel');grip.setAttribute('aria-orientation','vertical');chat.append(grip);let fraction=.42,drag=false;function size(){const width=app.getBoundingClientRect().width;if(width<640){app.style.removeProperty('--outage-pane');return}const px=Math.max(300,Math.min(width-300,width*fraction));app.style.setProperty('--outage-pane',px+'px');grip.setAttribute('aria-valuenow',String(Math.round(px/width*100)))}function move(e){if(!drag)return;const rect=app.getBoundingClientRect();fraction=(rect.right-e.clientX)/rect.width;size()}grip.addEventListener('pointerdown',e=>{drag=true;grip.setPointerCapture(e.pointerId);e.preventDefault()});grip.addEventListener('pointermove',move);for(const type of ['pointerup','pointercancel','lostpointercapture'])grip.addEventListener(type,()=>{drag=false});grip.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();fraction+=(e.key==='ArrowLeft'?1:-1)*.025;size()});new ResizeObserver(size).observe(app);size()})();
-</script><style>@media(min-width:681px){.app-content:has(#workspace.chat-first:not(.hide):not(.context-closed)) .topbar{padding-right:0!important;box-sizing:border-box}.app-content:has(#workspace.chat-first:not(.hide):not(.context-closed)) .topbar .asidehead{border-left:1px solid var(--border)!important;box-sizing:border-box;margin-right:0!important}.app-content:has(#workspace.chat-first:not(.hide):not(.context-closed)) #chatPanel{border-right:0!important}.app-content:has(#workspace.chat-first:not(.hide):not(.context-closed)) #workspace>.main{border-left:1px solid var(--border)!important;box-sizing:border-box}}</style><style>#chatPanel{min-height:0}#chatPanel .chatbody{min-height:0;flex:1 1 0;overflow-y:auto;overscroll-behavior-y:contain}#chatPanel .chatbody:has(.bubble){justify-content:flex-start}#chatPanel .composer{flex-shrink:0}@media(min-width:681px){#workspace.chat-first:not(.hide)>#chatPanel{position:sticky!important;top:53px;height:calc(100dvh - 53px);align-self:start}}@media(max-width:680px){#workspace.mobile-chat-open #chatPanel{height:100dvh;min-height:0}}</style><style>@media(min-width:681px){.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar .asidehead strong{display:none!important}.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar #close{font-size:13px!important;font-weight:500;white-space:nowrap;border:1px solid var(--border);border-radius:8px;padding:5px 10px;background:transparent;color:var(--foreground);width:auto;height:auto}.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar .asidehead{padding-right:14px}}</style><style>@media(min-width:681px){.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar .asidehead{display:none!important}.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar #toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important}}</style><script>(()=>{const w=document.querySelector('#workspace'),t=document.querySelector('#toggle'),label=t.querySelector('.chat-desktop-label');function sync(){const closed=w.classList.contains('chat-first')&&w.classList.contains('context-closed');label.textContent=closed?'Show outage':'Show chat';t.setAttribute('aria-label',closed?'Show outage':'Show chat')}t.addEventListener('click',e=>{if(w.classList.contains('chat-first')&&w.classList.contains('context-closed')&&matchMedia('(min-width:681px)').matches){e.preventDefault();e.stopImmediatePropagation();w.classList.remove('context-closed');document.querySelector('#close').textContent='×';sync()}},true);new MutationObserver(sync).observe(w,{attributes:true,attributeFilter:['class']});sync()})();</script><style>@media(min-width:681px){.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar #toggle{align-self:center!important;align-items:center!important;justify-content:center!important}.app-content:has(#workspace.chat-first.context-closed:not(.hide)) #toggle .chat-desktop-label{display:block!important;line-height:normal!important;margin:0!important;padding:0!important}.app-content:has(#workspace.chat-first.context-closed:not(.hide)) #toggle .chat-mobile-label{display:none!important}}</style></body></html>
+</script><style>@media(min-width:681px){.app-content:has(#workspace.chat-first:not(.hide):not(.context-closed)) .topbar{padding-right:0!important;box-sizing:border-box}.app-content:has(#workspace.chat-first:not(.hide):not(.context-closed)) .topbar .asidehead{border-left:1px solid var(--border)!important;box-sizing:border-box;margin-right:0!important}.app-content:has(#workspace.chat-first:not(.hide):not(.context-closed)) #chatPanel{border-right:0!important}.app-content:has(#workspace.chat-first:not(.hide):not(.context-closed)) #workspace>.main{border-left:1px solid var(--border)!important;box-sizing:border-box}}</style><style>#chatPanel{min-height:0}#chatPanel .chatbody{min-height:0;flex:1 1 0;overflow-y:auto;overscroll-behavior-y:contain}#chatPanel .chatbody:has(.bubble){justify-content:flex-start}#chatPanel .composer{flex-shrink:0}@media(min-width:681px){#workspace.chat-first:not(.hide)>#chatPanel{position:sticky!important;top:53px;height:calc(100dvh - 53px);align-self:start}}@media(max-width:680px){#workspace.mobile-chat-open #chatPanel{height:100dvh;min-height:0}}</style><style>@media(min-width:681px){.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar .asidehead strong{display:none!important}.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar #close{font-size:13px!important;font-weight:500;white-space:nowrap;border:1px solid var(--border);border-radius:8px;padding:5px 10px;background:transparent;color:var(--foreground);width:auto;height:auto}.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar .asidehead{padding-right:14px}}</style><style>@media(min-width:681px){.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar .asidehead{display:none!important}.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar #toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important}}</style><style>@media(min-width:681px){.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar #toggle{align-self:center!important;align-items:center!important;justify-content:center!important}.app-content:has(#workspace.chat-first.context-closed:not(.hide)) #toggle .chat-desktop-label{display:block!important;line-height:normal!important;margin:0!important;padding:0!important}.app-content:has(#workspace.chat-first.context-closed:not(.hide)) #toggle .chat-mobile-label{display:none!important}}</style><style>
+/* Contextual navigation: the primary workspace remains in place. */
+#workspace #mobileChatClose{display:none!important}
+#mobileViewOutage[hidden]{display:none!important}
+#mobileViewOutage{margin-left:auto;white-space:nowrap;min-height:36px;border:1px solid var(--border);background:var(--card);color:var(--foreground);padding:0 10px;font-size:12px;font-weight:550;flex:none}
+#mobileBack{display:grid;place-items:center;flex:0 0 40px}
+.response-outage-link{display:inline;padding:0!important;border:0!important;background:none!important;color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit;font-weight:600;cursor:pointer;text-align:left}
+@media(min-width:681px){
+ .app-content:has(#workspace.chat-first:not(.hide)) .topbar #pageName[data-chat-title]::after{content:attr(data-chat-title)}
+ .app-content:has(#workspace.chat-first:not(.hide)) .topbar #back,.app-content:has(#workspace.chat-first.context-closed:not(.hide)) .topbar #toggle{display:none!important}
+ #workspace.chat-first.context-closed:not(.hide)>#chatPanel{border-right:0;max-width:820px;width:100%;margin-inline:auto}
+}
+@media(max-width:680px){
+ #workspace.chat-first.context-closed.mobile-chat-open>.main{visibility:hidden;pointer-events:none}
+ #workspace.chat-first.mobile-context-visible.mobile-chat-open>#chatPanel{display:none!important}
+ #workspace.chat-first.mobile-context-visible #outagePager{display:none!important}
+ #workspace.chat-first.mobile-context-visible>.main{visibility:visible}
+ #workspace.chat-first.mobile-chat-open #mobileBack{width:40px!important;min-width:40px!important}
+}
+</style></body></html>
