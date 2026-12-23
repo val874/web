@@ -5131,6 +5131,7 @@ function openLinkedOutage(id){
   // Outage-specific conversations keep their original outage context.
   if(id!==currentKey())return;
   if(ws.classList.contains('chat-first'))showLinkedContext();
+  else if(mobile.matches)showChat(false);
   return;
  }
  outageScroll=0;closeDrawer();listView(true);if(id===keyFor(null))listView(false);else openScenario(r);
@@ -5158,7 +5159,7 @@ function renderRecent(){
 }
 const originalList=listView;listView=function(show){linkedGeneralId=null;renderedThread=null;ws.classList.remove('chat-first','context-closed');q('#close').textContent='×';q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalList(show);if(!show&&!ws.hidden)renderOutageThread();renderRecent();return result};
 const originalOpen=openScenario;openScenario=function(r){linkedGeneralId=null;renderedThread=null;ws.classList.remove('chat-first','context-closed');q('#close').textContent='×';q('#networkOverview').hidden=true;fromNetwork=false;general.hidden=true;const result=originalOpen(r);renderOutageThread();renderRecent();return result};
-const originalShow=showChat;showChat=function(show){const wasOpen=!ws.classList.contains('hide'),ordinary=!ws.classList.contains('chat-first');if(show&&!ws.hidden&&ordinary&&mobile.matches){outageScroll=window.scrollY;ws.classList.add('chat-first','context-closed')}const result=originalShow(show);if(show&&!ws.hidden)renderOutageThread();renderRecent();syncContextNav();if(!show&&wasOpen&&ordinary&&mobile.matches)window.scrollTo(0,outageScroll);return result};
+const originalShow=showChat;showChat=function(show){const wasOpen=!ws.classList.contains('hide'),ordinary=!ws.classList.contains('chat-first');if(show&&!wasOpen&&!ws.hidden&&ordinary&&mobile.matches)outageScroll=window.scrollY;const result=originalShow(show);if(show&&!ws.hidden)renderOutageThread();renderRecent();syncContextNav();if(!show&&wasOpen&&ordinary&&mobile.matches)window.scrollTo(0,outageScroll);return result};
 let fromNetwork=false,networkCamera=null,networkDrag=null,networkLayout=null;
  const network=q('#networkOverview'),networkSurface=q('#networkSurface');
  const positions={
@@ -5207,8 +5208,8 @@ function syncContextNav(){
  if(onMobile){document.body.style.overflow=overlay||shell.classList.contains('mobile-nav-open')?'hidden':'';}
  q('.topbar').inert=overlay;q('#workspace>.main').inert=overlay;
  mobileView.hidden=true;
- mobileBack.innerHTML=menuMarkup;
- mobileBack.setAttribute('aria-label','Open navigation');
+ mobileBack.innerHTML=first?menuMarkup:backMarkup;
+ mobileBack.setAttribute('aria-label',first?'Open navigation':'Back to outage');
  closeContext.setAttribute('aria-label',first?'Close outage':'Close chat');
  toggle.querySelector('.chat-desktop-label').textContent=first?'View outage':'Show chat';
  toggle.setAttribute('aria-label',showingOutage?'Return to chat':first?'View outage':'Show chat');
@@ -5220,12 +5221,12 @@ function syncContextNav(){
 function showLinkedContext(){if(!ws.classList.contains('chat-first'))return;ws.classList.remove('context-closed');syncContextNav();if(mobile.matches)requestAnimationFrame(()=>window.scrollTo(0,outageScroll))}
 function dismissLinkedContext(){if(linkedGeneralId){const id=linkedGeneralId;openGeneral(id);return}outageScroll=window.scrollY;ws.classList.add('context-closed');syncContextNav();}
 mobileView.onclick=showLinkedContext;
-mobileBack.onclick=e=>{e.preventDefault();mobileNav(true)};
+mobileBack.onclick=e=>{e.preventDefault();if(ws.classList.contains('chat-first')){mobileNav(true);return}showChat(false);requestAnimationFrame(()=>{window.scrollTo(0,outageScroll);toggle.focus({preventScroll:true})})};
 const originalBack=topBack.onclick;topBack.onclick=e=>{if(ws.classList.contains('chat-first')&&!mapScreenActive()){e.preventDefault();if(mobile.matches&&!ws.classList.contains('context-closed'))dismissLinkedContext();else if(linkedGeneralId)openGeneral(linkedGeneralId);else listView(true);return}return originalBack(e)};
 closeContext.onclick=()=>{if(ws.classList.contains('chat-first'))dismissLinkedContext();else showChat(false)};
 const originalToggle=toggle.onclick;toggle.onclick=e=>{if(ws.classList.contains('chat-first')){e.preventDefault();if(mobile.matches&&!ws.classList.contains('context-closed'))dismissLinkedContext();else showLinkedContext();return}outageScroll=window.scrollY;originalToggle(e)};
 // Mobile chat is an overlay only while reading chat; the normal outage header handles return.
-mobile.addEventListener('change',()=>{if(mobile.matches&&!ws.hidden&&!ws.classList.contains('hide')&&!ws.classList.contains('chat-first')){ws.classList.add('chat-first','context-closed')}syncContextNav()});
+mobile.addEventListener('change',syncContextNav);
 new MutationObserver(syncContextNav).observe(ws,{attributes:true,attributeFilter:['class','hidden']});
 new MutationObserver(syncContextNav).observe(shell,{attributes:true,attributeFilter:['class']});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ws.hidden&&ws.classList.contains('chat-first')&&!ws.classList.contains('context-closed')&&!shell.classList.contains('mobile-nav-open')&&!mapScreenActive()){e.stopImmediatePropagation();dismissLinkedContext()}},true);
